@@ -6,7 +6,7 @@ import { HomeBuilt } from '@/components/letterpress/built-and-notes'
 export const metadata: Metadata = buildPageMetadata({
   title: 'About · Corvo Labs',
   description:
-    'Corvo Labs is Jake Butler: a studio of one, accountable for the work. Product work across the whole health-tech journey, from MeYou Health and Rally/Optum to Form Health.',
+    'Corvo Labs is Jake Butler: a studio of one, accountable for the work. Product work across health tech, consumer to clinical, from MeYou Health and Rally/Optum to Form Health.',
   path: '/about',
 })
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="wrap">
           <p className="eyebrow">The record</p>
-          <h2 className="h2">Product work across the whole health-tech journey.</h2>
+          <h2 className="h2">Product work across health tech, consumer to clinical.</h2>
           <div className="tbl-wrap">
             <table className="tbl">
               <thead>
@@ -120,7 +120,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <HomeBuilt />
+      <HomeBuilt eyebrow="Built in the studio" />
 
       <section className="section">
         <div className="wrap offer-grid">

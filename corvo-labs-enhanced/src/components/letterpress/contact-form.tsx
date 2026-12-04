@@ -61,7 +61,19 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
 
             if (!response.ok) {
                 const data = await response.json().catch(() => ({}))
-                setErrors({ form: data.error || 'Something went wrong. Please try again.' })
+                const field = data.fieldErrors as Record<string, string | undefined> | undefined
+                const next: FieldErrors = {}
+                if (field) {
+                    if (field.name) next.name = field.name
+                    if (field.email) next.email = field.email
+                    if (field.message) next.message = field.message
+                }
+                // A field-level message sits in its own slot; the form-level
+                // line is reserved for whole-form failures (rate limit, 5xx).
+                if (Object.keys(next).length === 0) {
+                    next.form = data.error || 'Something went wrong. Please try again.'
+                }
+                setErrors(next)
                 return
             }
 

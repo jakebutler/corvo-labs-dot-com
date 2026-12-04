@@ -27,7 +27,7 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <HomeBuilt />
+      <HomeBuilt eyebrow="Studio products" title="Live, owned, and evaluated in public." />
 
       <section className="section">
         <div className="wrap">

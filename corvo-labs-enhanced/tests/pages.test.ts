@@ -92,7 +92,7 @@ describe('commercial page content markers', () => {
   it('contact page keeps the three-field Letterpress form', () => {
     const src = readSrc('contact/page.tsx')
     expect(src).toContain('LetterpressContactForm')
-    expect(src).toContain('Tell Jake about your funnel')
+    expect(src).toContain('Tell me about your funnel')
   })
 })
 

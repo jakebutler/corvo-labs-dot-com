@@ -6,14 +6,14 @@ import { LetterpressContactForm } from '@/components/letterpress/contact-form'
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact · Corvo Labs',
   description:
-    'Tell Jake about your funnel. Three fields, no gate: every engagement runs through Jake, and a kickoff waits until data, scope and owners are clear.',
+    'Tell me about your funnel. Three fields, no gate: every engagement runs through Jake, and a kickoff waits until data, scope and owners are clear.',
   path: '/contact',
 })
 
 const NEXT_STEPS = [
   {
     title: 'You send the note.',
-    body: 'It reaches Jake directly.',
+    body: 'It reaches me directly.',
   },
   {
     title: 'You get his honest read.',
@@ -35,7 +35,7 @@ export default function ContactPage() {
       <section className="pagehead">
         <div className="wrap">
           <p className="eyebrow">Contact · Corvo Labs</p>
-          <h1>Tell Jake about your funnel.</h1>
+          <h1>Tell me about your funnel.</h1>
           <p className="lede">
             Three fields, no gate. Every engagement runs through Jake, and a
             kickoff waits until data, scope and owners are clear.
@@ -49,8 +49,8 @@ export default function ContactPage() {
             <p className="eyebrow">The form</p>
             <h2 className="h2">Send the note.</h2>
             <p className="offer-body">
-              No pitch decks, no discovery call to get a scope. Jake reads
-              every message personally.
+              No pitch decks, no discovery call to get a scope. I read every
+              message personally.
             </p>
           </div>
           <LetterpressContactForm idPrefix="contact" />
