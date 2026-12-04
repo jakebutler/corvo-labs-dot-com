@@ -83,18 +83,24 @@ describe('reveal island (OD-2 D6)', () => {
   })
 
   it('the hidden reveal state only exists inside the no-preference gate', () => {
-    const noPref = css.split('@media (prefers-reduced-motion: no-preference)')[1] ?? ''
-    expect(noPref).toContain('lp-reveal-settle')
+    // All no-preference blocks (the hero motion block and the scroll-
+    // reveal block both live behind the gate): the reveal-settle keyframes
+    // must exist in at least one of them.
+    const noPrefBlocks = css.split('@media (prefers-reduced-motion: no-preference)').slice(1)
+    expect(noPrefBlocks.length).toBeGreaterThanOrEqual(2)
+    expect(noPrefBlocks.some((b) => b.includes('lp-reveal-settle'))).toBe(true)
   })
 
   it('with JS never running, [data-reveal] content stays fully opaque', () => {
     // The pre-hide rule must be gated on the JS-armed root class: without
     // JS the class is never added, so nothing matches the rule and
     // [data-reveal] content computes to its natural opacity of 1.
-    const noPref = css.split('@media (prefers-reduced-motion: no-preference)')[1] ?? ''
-    expect(noPref).toContain('html.lp-reveal-armed .lp [data-reveal]')
+    const noPrefBlocks = css.split('@media (prefers-reduced-motion: no-preference)').slice(1)
+    expect(noPrefBlocks.some((b) => b.includes('html.lp-reveal-armed .lp [data-reveal]'))).toBe(true)
     // The ungated pre-paint hidden selector must be gone.
-    expect(noPref).not.toMatch(/^\.lp \[data-reveal\] \{[^}]*opacity: 0;/m)
+    for (const noPref of noPrefBlocks) {
+      expect(noPref).not.toMatch(/^\.lp \[data-reveal\] \{[^}]*opacity: 0;/m)
+    }
   })
 
   it('arms the hidden state from JS only, before first paint', () => {
