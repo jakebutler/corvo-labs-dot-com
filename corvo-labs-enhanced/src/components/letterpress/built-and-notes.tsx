@@ -47,7 +47,7 @@ export function HomeBuilt() {
             <div className="db-mark">
               Fresh<span>proof</span>
             </div>
-            <div className="db-sub">freshproof.io · coming soon</div>
+            <div className="db-sub">freshproof.io · launching soon</div>
           </div>
           <h3 className="bc-name">Freshproof</h3>
           <p className="bc-body">
