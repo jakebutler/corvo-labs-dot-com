@@ -7,7 +7,7 @@ import { AnimatedGradientText } from '@/components/magicui/animated-gradient-tex
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact — Start Your AI Journey | Corvo Labs',
   description:
-    "Schedule a free consultation with Corvo Labs. Let's discuss how we can transform your healthcare workflows with responsible AI solutions.",
+    'Get in touch with Corvo Labs. Tell Jake what you are working on, or book a 30-minute intro call directly.',
   path: '/contact',
 })
 
@@ -27,10 +27,12 @@ export default function ContactPage() {
                 letterSpacing: '-0.02em',
               }}
             >
-              Start Your <AnimatedGradientText colorFrom="#FF6B47" colorTo="#9c40ff" className="text-5xl md:text-6xl xl:text-7xl">AI Journey</AnimatedGradientText>
+              Let&apos;s <AnimatedGradientText colorFrom="#FF6B47" colorTo="#9c40ff" className="text-5xl md:text-6xl xl:text-7xl">Talk</AnimatedGradientText>
             </h1>
             <p className="text-body text-xl md:text-2xl text-gray-600 leading-relaxed mb-8">
-              Schedule a free consultation with our healthcare AI experts. Let&apos;s discuss how we can transform your workflows with responsible AI solutions.
+              Tell me what you are working on and where you are stuck. I read
+              every message and reply personally — or grab time on my calendar
+              right away.
             </p>
           </div>
         </div>
