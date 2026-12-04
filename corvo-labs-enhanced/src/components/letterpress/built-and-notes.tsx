@@ -149,7 +149,7 @@ export function HomeFieldNotes({ posts }: { posts: BlogPost[] }) {
       </div>
       <div className="fn-grid">
         {posts.map((post, i) => (
-          <article className={`fn-card fn-${i + 1}`} key={post.slug}>
+          <article className={`fn-card fn-${i + 1}`} key={post.slug} data-reveal>
             <p className="fn-cat">
               Field note · {CATEGORY_LABELS[post.category] ?? post.category}
             </p>

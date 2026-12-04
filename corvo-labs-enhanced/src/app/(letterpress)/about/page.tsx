@@ -158,7 +158,7 @@ export default function AboutPage() {
               </thead>
               <tbody>
                 {RECORD.map((r) => (
-                  <tr key={r.org}>
+                  <tr key={r.org} data-reveal>
                     <th scope="row">{r.org}</th>
                     <td>{r.role}</td>
                     <td>{r.years}</td>

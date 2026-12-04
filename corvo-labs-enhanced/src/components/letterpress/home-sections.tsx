@@ -160,7 +160,7 @@ export function HomeFounder() {
           </div>
         </div>
 
-        <div className="founder-plate">
+        <div className="founder-plate" data-reveal>
           {/* eslint-disable-next-line @next/next/no-img-element -- plain img keeps the plate server-rendered; the file is pre-sized */}
           <img
             src="/images/jake-headshot.jpg"
