@@ -5,6 +5,35 @@
    Scoped under .lp (Letterpress root) so the blog keeps its current look.
    ========================================================================== */
 
+/* Compact reset: this sheet was tuned against Tailwind's preflight; the
+   commercial pages no longer load it, so normalize here instead. */
+.lp *,
+.lp *::before,
+.lp *::after {
+  box-sizing: border-box;
+}
+.lp h1,
+.lp h2,
+.lp h3,
+.lp h4,
+.lp p,
+.lp ul,
+.lp ol,
+.lp figure,
+.lp blockquote {
+  margin: 0;
+  padding: 0;
+}
+.lp ul,
+.lp ol {
+  list-style: none;
+}
+.lp img,
+.lp svg {
+  display: block;
+  max-width: 100%;
+}
+
 .lp {
   --lp-paper: #e9e5d8;
   --lp-paper2: #f5f2e9;

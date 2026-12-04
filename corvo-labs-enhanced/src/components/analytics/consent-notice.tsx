@@ -39,33 +39,21 @@ export function ConsentNotice() {
   }
 
   return (
-    <div
-      role="region"
-      aria-label="Cookie and analytics consent"
-      className="fixed bottom-0 inset-x-0 z-50 bg-gray-900 text-white p-4 shadow-lg"
-    >
-      <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-sm text-gray-100 text-center sm:text-left">
+    <div role="region" aria-label="Cookie and analytics consent" className="cn-bar">
+      <div className="cn-inner">
+        <p className="cn-text">
           We use privacy-friendly analytics to understand how the site is used, only with your
           consent. See our{' '}
-          <Link href="/privacy" prefetch={false} className="underline hover:text-accent">
+          <Link href="/privacy" prefetch={false}>
             privacy policy
           </Link>
           .
         </p>
-        <div className="flex gap-3 flex-shrink-0">
-          <button
-            type="button"
-            onClick={() => decide('denied')}
-            className="px-4 py-2 text-sm rounded-lg border border-gray-500 text-gray-200 hover:bg-gray-800 transition-colors"
-          >
+        <div className="cn-actions">
+          <button type="button" onClick={() => decide('denied')} className="cn-btn">
             Decline
           </button>
-          <button
-            type="button"
-            onClick={() => decide('granted')}
-            className="px-4 py-2 text-sm rounded-lg bg-accent text-gray-900 font-semibold hover:bg-accent-600 transition-colors"
-          >
+          <button type="button" onClick={() => decide('granted')} className="cn-btn-primary">
             Accept
           </button>
         </div>

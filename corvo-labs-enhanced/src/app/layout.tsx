@@ -1,5 +1,4 @@
-import './globals.css'
-import '../styles/letterpress.css'
+import '../styles/consent.css'
 import { cn } from '@/lib/utils'
 import type { Metadata, Viewport } from 'next'
 import {

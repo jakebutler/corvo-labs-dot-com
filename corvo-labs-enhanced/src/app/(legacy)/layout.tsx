@@ -1,3 +1,4 @@
+import '../globals.css'
 import LegacyChrome from '@/components/letterpress/legacy-chrome'
 import { ScrollProgress } from '@/components/magicui/scroll-progress'
 

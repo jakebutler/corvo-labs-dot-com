@@ -1,3 +1,4 @@
+import '../../styles/letterpress.css'
 import { LetterpressNav } from '@/components/letterpress/nav'
 import { LetterpressFooter } from '@/components/letterpress/footer'
 import { CrowSprite } from '@/components/letterpress/crow'
