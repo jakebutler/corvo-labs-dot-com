@@ -10,6 +10,9 @@ const youngSerif = localFont({
   style: 'normal',
   variable: '--font-young-serif',
   display: 'swap',
+  // Not preloaded: the headline repaints from the fallback a beat later, and
+  // the preload budget belongs to the body font the LCP element paints in.
+  preload: false,
 })
 
 const career = localFont({
@@ -18,6 +21,7 @@ const career = localFont({
   style: 'normal',
   variable: '--font-career',
   display: 'swap',
+  preload: false,
 })
 
 const alegreyaSans = localFont({
@@ -27,6 +31,8 @@ const alegreyaSans = localFont({
   ],
   variable: '--font-alegreya',
   display: 'swap',
+  // Preloaded: this face paints the hero lede, the page's LCP element.
+  preload: true,
 })
 
 // Space Grotesk stands in for Cabinet Grotesk (the original wordmark face,
@@ -37,6 +43,10 @@ const cabinetGrotesk = Space_Grotesk({
   weight: ['400', '500', '600', '700'],
   variable: '--font-cabinet-grotesk',
   display: 'swap',
+  // Blog-chrome face only; never paints above the fold on a commercial
+  // page, so its four weights must not compete with the Letterpress
+  // preloads in the critical window.
+  preload: false,
 })
 
 export { youngSerif, career, alegreyaSans, cabinetGrotesk }

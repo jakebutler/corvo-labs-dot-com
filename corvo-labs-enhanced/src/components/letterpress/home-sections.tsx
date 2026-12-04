@@ -28,10 +28,10 @@ export function HomeHero() {
             them in and stay accountable for the result.
           </p>
           <div className="hero-ctas">
-            <Link href="/contact" className="btn btn-primary">
+            <Link href="/contact" prefetch={false} className="btn btn-primary">
               Talk about a project
             </Link>
-            <Link href="/projects/sample-enrollment-diagnostic" className="btn btn-ghost">
+            <Link href="/projects/sample-enrollment-diagnostic" prefetch={false} className="btn btn-ghost">
               See a sample Enrollment Diagnostic
             </Link>
           </div>
@@ -39,7 +39,7 @@ export function HomeHero() {
 
         <div className="perch" role="complementary" aria-label="Sample diagnostic artifact">
           <div className="perch-crow" aria-hidden="true">
-            <Crow width={250} suffix="hero" />
+            <Crow width={250} />
           </div>
           <div className="perch-panel">
             <FunnelReadout />
@@ -68,7 +68,7 @@ export function HomeProof() {
             act on.
           </p>
           <div className="proof-ctas">
-            <Link href="/projects/sample-enrollment-diagnostic" className="btn btn-primary">
+            <Link href="/projects/sample-enrollment-diagnostic" prefetch={false} className="btn btn-primary">
               See the illustrative example
             </Link>
           </div>
@@ -115,11 +115,11 @@ export function HomeOffer() {
           <p className="offer-follow">
             From there, I design and build the fixes myself, alongside your
             engineers when you have them. Teams also bring me in to{' '}
-            <Link href="/services#product-validation">test a product decision</Link> or{' '}
-            <Link href="/services#ai-workflows">evaluate an AI workflow</Link>.
+            <Link href="/services#product-validation" prefetch={false}>test a product decision</Link> or{' '}
+            <Link href="/services#ai-workflows" prefetch={false}>evaluate an AI workflow</Link>.
           </p>
           <div className="offer-ctas">
-            <Link href="/contact" className="btn btn-primary">
+            <Link href="/contact" prefetch={false} className="btn btn-primary">
               Talk through your enrollment funnel
             </Link>
           </div>
@@ -127,7 +127,7 @@ export function HomeOffer() {
 
         <div className="offer-visual">
           <div className="founder-plate crow-on-ink">
-            <Crow width={210} suffix="offer" variant="paper" ariaHidden />
+            <Crow width={210} variant="paper" ariaHidden />
             <p className="fp-cap">One studio · one accountable pair of hands</p>
           </div>
         </div>
@@ -153,14 +153,14 @@ export function HomeFounder() {
             through implementation.
           </p>
           <div className="offer-ctas">
-            <Link href="/about" className="btn btn-ghost">
+            <Link href="/about" prefetch={false} className="btn btn-ghost">
               About Jake
             </Link>
           </div>
         </div>
 
         <div className="founder-plate crow-on-ink">
-          <Crow width={210} suffix="founder" variant="paper" ariaHidden />
+          <Crow width={210} variant="paper" ariaHidden />
           <p className="fp-cap">Jake Butler · Corvo Labs</p>
         </div>
       </div>

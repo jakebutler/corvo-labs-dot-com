@@ -98,7 +98,7 @@ export default function SampleEnrollmentDiagnosticPage() {
             </p>
           </div>
           <div className="perch-crow diag-crow" aria-hidden="true">
-            <Crow width={210} suffix="diag" />
+            <Crow width={210} />
           </div>
         </div>
       </section>
@@ -141,7 +141,7 @@ export default function SampleEnrollmentDiagnosticPage() {
             {FINDINGS.map((f) => (
               <article className="ocard" key={f.priority}>
                 <span className="oc-tag">Priority {f.priority}</span>
-                <h3>{f.finding}</h3>
+                <h2>{f.finding}</h2>
                 <p className="oc-promise">{f.evidence}</p>
               </article>
             ))}

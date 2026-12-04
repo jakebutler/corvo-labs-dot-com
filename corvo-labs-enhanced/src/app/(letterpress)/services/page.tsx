@@ -131,7 +131,7 @@ export default function ServicesPage() {
           {OFFERS.map((offer) => (
             <article className="ocard" key={offer.id} id={offer.id}>
               <span className={`oc-tag${offer.tagHot ? ' hot' : ''}`}>{offer.tag}</span>
-              <h3>{offer.name}</h3>
+              <h2>{offer.name}</h2>
               <p className="oc-dur">{offer.duration}</p>
               <p className="oc-promise">{offer.promise}</p>
               <ul>

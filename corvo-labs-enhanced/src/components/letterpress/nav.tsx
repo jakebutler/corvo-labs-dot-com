@@ -29,7 +29,7 @@ export function LetterpressNav() {
     <header className="lp-nav">
       <Link href="/" className="wordmark" aria-label="Corvo Labs — home">
         <span className="wm-crow" aria-hidden="true">
-          <Crow width={40} suffix="nav" ariaHidden />
+          <Crow width={40} ariaHidden />
         </span>
         Corvo Labs
       </Link>
@@ -39,12 +39,13 @@ export function LetterpressNav() {
           <Link
             key={href}
             href={href}
+            prefetch={false}
             aria-current={isCurrent(href) ? 'page' : undefined}
           >
             {label}
           </Link>
         ))}
-        <Link href="/contact" className="cta-mini">
+        <Link href="/contact" prefetch={false} className="cta-mini">
           Start with a Diagnostic
         </Link>
       </nav>

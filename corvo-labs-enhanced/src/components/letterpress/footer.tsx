@@ -10,12 +10,12 @@ export function LetterpressFooter() {
     <footer className="footer">
       <div className="fwm">Corvo Labs</div>
       <nav className="footer-links" aria-label="Footer">
-        <Link href="/services">Services</Link>
-        <Link href="/projects">Projects</Link>
-        <Link href="/blog">Field notes</Link>
-        <Link href="/about">About</Link>
-        <Link href="/contact">Contact</Link>
-        <Link href="/privacy">Privacy</Link>
+        <Link href="/services" prefetch={false}>Services</Link>
+        <Link href="/projects" prefetch={false}>Projects</Link>
+        <Link href="/blog" prefetch={false}>Field notes</Link>
+        <Link href="/about" prefetch={false}>About</Link>
+        <Link href="/contact" prefetch={false}>Contact</Link>
+        <Link href="/privacy" prefetch={false}>Privacy</Link>
       </nav>
       <p className="footer-note">
         Corvo Labs: digital health product and growth consulting. The
