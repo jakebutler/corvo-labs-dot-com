@@ -898,6 +898,9 @@
   position: absolute;
   top: 20px;
   right: 20px;
+  /* Above the visual panel: the badge sits inside the visual's box and
+     must not be painted behind it. */
+  z-index: 1;
   font: 700 11px/1 var(--font-career), var(--font-alegreya), sans-serif;
   letter-spacing: 0.08em;
   padding: 6px 10px;
@@ -950,10 +953,14 @@
   margin-bottom: 18px;
 }
 /* Product-brand visuals (Jake): each card carries its own product mark,
-   not generic Corvo styling. */
+   not generic Corvo styling. Content-driven height: the stacked
+   mark + wordmark + caption must not overflow the fixed panel. */
 .lp .bc-visual.db-visual,
 .lp .bc-visual-fp,
 .lp .bc-visual-db {
+  height: auto;
+  min-height: 92px;
+  padding: 14px 16px;
   gap: 12px;
   flex-direction: column;
 }
@@ -1009,9 +1016,9 @@
   color: var(--lp-paper2);
 }
 .lp .bc-visual .db-sub {
-  position: absolute;
-  bottom: 9px;
-  left: 14px;
+  /* Static caption: in the column layout an absolutely positioned sub
+     would overlap the wordmark. */
+  position: static;
   font: 700 11px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
   letter-spacing: 0.08em;
   color: #a99e88;
