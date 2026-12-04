@@ -100,10 +100,11 @@ export default function AboutPage() {
       </section>
 
       <section className="section">
-        <div className="wrap">
-          <p className="eyebrow"><SectionIcon kind="feather" />The arc</p>
-          <h2 className="h2">Nearly twenty years of products that help people decide and act.</h2>
-          <div className="arc">
+        <div className="wrap arc-grid">
+          <div>
+            <p className="eyebrow"><SectionIcon kind="feather" />The arc</p>
+            <h2 className="h2">Nearly twenty years of products that help people decide and act.</h2>
+            <div className="arc">
             <p>
               I got here from the consumer side. At Life360, as the founding
               product manager, I learned how a product earns a place in
@@ -133,6 +134,10 @@ export default function AboutPage() {
               patient decision context, and Freshproof is the studio&rsquo;s
               newest build.
             </p>
+            </div>
+          </div>
+          <div className="about-visual" data-reveal>
+            <ArcTimeline />
           </div>
         </div>
       </section>
@@ -188,6 +193,9 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+          <div className="about-visual" data-reveal>
+            <DecisionDiagram />
+          </div>
         </div>
       </section>
 
@@ -206,6 +214,13 @@ export default function AboutPage() {
                 How the diagnostic works
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+ </div>
           </div>
         </div>
       </section>

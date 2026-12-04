@@ -307,6 +307,78 @@
   font: 400 17px/1.65 var(--font-alegreya), Georgia, sans-serif;
   color: var(--lp-ink);
 }
+/* About section visuals (OD-2 D4): text column + right-hand diagram. */
+.lp .arc-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.lp .about-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lp .about-visual-svg {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+}
+.lp .about-visual-svg .av-year {
+  font: 700 13px var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.04em;
+}
+.lp .about-visual-svg .av-label {
+  font: 600 11.5px var(--font-alegreya), Georgia, sans-serif;
+}
+/* Grayscale logo band beside the record table. */
+.lp .logo-band-wrap {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--lp-rule-soft);
+}
+.lp .logo-band-cap {
+  font: 700 12.5px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lp-muted);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.lp .logo-band-cap .sic {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lp .logo-band {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+  align-items: center;
+}
+.lp .logo-band li {
+  background: var(--lp-paper2);
+  border: 1px solid var(--lp-rule-soft);
+  border-radius: 3px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: center;
+}
+.lp .logo-band img {
+  /* Pre-baked grayscale plates at reduced strength on the paper tokens. */
+  width: 150px;
+  height: auto;
+  opacity: 0.72;
+}
 .lp .hero-ctas {
   margin-top: 34px;
   display: flex;
@@ -1645,6 +1717,7 @@
   .lp .proof-grid,
   .lp .offer-grid,
   .lp .founder-grid,
+  .lp .arc-grid,
   .lp .built-grid,
   .lp .fn-grid,
   .lp .contact-grid {
