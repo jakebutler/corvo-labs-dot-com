@@ -58,12 +58,6 @@ const RECORD = [
     years: '2008 to 2010',
     work: 'Consumer product established at product-market fit and carried through the growth stage.',
   },
-  {
-    org: 'University Pipeline',
-    role: 'GM and VP Mobile Products',
-    years: '2006 to 2008',
-    work: 'General management and mobile products.',
-  },
 ]
 
 const METHOD = [
