@@ -86,6 +86,23 @@ describe('reveal island (OD-2 D6)', () => {
     const noPref = css.split('@media (prefers-reduced-motion: no-preference)')[1] ?? ''
     expect(noPref).toContain('lp-reveal-settle')
   })
+
+  it('with JS never running, [data-reveal] content stays fully opaque', () => {
+    // The pre-hide rule must be gated on the JS-armed root class: without
+    // JS the class is never added, so nothing matches the rule and
+    // [data-reveal] content computes to its natural opacity of 1.
+    const noPref = css.split('@media (prefers-reduced-motion: no-preference)')[1] ?? ''
+    expect(noPref).toContain('html.lp-reveal-armed .lp [data-reveal]')
+    // The ungated pre-paint hidden selector must be gone.
+    expect(noPref).not.toMatch(/^\.lp \[data-reveal\] \{[^}]*opacity: 0;/m)
+  })
+
+  it('arms the hidden state from JS only, before first paint', () => {
+    // The arming class is added by a parser-blocking inline script the
+    // island ships ahead of the page body — no second client island.
+    expect(island).toContain("classList.add('lp-reveal-armed')")
+    expect(island).toContain('<script')
+  })
 })
 
 describe('lint enforcement (OD-2 D7c)', () => {
@@ -105,8 +122,11 @@ describe('lint enforcement (OD-2 D7c)', () => {
   })
 
   const linter = new Linter({ configType: 'eslintrc' })
-  const rules = (override?.rules ?? {}) as Record<string, unknown>
-  const parseOptions = {
+  const rules = (override?.rules ?? {}) as Linter.RulesRecord
+  // Typed as LegacyConfig so tsc checks parserOptions and rules against
+  // the real eslint contract (OD-2 review fix: the untyped object failed
+  // tsc on ecmaVersion and the rules index signature).
+  const parseOptions: Linter.LegacyConfig = {
     parserOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

@@ -82,6 +82,13 @@
   --lp-wash-green: #d7d7ca;
   --lp-wash-orange: #e8d4c4;
 
+  /* Chalk stroke greens: the hand-drawn check strokes on the dark Built
+     card panels (dB badge, Freshproof stamp). Named from the pre-token
+     hex literals they replace (OD-2 review fix); both sit inside the
+     product marks' own palettes. */
+  --lp-chalk: #173d24;
+  --lp-chalk-lite: #8fd6b7;
+
   color: var(--lp-ink);
   background: var(--lp-paper);
   font-family: var(--font-alegreya), Georgia, serif;
@@ -1673,12 +1680,14 @@
 /* ==========================================================================
    Scroll reveals (OD-2 D6) — CSS-only, armed by the RevealIsland client
    island (letterpress/reveal.tsx) toggling .lp-revealed on [data-reveal]
-   elements. No hidden state outside the no-preference gate: without JS or
-   with reduced motion everything renders statically and fully opaque.
+   elements. The initial hidden state only applies once JS has armed it
+   (html.lp-reveal-armed, added by the island's pre-paint inline script),
+   so without JS — or with reduced motion — everything renders statically
+   and fully opaque.
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
-  .lp [data-reveal] {
+  html.lp-reveal-armed .lp [data-reveal] {
     opacity: 0;
     transform: translateY(14px);
   }
