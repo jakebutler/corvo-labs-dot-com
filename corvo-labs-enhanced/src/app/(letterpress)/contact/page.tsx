@@ -50,8 +50,9 @@ export default function ContactPage() {
             <p className="eyebrow"><SectionIcon kind="envelope" />The form</p>
             <h2 className="h2">Send the note.</h2>
             <p className="offer-body">
-              No pitch decks, no discovery call to get a scope. I read every
-              message personally.
+              No pitch decks, no discovery call to get a scope. Tell me where
+              your funnel is stuck — I read every message personally and
+              you&rsquo;ll get a first read back, not a form letter.
             </p>
           </div>
           <LetterpressContactForm idPrefix="contact" />
