@@ -1,0 +1,139 @@
+import { describe, expect, it } from 'bun:test'
+import { Linter } from 'eslint'
+import { readFileSync, existsSync } from 'node:fs'
+import path from 'node:path'
+
+/**
+ * OD-2 deliverable tests: the Letterpress laggard pages (Field Notes
+ * index, privacy), the green contact wash, the reveal island's
+ * reduced-motion behavior, and the lint enforcement that keeps raw hex
+ * and inline styles off the Letterpress surface.
+ */
+
+const root = process.cwd()
+const lpApp = path.join(root, 'src/app/(letterpress)')
+const read = (p: string) => readFileSync(path.join(root, p), 'utf8')
+
+describe('field notes index (OD-2 D1)', () => {
+  const page = read('src/app/(letterpress)/blog/page.tsx')
+
+  it('renders Letterpress markers', () => {
+    expect(page).toContain('pagehead')
+    expect(page).toContain('eyebrow')
+    expect(page).toContain('fn-card')
+  })
+
+  it('sources posts from lib/blog and keeps server rendering', () => {
+    expect(page).toContain('getBlogPosts')
+    expect(page).not.toContain("from 'framer-motion'")
+    expect(page).not.toContain("'use client'")
+  })
+
+  it('replaced the legacy index page', () => {
+    expect(existsSync(path.join(lpApp, '../(legacy)/blog/page.tsx'))).toBe(false)
+  })
+})
+
+describe('privacy (OD-2 D2)', () => {
+  const page = read('src/app/(letterpress)/privacy/page.tsx')
+
+  it('renders Letterpress markers', () => {
+    expect(page).toContain('pagehead')
+    expect(page).toContain('section')
+  })
+
+  it('carries no inline style props', () => {
+    expect(page).not.toContain('style={{')
+    expect(page).not.toContain('Cabinet Grotesk')
+  })
+})
+
+describe('contact wash (OD-2 D3)', () => {
+  it('both contact sections use the green wash', () => {
+    const home = read('src/app/(letterpress)/page.tsx')
+    const contact = read('src/app/(letterpress)/contact/page.tsx')
+    for (const [name, src] of [['home', home], ['contact', contact]] as const) {
+      expect(src).toContain('wash-green')
+      expect(src).not.toContain('wash-orange')
+    }
+  })
+})
+
+describe('reveal island (OD-2 D6)', () => {
+  const island = read('src/components/letterpress/reveal.tsx')
+  const css = read('src/styles/letterpress.css')
+
+  it('arms reveals with an IntersectionObserver', () => {
+    expect(island).toContain("'use client'")
+    expect(island).toContain('IntersectionObserver')
+    expect(island).toContain('data-reveal')
+    expect(island).not.toContain('framer-motion')
+  })
+
+  it('skips observing under prefers-reduced-motion: reduce', () => {
+    expect(island).toContain('(prefers-reduced-motion: reduce)')
+    expect(island).toContain("classList.add('lp-revealed')")
+  })
+
+  it('the reduce block forces every reveal element static and opaque', () => {
+    const reduce = css.split('@media (prefers-reduced-motion: reduce)')[1] ?? ''
+    expect(reduce).toContain('[data-reveal]')
+    expect(reduce).toContain('opacity: 1 !important')
+    expect(reduce).toContain('animation: none !important')
+  })
+
+  it('the hidden reveal state only exists inside the no-preference gate', () => {
+    const noPref = css.split('@media (prefers-reduced-motion: no-preference)')[1] ?? ''
+    expect(noPref).toContain('lp-reveal-settle')
+  })
+})
+
+describe('lint enforcement (OD-2 D7c)', () => {
+  const eslintrc = JSON.parse(read('.eslintrc.json')) as {
+    overrides?: Array<{
+      files?: string[]
+      excludedFiles?: string[]
+      rules: Record<string, unknown>
+    }>
+  }
+  const override = eslintrc.overrides?.find((o) => o.excludedFiles?.includes('src/components/letterpress/funnel-readout.tsx'))
+
+  it('scopes the ban to the letterpress surface with the funnel-readout allowlist', () => {
+    expect(override).toBeDefined()
+    expect(override?.files).toContain('src/components/letterpress/**/*.{ts,tsx}')
+    expect(override?.files).toContain('src/app/(letterpress)/**/*.{ts,tsx}')
+  })
+
+  const linter = new Linter({ configType: 'eslintrc' })
+  const rules = (override?.rules ?? {}) as Record<string, unknown>
+  const parseOptions = {
+    parserOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      ecmaFeatures: { jsx: true },
+    },
+    rules,
+  }
+
+  it('plants an inline style violation and the rule fires (then reverts in-memory)', () => {
+    const messages = linter.verify('<div style={{ color: "red" }} />', parseOptions)
+    expect(messages.length).toBeGreaterThan(0)
+    expect(messages[0]?.message).toContain('Inline style props are banned')
+  })
+
+  it('plants a hex literal and the rule fires', () => {
+    const messages = linter.verify('const c = "#ff0000"', parseOptions)
+    expect(messages.length).toBeGreaterThan(0)
+    expect(messages[0]?.message).toContain('Raw hex colors are banned')
+  })
+
+  it('plants a raw <style> element and the rule fires', () => {
+    const messages = linter.verify('const x = <style>{"p{}"}</style>', parseOptions)
+    expect(messages.length).toBeGreaterThan(0)
+    expect(messages[0]?.message).toContain('Raw <style> elements are banned')
+  })
+  it('token-driven markup passes clean', () => {
+    const messages = linter.verify('<div className="plate"><span /></div>', parseOptions)
+    expect(messages.length).toBe(0)
+  })
+})
