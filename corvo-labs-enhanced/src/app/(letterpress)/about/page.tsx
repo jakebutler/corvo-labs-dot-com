@@ -11,9 +11,10 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/about',
 })
 
-// Verified career record, most recent first. Roles, scopes and dates only:
-// no outcome figures. Qualitative by policy; any metric added later needs
-// Jake's confirmation in the PR.
+// Verified career record, most recent first. Roles, scopes and dates only,
+// plus the scale figures Jake confirmed in chat (the Form Health patient
+// count; listed as "figures to confirm" in the PR). Qualitative by policy:
+// no outcome figures. Any metric added later needs Jake's confirmation in the PR.
 const RECORD = [
   {
     org: 'Corvo Labs',
@@ -31,13 +32,13 @@ const RECORD = [
     org: 'Form Health',
     role: 'Head of Product',
     years: '2021 to 2025',
-    work: 'Owned the patient experience and built the end-to-end product development process across operations, clinical, marketing and admin for nationwide expansion.',
+    work: 'Scaled a telehealth medical clinic across the US from under 100 to over 10,000 patients, and pivoted it from direct-to-consumer to B2B2C through employer plan sponsors, with a pharma integration via LillyDirect.',
   },
   {
-    org: 'Rally Health',
+    org: 'Rally Health and Optum',
     role: 'Senior PM, then Product Lead, Rally Recover, then Director of Product Strategy',
     years: '2017 to 2021',
-    work: 'Post-acute surgical recovery connecting patients and care teams; the flagship mobile app; behavioral design.',
+    work: 'Population health programs at consumer scale, and value-based clinical care.',
   },
   {
     org: 'athenahealth',
@@ -49,13 +50,13 @@ const RECORD = [
     org: 'MeYou Health',
     role: 'Product Manager',
     years: '2010 to 2016',
-    work: 'Walkadoo, a clinically validated walking app, plus Facebook products.',
+    work: 'Launched Walkadoo, a clinically validated walking program, and ran a randomized controlled trial (RCT) to prove what actually moved patients.',
   },
   {
     org: 'Life360',
     role: 'Founding product manager',
     years: '2008 to 2010',
-    work: 'Founding product role at the start of the company.',
+    work: 'Consumer product established at product-market fit and carried through the growth stage.',
   },
   {
     org: 'University Pipeline',
@@ -94,10 +95,11 @@ export default function AboutPage() {
             A studio of one, <span className="hb">accountable</span> for the work.
           </h1>
           <p className="lede">
-            Corvo Labs is me, Jake Butler. Every engagement runs through me:
-            the product judgment, the design, and the build. If a job needs
-            engineering hands beyond mine, I bring them in and stay
-            accountable for the result.
+            Corvo Labs is founder-led, with extensive product experience
+            across consumer, mobile, and health tech. Every engagement runs
+            through our founder, Jake: the product judgment, the design, and
+            the build. If a job needs engineering hands beyond his, he brings
+            them in and stays accountable for the result.
           </p>
         </div>
       </section>
@@ -111,7 +113,7 @@ export default function AboutPage() {
               I got here from the consumer side. At Life360, as the founding
               product manager, I learned how a product earns a place in
               people&rsquo;s daily routines. At MeYou Health I spent six years on
-              Walkadoo, a clinically validated walking app, and on Facebook
+              Walkadoo, a clinically validated walking program, and on Facebook
               products, where I saw how small prompts move behavior and how
               rarely that survives contact with real life.
             </p>
@@ -167,10 +169,10 @@ export default function AboutPage() {
             </table>
           </div>
           <p className="tbl-note">
-            Employment record, most recent first. Roles, scopes and dates as
-            fact; no outcome figures, because the studio does not republish
-            other companies&rsquo; results. Titles and dates available on
-            request.
+            Employment record, most recent first. Roles, scopes, dates and
+            scale as fact; no outcome figures, because the studio does not
+            republish other companies&rsquo; results. Titles and dates available
+            on request.
           </p>
         </div>
       </section>
