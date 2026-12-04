@@ -44,7 +44,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section wash-orange">
+      <section className="section wash-green">
         <div className="wrap contact-grid">
           <div>
             <p className="eyebrow"><SectionIcon kind="envelope" />The form</p>

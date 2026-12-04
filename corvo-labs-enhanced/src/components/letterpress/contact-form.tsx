@@ -106,7 +106,7 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
     const field = (key: 'name' | 'email' | 'message') => `${idPrefix}-${key}`
 
     return (
-        <form className="cform" onSubmit={handleSubmit} noValidate>
+        <form className="cform" data-reveal onSubmit={handleSubmit} noValidate>
             {/* Honeypot: hidden from people, filled only by bots. The API drops these. */}
             <div aria-hidden="true" hidden>
                 <label htmlFor={`${idPrefix}-company`}>Company</label>

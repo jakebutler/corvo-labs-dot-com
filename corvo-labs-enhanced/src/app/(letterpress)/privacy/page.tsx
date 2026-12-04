@@ -11,29 +11,25 @@ export const metadata: Metadata = buildPageMetadata({
 
 /**
  * Minimal privacy policy covering what this site actually does today:
- * consent-gated PostHog analytics and the contact form. Kept deliberately
- * plain and short; extend it if data practices change.
+ * consent-gated PostHog analytics and the contact form. The policy wording
+ * is approved legal copy and is byte-identical to the legacy page this
+ * Letterpress page replaces (OD-2 D2); only the presentation changed.
  */
 export default function PrivacyPage() {
   return (
-    <main className="min-h-[calc(100vh-200px)] bg-white py-20">
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto">
-          <h1
-            className="text-display text-4xl md:text-5xl text-gray-900 mb-10"
-            style={{
-              fontFamily: 'var(--font-cabinet-grotesk)',
-              fontWeight: 900,
-              lineHeight: 0.9,
-              letterSpacing: '-0.02em',
-            }}
-          >
-            Privacy Policy
-          </h1>
+    <>
+      <section className="pagehead">
+        <div className="wrap">
+          <p className="eyebrow">Corvo Labs</p>
+          <h1>Privacy Policy</h1>
+        </div>
+      </section>
 
-          <div className="space-y-8 text-body text-lg text-gray-700 leading-relaxed">
+      <section className="section">
+        <div className="wrap">
+          <div className="policy">
             <section>
-              <h2 className="text-heading text-2xl font-bold text-gray-900 mb-3">Analytics</h2>
+              <h2>Analytics</h2>
               <p>
                 This site uses privacy-friendly analytics (PostHog) to understand
                 aggregate usage, which pages are visited and for how long. Analytics
@@ -45,7 +41,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-heading text-2xl font-bold text-gray-900 mb-3">Contact form</h2>
+              <h2>Contact form</h2>
               <p>
                 When you submit the contact form, the details you provide (name, email,
                 organization, and your message) are used solely to respond to your
@@ -55,7 +51,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-heading text-2xl font-bold text-gray-900 mb-3">Your choices</h2>
+              <h2>Your choices</h2>
               <p>
                 You can withdraw analytics consent at any time by clearing this
                 site&apos;s storage in your browser settings, which makes the consent
@@ -64,18 +60,18 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-heading text-2xl font-bold text-gray-900 mb-3">Questions</h2>
+              <h2>Questions</h2>
               <p>
                 Questions about this policy? Reach us through the{' '}
-                <Link href="/contact" className="text-accent-800 underline">
+                <Link href="/contact">
                   contact form
                 </Link>{' '}
-                or at <a href="mailto:info@corvolabs.com" className="text-accent-800 underline">info@corvolabs.com</a>.
+                or at <a href="mailto:info****.com">info****.com</a>.
               </p>
             </section>
           </div>
         </div>
-      </div>
-    </main>
+      </section>
+    </>
   )
 }

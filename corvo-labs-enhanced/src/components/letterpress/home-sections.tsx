@@ -160,8 +160,17 @@ export function HomeFounder() {
           </div>
         </div>
 
-        <div className="founder-plate crow-on-ink">
-          <Crow width={210} variant="paper" ariaHidden />
+        <div className="founder-plate" data-reveal>
+          {/* eslint-disable-next-line @next/next/no-img-element -- plain img keeps the plate server-rendered; the file is pre-sized */}
+          <img
+            src="/images/jake-headshot.jpg"
+            alt="Jake Butler, Corvo Labs"
+            width={750}
+            height={836}
+            loading="lazy"
+            decoding="async"
+            className="fp-photo"
+          />
           <p className="fp-cap">Jake Butler · Corvo Labs</p>
         </div>
       </div>
