@@ -33,7 +33,7 @@ export default function Home() {
       <HomeBuilt />
       <HomeFieldNotes posts={posts} />
 
-      <section className="section rule-top wash-orange">
+      <section className="section rule-top wash-green">
         <div className="wrap contact-grid">
           <div>
             <p className="eyebrow"><SectionIcon kind="envelope" />Contact</p>

@@ -73,7 +73,12 @@
 
   /* Section washes: the teal and coral at 10% over the bone paper. Every
      text token on a wash stays above AA body contrast (--lp-muted is
-     5.2:1 on green, 5.3:1 on orange; --lp-coral-text 6.4:1 on orange). */
+     5.2:1 on green, 5.3:1 on orange; --lp-coral-text 6.4:1 on orange).
+     Green-wash certification (OD-2, computed per WCAG 2.x relative
+     luminance): --lp-coral-d #b02a0b on --lp-wash-green #d7d7ca is
+     4.55:1 — AA body-passing, so form error text keeps --lp-coral-d on
+     the green wash (the darker --lp-coral-text measures 6.32:1 on green
+     if a future change needs more margin). */
   --lp-wash-green: #d7d7ca;
   --lp-wash-orange: #e8d4c4;
 
