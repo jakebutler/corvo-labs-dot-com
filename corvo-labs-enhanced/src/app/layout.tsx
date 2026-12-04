@@ -3,7 +3,12 @@ import '../styles/letterpress.css'
 import { cn } from '@/lib/utils'
 import type { Metadata, Viewport } from 'next'
 import { SiteChrome } from '@/components/letterpress/site-chrome'
-import { cabinetGrotesk } from './fonts'
+import {
+  youngSerif,
+  career,
+  alegreyaSans,
+  cabinetGrotesk,
+} from './fonts'
 import { ScrollProgress } from '@/components/magicui/scroll-progress'
 import { PostHogProvider } from '@/components/analytics/posthog-provider'
 import { ConsentNotice } from '@/components/analytics/consent-notice'
@@ -51,7 +56,13 @@ export default function RootLayout({
           async
         />
       </head>
-      <body className={cn("min-h-screen bg-white text-gray-900 antialiased", cabinetGrotesk.variable)}>
+      <body className={cn(
+        "min-h-screen bg-white text-gray-900 antialiased",
+        cabinetGrotesk.variable,
+        youngSerif.variable,
+        career.variable,
+        alegreyaSans.variable,
+      )}>
         <PostHogProvider>
         <ConsentNotice />
         <SiteChrome>

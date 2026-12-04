@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
-import { Crow } from '@/components/letterpress/crow'
 import { HomeBuilt } from '@/components/letterpress/built-and-notes'
 
 export const metadata: Metadata = buildPageMetadata({
@@ -57,23 +56,17 @@ export default function AboutPage() {
   return (
     <>
       <section className="pagehead">
-        <div className="wrap about-head">
-          <div>
-            <p className="eyebrow">About · Corvo Labs</p>
-            <h1>
-              A studio of one, <span className="it">accountable</span> for the work.
-            </h1>
-            <p className="lede">
-              Corvo Labs is Jake Butler. Every engagement runs through him: the
-              product judgment, the design, and the build. If a job needs
-              engineering hands beyond his, he brings them in and stays
-              accountable for the result.
-            </p>
-          </div>
-          <div className="founder-plate crow-on-ink about-crow">
-            <Crow width={210} suffix="about" variant="paper" ariaHidden />
-            <p className="fp-cap">Jake Butler · Corvo Labs</p>
-          </div>
+        <div className="wrap">
+          <p className="eyebrow">About · Corvo Labs</p>
+          <h1>
+            A studio of one, <span className="hb">accountable</span> for the work.
+          </h1>
+          <p className="lede">
+            Corvo Labs is Jake Butler. Every engagement runs through him: the
+            product judgment, the design, and the build. If a job needs
+            engineering hands beyond his, he brings them in and stays
+            accountable for the result.
+          </p>
         </div>
       </section>
 

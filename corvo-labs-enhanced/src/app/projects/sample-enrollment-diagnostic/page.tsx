@@ -88,7 +88,7 @@ export default function SampleEnrollmentDiagnosticPage() {
               before spending on a migration.
             </p>
 
-            <p className="eyebrow">What the funnel shows</p>
+            <p className="eyebrow eyebrow-gap">What the funnel shows</p>
             <p className="offer-body">
               This example uses one cohort of <b>180 unique eligible
               prospects</b> who started enrollment during one month. Each row
@@ -97,7 +97,7 @@ export default function SampleEnrollmentDiagnosticPage() {
               assignment.
             </p>
           </div>
-          <div className="perch-crow" aria-hidden="true">
+          <div className="perch-crow diag-crow" aria-hidden="true">
             <Crow width={210} suffix="diag" />
           </div>
         </div>

@@ -233,6 +233,23 @@
   border: 1px solid var(--lp-rule-soft);
   pointer-events: none;
 }
+
+/* Sample diagnostic: the crow gets its own static column so it never
+   sits on text. Static (no perch stack, no entrance animation). */
+.lp .diag-grid {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 48px;
+  align-items: center;
+}
+.lp .diag-crow {
+  position: static;
+  transform: none;
+  justify-self: center;
+}
+.lp .diag-crow .crow-svg {
+  width: 210px;
+}
 .lp .perch-cap {
   text-align: center;
   font: 700 10.5px/1 var(--font-career), var(--font-alegreya), sans-serif;
@@ -318,6 +335,10 @@
   text-transform: uppercase;
   color: var(--lp-coral);
   margin-bottom: 14px;
+}
+/* An eyebrow that opens a block mid-section needs breathing room above it. */
+.lp .eyebrow-gap {
+  margin-top: 34px;
 }
 .lp .h2 {
   font-family: var(--font-young-serif), Georgia, serif;
@@ -1289,6 +1310,17 @@
   .lp .contact-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .lp .diag-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .lp .diag-crow {
+    order: -1;
+    justify-self: flex-start;
+  }
+  .lp .diag-crow .crow-svg {
+    width: 150px;
   }
   .lp .lp-h1 {
     font-size: 38px;
