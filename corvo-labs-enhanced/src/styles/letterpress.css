@@ -340,7 +340,7 @@
   font: 700 12.5px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--lp-coral);
+  color: var(--lp-coral-d);
   margin-bottom: 14px;
 }
 /* An eyebrow that opens a block mid-section needs breathing room above it. */
@@ -436,7 +436,7 @@
 .lp .funnel-sub {
   font: 600 12px/1.5 var(--font-alegreya), sans-serif;
   letter-spacing: 0.05em;
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
   margin-top: 5px;
 }
 .lp .badge-ill {
@@ -453,7 +453,7 @@
   column-gap: 12px;
   font: 600 11px/1 var(--font-alegreya), sans-serif;
   letter-spacing: 0.02em;
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
   padding: 12px 0 8px;
   border-bottom: 1px solid var(--lp-rule-soft);
 }
@@ -534,7 +534,7 @@
   display: block;
   font: 600 11px/1 var(--font-alegreya), sans-serif;
   letter-spacing: 0.02em;
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
 }
 .lp .fflag b {
   display: block;
@@ -562,7 +562,7 @@
   border-top: 2px solid var(--lp-ink);
   font: 500 12px/1.5 var(--font-alegreya), sans-serif;
   letter-spacing: 0.02em;
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
 }
 
 /* ==========================================================================
@@ -576,6 +576,9 @@
   box-shadow:
     6px 7px 0 rgba(24, 19, 16, 0.14),
     0 2px 10px rgba(24, 19, 16, 0.05);
+}
+.lp .memo .offer-body {
+  color: var(--lp-paper2);
 }
 .lp .memo-head {
   font: 700 12px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
@@ -747,7 +750,7 @@
   color: var(--lp-paper2);
 }
 .lp .bc-badge.soon {
-  background: var(--lp-coral);
+  background: var(--lp-coral-d);
   color: #fff3e9;
 }
 .lp .bc-name {
@@ -779,7 +782,7 @@
 .lp .bc-url {
   font: 600 12.5px/1 var(--font-alegreya), sans-serif;
   letter-spacing: 0.06em;
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
   margin-top: 8px;
 }
 .lp .bc-visual {
@@ -870,7 +873,7 @@
 }
 .lp .fn-sub {
   font: 400 16px/1.45 var(--font-career), var(--font-alegreya), sans-serif;
-  color: var(--lp-coral);
+  color: var(--lp-coral-d);
 }
 .lp .fn-meta {
   font: 600 12.5px/1 var(--font-alegreya), sans-serif;
@@ -1000,7 +1003,7 @@
   border-color: var(--lp-coral);
 }
 .lp .cal-note {
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
 }
 .lp .form-ok {
   background: var(--lp-paper2);
@@ -1049,9 +1052,9 @@
   white-space: nowrap;
 }
 .lp .ocard .oc-tag.hot {
-  background: var(--lp-coral);
+  background: var(--lp-coral-d);
 }
-.lp .ocard h3 {
+.lp .ocard h2 {
   font-family: var(--font-young-serif), Georgia, serif;
   font-weight: 400;
   font-size: 23px;
@@ -1065,7 +1068,7 @@
 .lp .ocard .oc-dur {
   font: 600 12px/1 var(--font-alegreya), sans-serif;
   letter-spacing: 0.03em;
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
 }
 .lp .ocard ul {
   list-style: none;
@@ -1095,7 +1098,7 @@
   padding-top: 10px;
   border-top: 1px solid var(--lp-rule-soft);
   font: 500 13px/1.5 var(--font-alegreya), sans-serif;
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
 }
 .lp .plist {
   display: flex;
@@ -1393,8 +1396,13 @@
 .lp .footer-note {
   font: 600 12px/1.5 var(--font-alegreya), sans-serif;
   letter-spacing: 0.06em;
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
   max-width: 560px;
+}
+/* Footer links need a 24px-square tap target (axe target-size). */
+.lp .footer .footer-links a {
+  display: inline-block;
+  padding: 6px 4px;
 }
 .lp .footer a {
   border-bottom: 1.5px solid var(--lp-rule);

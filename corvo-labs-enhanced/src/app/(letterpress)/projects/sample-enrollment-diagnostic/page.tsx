@@ -141,7 +141,7 @@ export default function SampleEnrollmentDiagnosticPage() {
             {FINDINGS.map((f) => (
               <article className="ocard" key={f.priority}>
                 <span className="oc-tag">Priority {f.priority}</span>
-                <h3>{f.finding}</h3>
+                <h2>{f.finding}</h2>
                 <p className="oc-promise">{f.evidence}</p>
               </article>
             ))}
