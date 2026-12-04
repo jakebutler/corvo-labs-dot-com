@@ -19,6 +19,28 @@ type FieldErrors = {
 
 const initialForm = { name: '', email: '', message: '', company: '' }
 
+/**
+ * Wax-seal stamp (Jake round-three review): a scalloped coral seal carrying
+ * the crow glyph, in the fp-stamp idiom. The crow geometry comes from the
+ * CrowSprite defs mounted in the Letterpress layout; custom properties here
+ * recolor it paper-on-coral. Purely decorative — aria-hidden.
+ */
+function WaxSeal() {
+    return (
+        <span className="cform-seal" aria-hidden="true">
+            <svg viewBox="0 0 72 72" width="72" height="72" focusable="false">
+                <path
+                    d="M 36.0 6.0 Q 41.5 11.9 49.0 9.0 Q 51.4 16.7 59.5 17.3 Q 58.3 25.3 65.2 29.3 Q 60.7 36.0 65.2 42.7 Q 58.3 46.7 59.5 54.7 Q 51.4 55.3 49.0 63.0 Q 41.5 60.1 36.0 66.0 Q 30.5 60.1 23.0 63.0 Q 20.6 55.3 12.5 54.7 Q 13.7 46.7 6.8 42.7 Q 11.3 36.0 6.8 29.3 Q 13.7 25.3 12.5 17.3 Q 20.6 16.7 23.0 9.0 Q 30.5 11.9 36.0 6.0 Z"
+                    fill="var(--lp-coral)"
+                />
+                <g transform="translate(18.4 18.4) scale(0.09)">
+                    <use href="#crow-art" />
+                </g>
+            </svg>
+        </span>
+    )
+}
+
 export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string }) {
     const [formData, setFormData] = useState(initialForm)
     const [isSubmitting, setIsSubmitting] = useState(false)
@@ -107,6 +129,24 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
 
     return (
         <form className="cform" data-reveal onSubmit={handleSubmit} noValidate>
+            <WaxSeal />
+            {/* What happens next (Jake round-three review): value-forward
+                microcopy, qualitative only — no response-time promises. */}
+            <ol className="cform-steps" aria-label="What happens next">
+                <li>
+                    <b>1</b>
+                    <span>You describe what&rsquo;s stuck.</span>
+                </li>
+                <li>
+                    <b>2</b>
+                    <span>I reply with a first read on your funnel.</span>
+                </li>
+                <li>
+                    <b>3</b>
+                    <span>If it&rsquo;s a fit, we book 30 minutes.</span>
+                </li>
+            </ol>
+
             {/* Honeypot: hidden from people, filled only by bots. The API drops these. */}
             <div aria-hidden="true" hidden>
                 <label htmlFor={`${idPrefix}-company`}>Company</label>
@@ -202,7 +242,7 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
 
             <div className="cform-actions">
                 <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-                    {isSubmitting ? 'Sending…' : 'Send inquiry'}
+                    {isSubmitting ? 'Sending…' : 'Fix my funnel'}
                 </button>
                 <a className="cal-link" href={CAL_COM_URL} target="_blank" rel="noopener noreferrer">
                     Book a 30-minute call{' '}

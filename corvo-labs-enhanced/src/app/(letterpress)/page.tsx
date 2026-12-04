@@ -39,8 +39,8 @@ export default function Home() {
             <p className="eyebrow"><SectionIcon kind="envelope" />Contact</p>
             <h2 className="h2">Where are people getting stuck?</h2>
             <p className="contact-sub">
-              Tell me what you&apos;re trying to improve and what you already
-              know. A few sentences are enough.
+              Describe what&rsquo;s stuck — a few sentences are enough. You
+              get a first read on your funnel, not a pitch.
             </p>
           </div>
           <LetterpressContactForm idPrefix="home" />

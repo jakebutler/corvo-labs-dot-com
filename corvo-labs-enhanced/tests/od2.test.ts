@@ -83,18 +83,24 @@ describe('reveal island (OD-2 D6)', () => {
   })
 
   it('the hidden reveal state only exists inside the no-preference gate', () => {
-    const noPref = css.split('@media (prefers-reduced-motion: no-preference)')[1] ?? ''
-    expect(noPref).toContain('lp-reveal-settle')
+    // All no-preference blocks (the hero motion block and the scroll-
+    // reveal block both live behind the gate): the reveal-settle keyframes
+    // must exist in at least one of them.
+    const noPrefBlocks = css.split('@media (prefers-reduced-motion: no-preference)').slice(1)
+    expect(noPrefBlocks.length).toBeGreaterThanOrEqual(2)
+    expect(noPrefBlocks.some((b) => b.includes('lp-reveal-settle'))).toBe(true)
   })
 
   it('with JS never running, [data-reveal] content stays fully opaque', () => {
     // The pre-hide rule must be gated on the JS-armed root class: without
     // JS the class is never added, so nothing matches the rule and
     // [data-reveal] content computes to its natural opacity of 1.
-    const noPref = css.split('@media (prefers-reduced-motion: no-preference)')[1] ?? ''
-    expect(noPref).toContain('html.lp-reveal-armed .lp [data-reveal]')
+    const noPrefBlocks = css.split('@media (prefers-reduced-motion: no-preference)').slice(1)
+    expect(noPrefBlocks.some((b) => b.includes('html.lp-reveal-armed .lp [data-reveal]'))).toBe(true)
     // The ungated pre-paint hidden selector must be gone.
-    expect(noPref).not.toMatch(/^\.lp \[data-reveal\] \{[^}]*opacity: 0;/m)
+    for (const noPref of noPrefBlocks) {
+      expect(noPref).not.toMatch(/^\.lp \[data-reveal\] \{[^}]*opacity: 0;/m)
+    }
   })
 
   it('arms the hidden state from JS only, before first paint', () => {
@@ -155,5 +161,62 @@ describe('lint enforcement (OD-2 D7c)', () => {
   it('token-driven markup passes clean', () => {
     const messages = linter.verify('<div className="plate"><span /></div>', parseOptions)
     expect(messages.length).toBe(0)
+  })
+})
+
+describe('Jake round-three feedback (fix/od2-jake-feedback)', () => {
+  const css = read('src/styles/letterpress.css')
+
+  describe('F1 — founder photo framing', () => {
+    const cssFp = css.slice(css.indexOf('.lp .founder-plate .fp-photo'))
+    const rule = cssFp.slice(0, cssFp.indexOf('}'))
+
+    it('the headshot carries no rotation', () => {
+      expect(rule).not.toContain('rotate(')
+      expect(rule).not.toContain('transform:')
+    })
+
+    it('the mat border uses tokens, not raw rgba', () => {
+      expect(rule).toContain('var(--lp-')
+      expect(rule).not.toContain('rgba(')
+    })
+  })
+
+  describe('F2 — contact form card', () => {
+    const form = read('src/components/letterpress/contact-form.tsx')
+
+    it('the CTA reads Fix my funnel', () => {
+      expect(form).toContain("'Fix my funnel'")
+      expect(form).not.toContain('Send inquiry')
+    })
+
+    it('renders the what-happens-next steps', () => {
+      expect(form).toContain('cform-steps')
+      expect(form).toContain('You describe what&rsquo;s stuck.')
+      expect(form).toContain('I reply with a first read on your funnel.')
+      expect(form).toContain('If it&rsquo;s a fit, we book 30 minutes.')
+    })
+
+    it('keeps the Cal.com secondary path and the honeypot', () => {
+      expect(form).toContain('CAL_COM_URL')
+      expect(form).toContain('company')
+    })
+
+    it('the wax seal is decorative and token-fed', () => {
+      expect(form).toContain('cform-seal')
+      expect(form).toContain('aria-hidden="true"')
+      expect(form).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
+    })
+
+    it('new contrast pairs are certified in the css comment block', () => {
+      expect(css).toContain('--lp-coral-text #8a2005 on --lp-paper2 #f5f2e9 = 8.19:1')
+      expect(css).toContain('--lp-muted #5c5344 on --lp-paper2 #f5f2e9 = 6.76:1')
+    })
+
+    it('reduced motion disables the new transitions', () => {
+      const reduce = css.split('@media (prefers-reduced-motion: reduce)')[1] ?? ''
+      expect(reduce).toContain('.lp .cform')
+      expect(reduce).toContain('.lp .cform input')
+    })
   })
 })
