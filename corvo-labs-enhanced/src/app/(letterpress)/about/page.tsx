@@ -11,10 +11,11 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/about',
 })
 
-// Verified career record, most recent first. Roles, scopes and dates only,
-// plus the scale figures Jake confirmed in chat (the Form Health patient
-// count; listed as "figures to confirm" in the PR). Qualitative by policy:
-// no outcome figures. Any metric added later needs Jake's confirmation in the PR.
+// Qualitative career record, most recent first. Roles, scopes and dates only;
+// no scale figures — the Form Health patient figures were omitted at Jake's
+// direction (no public press announcement supports them; listed as "figures
+// to confirm" in the PR). Qualitative by policy: no outcome figures. Any
+// metric added later needs Jake's confirmation in the PR.
 const RECORD = [
   {
     org: 'Corvo Labs',
@@ -32,7 +33,7 @@ const RECORD = [
     org: 'Form Health',
     role: 'Head of Product',
     years: '2021 to 2025',
-    work: 'Scaled a telehealth medical clinic across the US from under 100 to over 10,000 patients, and pivoted it from direct-to-consumer to B2B2C through employer plan sponsors, with a pharma integration via LillyDirect.',
+    work: 'Led product for a telehealth medical clinic as it scaled across the US, pivoting it from direct-to-consumer to B2B2C through employer plan sponsors, with a pharma integration via LillyDirect.',
   },
   {
     org: 'Rally Health and Optum',

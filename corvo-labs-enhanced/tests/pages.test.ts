@@ -76,9 +76,13 @@ describe('commercial page content markers', () => {
     // The studio's own products appear in the record too.
     expect(src).toContain('Corvo Labs')
     expect(src).toContain('The lower dB')
-    // Jake-confirmed record copy (2026-12-04 chat direction).
+    // Jake-confirmed record copy (2026-12-04 chat direction); Form Health
+    // patient figures omitted at Jake's direction (2026-12-04, "Approved -
+    // ship it"): no public press announcement supports them.
     expect(src).toContain('Corvo Labs is founder-led')
-    expect(src).toContain('over 10,000 patients')
+    expect(src).toContain('Led product for a telehealth medical clinic as it scaled across the US')
+    expect(src).not.toContain('10,000')
+    expect(src).not.toContain('under 100')
     expect(src).toContain('LillyDirect')
     expect(src).toContain('randomized controlled trial (RCT)')
   })
