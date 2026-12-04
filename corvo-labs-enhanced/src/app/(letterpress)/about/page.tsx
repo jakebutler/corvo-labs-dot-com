@@ -7,7 +7,7 @@ import { SectionIcon } from '@/components/letterpress/section-icon'
 export const metadata: Metadata = buildPageMetadata({
   title: 'About · Corvo Labs',
   description:
-    'Corvo Labs is Jake Butler: a studio of one, accountable for the work. Twenty years of product work across health tech, consumer to clinical, from Life360 and Walkadoo to Form Health and the lower dB.',
+    'Corvo Labs is Jake Butler: a studio of one, accountable for the work. Nearly twenty years of product work across health tech, consumer to clinical, from Life360 and Walkadoo to Form Health and the lower dB.',
   path: '/about',
 })
 
@@ -101,7 +101,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="wrap">
           <p className="eyebrow"><SectionIcon kind="feather" />The arc</p>
-          <h2 className="h2">Twenty years of products that help people decide and act.</h2>
+          <h2 className="h2">Nearly twenty years of products that help people decide and act.</h2>
           <div className="arc">
             <p>
               I got here from the consumer side. At Life360, as the founding
