@@ -1,13 +1,51 @@
 import Link from 'next/link'
 import type { BlogPost } from '@/lib/blog'
+import { SectionIcon } from './section-icon'
 
 /**
  * "Built at Corvo Labs" cards and the Field Notes feature. The two cards
  * are the studio's real products: lower dB live, Freshproof launching.
- * Field Notes quotes and links real frozen blog posts — never rewritten.
- * Section-head wording varies per page to match the approved screens;
- * the homepage default is the approved homepage head.
+ * Each card carries its own product branding (the dB mark, the Freshproof
+ * stamp), not generic Corvo styling. Field Notes quotes and links real
+ * frozen blog posts — never rewritten. Section-head wording varies per
+ * page to match the approved screens; the homepage default is the
+ * approved homepage head.
  */
+
+/** The lower dB mark: the green dB badge from the product's own identity. */
+function DbMark() {
+  return (
+    <span className="db-badge" aria-hidden="true">
+      <b>dB</b>
+      <svg viewBox="0 0 16 10" focusable="false">
+        <path
+          d="M 2.2 2.1 C 4.6 4.0 6.4 5.6 8.0 7.2 C 9.6 5.6 11.4 4.0 13.8 2.2"
+          fill="none"
+          stroke="#173d24"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
+  )
+}
+
+/** Freshproof stamp: a hand-drawn check in a tilted circle, mint on ink. */
+function FreshproofStamp() {
+  return (
+    <span className="fp-stamp" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path
+          d="M 5.4 12.6 C 7.2 14.2 8.7 15.9 10.0 17.6 C 12.4 13.6 15.4 9.6 18.8 6.2"
+          fill="none"
+          stroke="#8fd6b7"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
+  )
+}
 
 export function HomeBuilt({
   eyebrow = 'Built at Corvo Labs',
@@ -19,13 +57,14 @@ export function HomeBuilt({
   return (
     <section className="section rule-top">
       <div className="section-head">
-        <p className="eyebrow">{eyebrow}</p>
+        <p className="eyebrow"><SectionIcon kind="hammer" />{eyebrow}</p>
         <h2 className="h2">{title}</h2>
       </div>
       <div className="built-grid">
         <article className="built-card">
-          <div className="bc-visual">
-            <div className="db-mark">
+          <div className="bc-visual bc-visual-db">
+            <DbMark />
+            <div className="db-wordmark">
               the lower <span>dB</span>
             </div>
             <div className="db-sub">GLP-1 intelligence desk</div>
@@ -51,8 +90,9 @@ export function HomeBuilt({
 
         <article className="built-card">
           <div className="bc-badge soon">Launching soon</div>
-          <div className="bc-visual">
-            <div className="db-mark">
+          <div className="bc-visual bc-visual-fp">
+            <FreshproofStamp />
+            <div className="fp-wordmark">
               Fresh<span>proof</span>
             </div>
             <div className="db-sub">freshproof.io · launching soon</div>
@@ -99,7 +139,7 @@ export function HomeFieldNotes({ posts }: { posts: BlogPost[] }) {
     <section className="section offer">
       <div className="fn-head">
         <div>
-          <p className="eyebrow">Field notes</p>
+          <p className="eyebrow"><SectionIcon kind="news" />Field notes</p>
           <h2 className="h2">How the studio thinks, written down.</h2>
         </div>
         <p className="fn-rotation">

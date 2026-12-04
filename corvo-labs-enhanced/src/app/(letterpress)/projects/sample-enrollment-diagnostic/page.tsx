@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 import { Crow } from '@/components/letterpress/crow'
+import { SectionIcon } from '@/components/letterpress/section-icon'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Sample Enrollment Diagnostic · Corvo Labs',
@@ -79,7 +80,7 @@ export default function SampleEnrollmentDiagnosticPage() {
       <section className="section">
         <div className="wrap diag-grid">
           <div>
-            <p className="eyebrow">The decision</p>
+            <p className="eyebrow"><SectionIcon kind="magnify" />The decision</p>
             <p className="offer-body">
               A fictional virtual-care program wants to know why people who
               begin enrollment often stop before booking a first visit. Its

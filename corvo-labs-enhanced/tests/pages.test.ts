@@ -69,9 +69,13 @@ describe('commercial page content markers', () => {
   it('about page carries the employment record table', () => {
     const src = readSrc('about/page.tsx')
     expect(src).toContain('Form Health')
-    expect(src).toContain('Rally Health and Optum')
+    expect(src).toContain('Rally Health')
+    expect(src).toContain('athenahealth')
     expect(src).toContain('MeYou Health')
     expect(src).toContain('Life360')
+    // The studio's own products appear in the record too.
+    expect(src).toContain('Corvo Labs')
+    expect(src).toContain('The lower dB')
   })
 
   it('projects page presents builds and the illustrative sample', () => {

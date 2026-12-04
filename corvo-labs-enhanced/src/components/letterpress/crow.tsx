@@ -60,9 +60,10 @@ export function CrowSprite() {
             <path className="ck bill-bristle" d="M 109.0 44.0 L 106.8 39.8" fill="none" strokeLinecap="round" />
             <path className="ck bill-bristle" d="M 113.5 42.5 L 111.4 38.4" fill="none" strokeLinecap="round" />
             <path className="ck bill-bristle" d="M 118.0 41.0 L 115.2 37.6" fill="none" strokeLinecap="round" />
-            <circle cx="113" cy="33" r="5" fill="none" stroke="var(--crow-detail, #F5F2E9)" strokeWidth="1.4" />
-            <circle cx="113" cy="33" r="2.5" fill="var(--crow-detail, #F5F2E9)" />
-            <circle cx="114.6" cy="31.4" r="1.1" fill="var(--paper)" opacity="0.66" />
+            <path className="ck eye" d="M 107.6 31.9 C 108.8 30.0 112.3 29.2 114.8 30.2 C 117.1 31.1 118.0 33.4 116.8 35.2 C 115.5 37.2 112.1 37.9 109.7 36.9 C 107.5 36.0 106.5 33.8 107.6 31.9 Z" fill="none" stroke="var(--crow-detail, #F5F2E9)" strokeWidth="1.2" />
+            <path className="ck eye-sketch" d="M 108.6 32.3 C 109.7 30.9 112.4 30.2 114.6 31.0" fill="none" stroke="var(--crow-detail, #F5F2E9)" strokeWidth="0.8" opacity="0.6" />
+            <path d="M 109.2 33.5 C 109.6 32.3 110.9 31.7 112.1 32.1 C 113.3 32.5 113.9 33.6 113.4 34.7 C 112.9 35.9 111.5 36.4 110.4 35.9 C 109.3 35.4 108.8 34.6 109.2 33.5 Z" fill="var(--crow-detail, #F5F2E9)" />
+            <path className="ck eye-spark" d="M 114.6 32.0 C 115.2 32.4 115.6 33.0 115.7 33.6" fill="none" stroke="var(--crow-detail, #F5F2E9)" strokeWidth="0.9" strokeLinecap="round" opacity="0.75" />
             <path className="ck hackle" d="M 104 74 Q 108.7 86.0 112 88" fill="none" strokeLinecap="round" />
             <path className="ck hackle" d="M 108 84 Q 116.3 94.0 118 98" fill="none" strokeLinecap="round" />
             <path className="ck hackle" d="M 113 95 Q 119.7 103.0 124 110" fill="none" strokeLinecap="round" />
