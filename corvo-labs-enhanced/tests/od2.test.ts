@@ -182,38 +182,63 @@ describe('Jake round-three feedback (fix/od2-jake-feedback)', () => {
     })
   })
 
-  describe('F2 — contact form card', () => {
+  describe('F2 — contact form card (round-four rework)', () => {
     const form = read('src/components/letterpress/contact-form.tsx')
+    const home = read('src/app/(letterpress)/page.tsx')
+    const contactPage = read('src/app/(letterpress)/contact/page.tsx')
+    const contactCss = css.slice(
+      css.indexOf('.lp .contact-grid'),
+      css.indexOf('Offer cards (services), record table (about)'),
+    )
 
     it('the CTA reads Fix my funnel', () => {
       expect(form).toContain("'Fix my funnel'")
       expect(form).not.toContain('Send inquiry')
     })
 
-    it('renders the what-happens-next steps', () => {
-      expect(form).toContain('cform-steps')
-      expect(form).toContain('You describe what&rsquo;s stuck.')
-      expect(form).toContain('I reply with a first read on your funnel.')
-      expect(form).toContain('If it&rsquo;s a fit, we book 30 minutes.')
+    it('the steps list renders in the left column, not inside the form card', () => {
+      // The shared component is imported by both contact sections (left
+      // column, before the form) and never referenced by the form itself.
+      expect(form).not.toContain('contact-steps')
+      for (const page of [home, contactPage]) {
+        expect(page).toContain('ContactSteps')
+        const left = page.slice(0, page.indexOf('<LetterpressContactForm'))
+        expect(left).toContain('<ContactSteps />')
+      }
     })
 
-    it('keeps the Cal.com secondary path and the honeypot', () => {
+    it('the steps use the same qualitative wording, no box', () => {
+      const steps = read('src/components/letterpress/contact-steps.tsx')
+      expect(steps).toContain('You describe what&rsquo;s stuck.')
+      expect(steps).toContain('I reply with a first read on your funnel.')
+      expect(steps).toContain('If it&rsquo;s a fit, we book 30 minutes.')
+      expect(steps).not.toContain('use client')
+    })
+
+    it('the textarea carries a realistic first-person placeholder under its label', () => {
+      expect(form).toContain('placeholder="e.g. We get demo signups')
+      expect(form).toContain('What are you trying to improve?')
+    })
+
+    it('the card carries no dashed or dotted decoration', () => {
+      expect(contactCss).not.toMatch(/(dashed|dotted)/)
+      // The coral tick strip and the wax seal are gone with them.
+      expect(contactCss).not.toContain('repeating-linear-gradient')
+      expect(form).not.toContain('cform-seal')
+    })
+
+    it('the Cal.com secondary path and the honeypot stay', () => {
       expect(form).toContain('CAL_COM_URL')
       expect(form).toContain('company')
     })
 
-    it('the wax seal is decorative and token-fed', () => {
-      expect(form).toContain('cform-seal')
-      expect(form).toContain('aria-hidden="true"')
-      expect(form).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
+    it('new contrast pairs are certified against the actual rendered backgrounds', () => {
+      expect(contactCss).toContain('--lp-coral-text #8a2005 on --lp-wash-green #d7d7ca = 6.32:1')
+      expect(contactCss).toContain('--lp-muted #5c5344 on --lp-wash-green #d7d7ca = 5.21:1')
+      expect(contactCss).toContain('--lp-muted #5c5344 on --lp-paper #e9e5d8 = 6.00:1')
     })
 
-    it('new contrast pairs are certified in the css comment block', () => {
-      expect(css).toContain('--lp-coral-text #8a2005 on --lp-paper #e9e5d8 = 7.28:1')
-      expect(css).toContain('--lp-muted #5c5344 on --lp-paper #e9e5d8 = 6.00:1')
-    })
-
-    it('reduced motion disables the new transitions', () => {
+    it('reduced motion disables the form transitions', () => {
       const reduce = css.split('@media (prefers-reduced-motion: reduce)')[1] ?? ''
       expect(reduce).toContain('.lp .cform')
       expect(reduce).toContain('.lp .cform input')

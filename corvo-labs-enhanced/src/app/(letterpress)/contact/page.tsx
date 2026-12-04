@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 import { LetterpressContactForm } from '@/components/letterpress/contact-form'
 import { SectionIcon } from '@/components/letterpress/section-icon'
+import { ContactSteps } from '@/components/letterpress/contact-steps'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact · Corvo Labs',
@@ -54,6 +55,7 @@ export default function ContactPage() {
               your funnel is stuck — I read every message personally and
               you&rsquo;ll get a first read back, not a form letter.
             </p>
+            <ContactSteps />
           </div>
           <LetterpressContactForm idPrefix="contact" />
         </div>
