@@ -5,6 +5,7 @@ import { HomeHero, HomeProof, HomeOffer, HomeFounder } from '@/components/letter
 import { HomeBuilt, HomeFieldNotes } from '@/components/letterpress/built-and-notes'
 import { LetterpressContactForm } from '@/components/letterpress/contact-form'
 import { SectionIcon } from '@/components/letterpress/section-icon'
+import { ContactSteps } from '@/components/letterpress/contact-steps'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Corvo Labs · Find where patients drop off between sign-up and first visit',
@@ -42,6 +43,7 @@ export default function Home() {
               Describe what&rsquo;s stuck — a few sentences are enough. You
               get a first read on your funnel, not a pitch.
             </p>
+            <ContactSteps />
           </div>
           <LetterpressContactForm idPrefix="home" />
         </div>
