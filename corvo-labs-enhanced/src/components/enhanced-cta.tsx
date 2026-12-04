@@ -35,7 +35,7 @@ export function EnhancedCTA() {
               Ready to <AnimatedGradientText colorFrom="#ffaa40" colorTo="#9c40ff" className="text-3xl md:text-4xl">Transform</AnimatedGradientText> Your Workflow?
             </motion.h2>
             <motion.p variants={fadeIn} className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
-              Let's discuss how tailored solutions can help your team achieve more with less effort.
+              Let&apos;s discuss how tailored solutions can help your team achieve more with less effort.
             </motion.p>
             <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">

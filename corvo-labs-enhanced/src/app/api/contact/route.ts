@@ -1,5 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import {
+    buildContactEmailBody,
+    isHoneypotFilled,
+    validateContactPayload,
+} from '@/lib/contact'
+import { checkRateLimit } from '@/lib/rate-limit'
+
+/** Generic client-facing message for any server-side failure. */
+const GENERIC_ERROR = 'Something went wrong sending your message. Please try again, or email info@corvolabs.com.'
 
 function getResend(): Resend | null {
     const key = process.env.RESEND_API_KEY
@@ -9,79 +18,82 @@ function getResend(): Resend | null {
     return new Resend(key)
 }
 
+function getClientIp(request: NextRequest): string {
+    const forwardedFor = request.headers.get('x-forwarded-for')
+    if (forwardedFor) {
+        return forwardedFor.split(',')[0].trim()
+    }
+    return request.headers.get('x-real-ip') || 'unknown'
+}
+
 export async function POST(request: NextRequest) {
+    // Rate limit first: bots that would burn the Resend quota never reach it.
+    const ip = getClientIp(request)
+    const rateLimit = checkRateLimit(`contact:${ip}`)
+    if (!rateLimit.allowed) {
+        return NextResponse.json(
+            { error: 'Too many requests. Please try again later.' },
+            { status: 429, headers: { 'Retry-After': String(rateLimit.retryAfterSeconds) } }
+        )
+    }
+
+    let body: unknown
     try {
-        const resend = getResend()
-        if (!resend) {
-            console.error('RESEND_API_KEY is missing')
-            return NextResponse.json(
-                { error: 'Email service not configured. Please set RESEND_API_KEY environment variable.' },
-                { status: 500 }
-            )
-        }
+        body = await request.json()
+    } catch {
+        return NextResponse.json(
+            { error: 'Invalid submission.' },
+            { status: 400 }
+        )
+    }
 
-        const formData = await request.json()
+    const validation = validateContactPayload(body)
+    if (validation.status !== 'ok') {
+        return NextResponse.json(
+            { error: 'Please fix the errors below.', fieldErrors: validation.fieldErrors },
+            { status: 400 }
+        )
+    }
 
-        // Format the email body
-        const emailBody = `
-New Website Inquiry from Corvo Labs Contact Form
+    const payload = validation.value
 
-BASIC INFORMATION:
--------------------
-Full Name: ${formData.fullName}
-Email: ${formData.email}
-Organization: ${formData.organization}
-Job Title: ${formData.jobTitle}
-Phone: ${formData.phone || 'Not provided'}
+    // Honeypot: silently accept and drop so bots think they succeeded.
+    if (isHoneypotFilled(payload)) {
+        return NextResponse.json({ success: true }, { status: 200 })
+    }
 
-PROJECT DETAILS:
-----------------
-Area of Interest: ${formData.areaOfInterest}
-Timeline: ${formData.timeline}
-How They Heard About Us: ${formData.hearAboutUs || 'Not provided'}
+    const resend = getResend()
+    if (!resend) {
+        console.error('Contact form: RESEND_API_KEY is not configured')
+        return NextResponse.json({ error: GENERIC_ERROR }, { status: 500 })
+    }
 
-Project Description:
-${formData.projectDescription}
+    const recipientEmail = process.env.RESEND_TO_EMAIL
+    if (!recipientEmail) {
+        console.error('Contact form: RESEND_TO_EMAIL is not configured')
+        return NextResponse.json({ error: GENERIC_ERROR }, { status: 500 })
+    }
 
--------------------
-Submitted at: ${new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })} EST
-    `.trim()
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'Corvo Labs Website <help@corvolabs.com>'
 
-        // Determine environment and set appropriate email addresses
-        // In development: send to your test email (butler.jake@gmail.com)
-        // In production: send to production email (jake@corvolabs.com)
-        const isProduction = process.env.NODE_ENV === 'production'
-        const recipientEmail = isProduction 
-            ? (process.env.RESEND_TO_EMAIL || 'jake@corvolabs.com')
-            : 'butler.jake@gmail.com'
-        
-        // Use verified domain (corvolabs.com) for both dev and production
-        // In development, Resend allows sending to your own email even with verified domain
-        const fromEmail = process.env.RESEND_FROM_EMAIL || 'Corvo Labs Website <help@corvolabs.com>'
-
-        // Send email using Resend
-        const { data, error } = await resend.emails.send({
+    try {
+        const { error } = await resend.emails.send({
             from: fromEmail,
             to: recipientEmail,
-            subject: 'Corvo Labs website inquiry',
-            text: emailBody,
+            replyTo: payload.email,
+            subject: `Corvo Labs inquiry — ${payload.name}`,
+            text: buildContactEmailBody(payload, new Date()),
         })
 
         if (error) {
-            console.error('Resend error:', error)
-            return NextResponse.json(
-                { error: 'Failed to send email', details: error },
-                { status: 500 }
-            )
+            // Provider details stay in server logs only.
+            console.error('Contact form: Resend send failed:', error)
+            return NextResponse.json({ error: GENERIC_ERROR }, { status: 500 })
         }
 
-        console.log('Email sent successfully:', data)
-        return NextResponse.json({ success: true, emailId: data?.id }, { status: 200 })
+        return NextResponse.json({ success: true }, { status: 200 })
     } catch (error) {
-        console.error('Error processing contact form:', error)
-        return NextResponse.json(
-            { error: 'Failed to process contact form', details: error instanceof Error ? error.message : 'Unknown error' },
-            { status: 500 }
-        )
+        console.error('Contact form: unexpected error:', error)
+        return NextResponse.json({ error: GENERIC_ERROR }, { status: 500 })
     }
 }

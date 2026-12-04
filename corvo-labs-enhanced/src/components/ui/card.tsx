@@ -146,7 +146,7 @@ interface TestimonialCardProps {
 export function TestimonialCard({ quote, author, role, className }: TestimonialCardProps) {
   return (
     <Card variant="glass" className={cn("relative", className)}>
-      <div className="absolute top-4 left-4 text-6xl text-accent-200 opacity-50">"</div>
+      <div className="absolute top-4 left-4 text-6xl text-accent-200 opacity-50">&ldquo;</div>
       <blockquote className="text-body text-gray-700 italic leading-relaxed mb-6 pl-8">
         {quote}
       </blockquote>
