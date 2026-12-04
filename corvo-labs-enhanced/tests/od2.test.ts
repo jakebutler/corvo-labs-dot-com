@@ -46,6 +46,12 @@ describe('privacy (OD-2 D2)', () => {
     expect(page).not.toContain('style={{')
     expect(page).not.toContain('Cabinet Grotesk')
   })
+
+  it('shows the real contact email in text and mailto link', () => {
+    expect(page).toContain('info@corvolabs.com')
+    expect(page).not.toContain('info****.com')
+    expect(page).toContain('<a href="mailto:info@corvolabs.com">info@corvolabs.com</a>')
+  })
 })
 
 describe('contact wash (OD-2 D3)', () => {

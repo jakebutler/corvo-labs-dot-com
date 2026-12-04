@@ -66,7 +66,7 @@ export default function PrivacyPage() {
                 <Link href="/contact">
                   contact form
                 </Link>{' '}
-                or at <a href="mailto:info****.com">info****.com</a>.
+                or at <a href="mailto:info@corvolabs.com">info@corvolabs.com</a>.
               </p>
             </section>
           </div>
