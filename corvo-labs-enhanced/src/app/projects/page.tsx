@@ -1,67 +1,98 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
-import { PageHero } from '@/components/shared/page-hero'
-import { ProjectsExplorer } from '@/components/projects/projects-explorer'
-import { EnhancedCTA } from '@/components/enhanced-cta'
-import { HeroBackground } from '@/components/hero/HeroBackground'
-import { AnimatedGradientText } from '@/components/magicui/animated-gradient-text'
-
-/**
- * Stats are rendered as static server text. The legacy NumberTicker version
- * displayed 0 without JavaScript and carried unsupported aggregate claims;
- * the commercial-pages PR replaces this block with the approved copy.
- */
-const projectStats = [
-  { value: '17+', label: 'Provider dossiers published on lower dB' },
-  { value: '25', label: 'Article editorial slate' },
-  { value: '11', label: 'Agents in the editorial pipeline' },
-]
+import { HomeBuilt } from '@/components/letterpress/built-and-notes'
+import { FunnelReadout } from '@/components/letterpress/funnel-readout'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Projects — Corvo Labs Builds & Healthcare Product Experience',
+  title: 'Projects · Corvo Labs',
   description:
-    'Explore Corvo Labs builds and healthcare product experience: lower dB, Kinisi, CalPal, and more. Real results and measurable outcomes.',
+    'Built by Corvo Labs and published in the open: the lower dB, Freshproof, Kinisi, and a fully worked sample of the Enrollment Diagnostic on illustrative numbers.',
   path: '/projects',
 })
 
 export default function ProjectsPage() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center justify-center">
-        <HeroBackground className="absolute inset-0 z-0" />
-        <div className="container mx-auto px-4 relative z-10">
-          <PageHero
-            title={<>Healthcare <AnimatedGradientText colorFrom="#FF6B47" colorTo="#9c40ff" className="text-5xl md:text-6xl xl:text-7xl">AI Success Stories</AnimatedGradientText></>}
-            description="Explore our portfolio of successful AI implementations across healthcare workflows. See real results and measurable outcomes from our consulting projects."
-            ctaLabel="Discuss Your Use Case"
-            ctaHref="/contact"
-            className="bg-transparent"
-          />
+      <section className="pagehead">
+        <div className="wrap">
+          <p className="eyebrow">Projects · Corvo Labs</p>
+          <h1>Built by Corvo Labs, published in the open.</h1>
+          <p className="lede">
+            The studio&rsquo;s own products, plus a fully worked sample of the
+            Enrollment Diagnostic. Client outcomes are not published yet: first
+            engagements are deliberately proof-building, and results appear
+            here when clients agree.
+          </p>
         </div>
       </section>
 
-      {/* Project Stats (static, server-rendered) */}
-      <section className="py-16 bg-accent text-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              {projectStats.map((stat) => (
-                <div key={stat.label} className="text-center">
-                  <div className="text-4xl md:text-5xl font-bold mb-2">{stat.value}</div>
-                  <div className="text-sm md:text-base opacity-90">{stat.label}</div>
-                </div>
-              ))}
+      <HomeBuilt />
+
+      <section className="section">
+        <div className="wrap">
+          <p className="note-line">
+            Also from the studio: <b>Kinisi</b>, a fitness app of our own, at{' '}
+            <a href="https://kinisi.corvolabs.com/" target="_blank" rel="noopener noreferrer">
+              kinisi.corvolabs.com
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className="section offer">
+        <div className="wrap offer-grid">
+          <div>
+            <span className="oc-tag hot">Sample artifact · Illustrative</span>
+            <h2 className="h2">
+              The Enrollment Diagnostic, <span className="it">fully worked.</span>
+            </h2>
+            <p className="offer-body">
+              What a two-week diagnostic delivers, on illustrative numbers: a
+              funnel map with drop-off and data gaps marked, a findings memo
+              with confidence levels, a ranked test plan, and a clickable
+              prototype of the top fix. Sample numbers are never client data.
+            </p>
+            <div className="offer-ctas">
+              <Link href="/contact" className="btn btn-primary">
+                Talk about a project
+              </Link>
+              <Link
+                href="/projects/sample-enrollment-diagnostic"
+                className="btn btn-ghost"
+              >
+                How the diagnostic works
+              </Link>
             </div>
+          </div>
+          <div className="memo">
+            <FunnelReadout />
+            <p className="memo-foot">
+              Sample numbers, not client data. The readout pairs with a ranked
+              memo: the form&rsquo;s insurance step first, then reminder
+              timing, then tracking on the booking page.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Filter + Projects Grid (client island) */}
-      <ProjectsExplorer />
-
-      {/* CTA Section */}
-      <EnhancedCTA />
+      <section className="section">
+        <div className="wrap offer-grid">
+          <div>
+            <p className="eyebrow">Next step</p>
+            <h2 className="h2">Start with a diagnostic.</h2>
+            <div className="offer-ctas">
+              <Link href="/contact" className="btn btn-primary">
+                Talk about a project
+              </Link>
+              <Link href="/projects/sample-enrollment-diagnostic" className="btn btn-ghost">
+                How the diagnostic works
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

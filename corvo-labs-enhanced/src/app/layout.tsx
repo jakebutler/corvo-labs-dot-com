@@ -1,8 +1,8 @@
 import './globals.css'
+import '../styles/letterpress.css'
 import { cn } from '@/lib/utils'
 import type { Metadata, Viewport } from 'next'
-import { EnhancedNav } from '@/components/enhanced-nav'
-import { EnhancedFooter } from '@/components/enhanced-footer'
+import { SiteChrome } from '@/components/letterpress/site-chrome'
 import { cabinetGrotesk } from './fonts'
 import { ScrollProgress } from '@/components/magicui/scroll-progress'
 import { PostHogProvider } from '@/components/analytics/posthog-provider'
@@ -53,11 +53,11 @@ export default function RootLayout({
       </head>
       <body className={cn("min-h-screen bg-white text-gray-900 antialiased", cabinetGrotesk.variable)}>
         <PostHogProvider>
-        <ScrollProgress />
         <ConsentNotice />
-        <EnhancedNav />
-        {children}
-        <EnhancedFooter />
+        <SiteChrome>
+          {children}
+        </SiteChrome>
+        <ScrollProgress />
         </PostHogProvider>
       </body>
     </html>
