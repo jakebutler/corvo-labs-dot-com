@@ -1178,7 +1178,9 @@
 .lp .fn-meta {
   font: 600 12.5px/1 var(--font-alegreya), sans-serif;
   letter-spacing: 0.08em;
-  color: var(--lp-muted2);
+  /* --lp-muted2 measures 4.36:1 on the card paper (Lighthouse color-contrast
+     fail on the home fn-cards); --lp-muted is 6.8:1 on --lp-paper2. */
+  color: var(--lp-muted);
 }
 .lp .fn-quote {
   font-size: 15.5px;
