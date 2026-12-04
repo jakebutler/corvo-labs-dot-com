@@ -5,6 +5,8 @@ import { EnhancedNav } from '@/components/enhanced-nav'
 import { EnhancedFooter } from '@/components/enhanced-footer'
 import { cabinetGrotesk } from './fonts'
 import { ScrollProgress } from '@/components/magicui/scroll-progress'
+import { PostHogProvider } from '@/components/analytics/posthog-provider'
+import { ConsentNotice } from '@/components/analytics/consent-notice'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://corvolabs.com'),
@@ -50,10 +52,13 @@ export default function RootLayout({
         />
       </head>
       <body className={cn("min-h-screen bg-white text-gray-900 antialiased", cabinetGrotesk.variable)}>
+        <PostHogProvider>
         <ScrollProgress />
+        <ConsentNotice />
         <EnhancedNav />
         {children}
         <EnhancedFooter />
+        </PostHogProvider>
       </body>
     </html>
   )
