@@ -5,7 +5,7 @@ import { ContactForm } from '@/components/contact/contact-form'
 import { AnimatedGradientText } from '@/components/magicui/animated-gradient-text'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact — Start Your AI Journey | Corvo Labs',
+  title: 'Contact | Corvo Labs',
   description:
     'Get in touch with Corvo Labs. Tell Jake what you are working on, or book a 30-minute intro call directly.',
   path: '/contact',
