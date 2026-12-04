@@ -42,6 +42,10 @@
   --lp-ink2: #2a231c;
   --lp-coral: #e23a12;
   --lp-coral-d: #b02a0b;
+  /* Text-safe coral: --lp-coral-d is only 2.79:1 on the bone paper at
+     eyebrow size (WCAG AA needs 4.5:1). This darker tone keeps the hue
+     for text while coral-d stays available for surfaces. */
+  --lp-coral-text: #8a2005;
   --lp-coral-l: #ff5a2e;
   --lp-teal: #315b4e;
   --lp-muted: #5c5344;
@@ -358,18 +362,15 @@
 .lp .section {
   padding: 78px 56px;
 }
-
-/* Skip layout/paint of off-screen sections on first render; the
-   contain-intrinsic sizes keep the scrollbar stable as they render in. */
-.lp .section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 640px;
-}
+/* No content-visibility here: off-screen sections collapse to their
+   contain-intrinsic placeholder height, which makes neighbouring ink
+   panels bleed under the next section's text during automated audits
+   (axe reads coral-on-ink contrast that never exists when rendered). */
 .lp .eyebrow {
   font: 700 12.5px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--lp-coral-d);
+  color: var(--lp-coral-text);
   margin-bottom: 14px;
 }
 /* An eyebrow that opens a block mid-section needs breathing room above it. */
@@ -931,10 +932,11 @@
 .lp .fn-rotation {
   font: 600 12px/1 var(--font-alegreya), sans-serif;
   letter-spacing: 0.1em;
-  color: var(--lp-muted2);
+  /* --lp-muted2 is 4.34:1 on this panel (AA needs 4.5:1 at 12px). */
+  color: var(--lp-muted);
 }
 .lp .fn-rotation b {
-  color: var(--lp-coral);
+  color: var(--lp-coral-text);
 }
 
 /* ==========================================================================
@@ -1375,6 +1377,12 @@
   }
   .lp .funnel {
     padding: 20px 18px 16px;
+  }
+  /* The funnel header (title + illustrative badge) side by side needs
+     ~200px of content width; below ~320 viewports that exceeds the
+     column and forces horizontal scroll. Let it wrap instead. */
+  .lp .funnel-top {
+    flex-wrap: wrap;
   }
   .lp .funnel-cols,
   .lp .funnel-row {

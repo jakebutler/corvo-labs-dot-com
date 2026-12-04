@@ -34,7 +34,7 @@ export function ContactForm() {
     const validate = (): FieldErrors => {
         const next: FieldErrors = {}
         if (!formData.name.trim()) next.name = 'Name is required'
-        if (!formData.email.trim()) next.email = 'Work email is required'
+        if (!formData.email.trim()) next.email = 'Add an email so I can reply.'
         else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
             next.email = 'Enter a valid email address'
         }

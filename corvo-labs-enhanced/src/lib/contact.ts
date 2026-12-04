@@ -40,14 +40,16 @@ export function validateContactPayload(input: unknown): ContactValidation {
     const email = typeof raw.email === 'string' ? raw.email.trim() : ''
     const message = typeof raw.message === 'string' ? raw.message.trim() : ''
 
-    if (!name) fieldErrors.name = 'Name is required'
+    if (!name) fieldErrors.name = 'Your name is required.'
     else if (name.length > MAX_NAME_LENGTH) fieldErrors.name = 'Name is too long'
 
-    if (!email) fieldErrors.email = 'Work email is required'
-    else if (!EMAIL_PATTERN.test(email)) fieldErrors.email = 'Enter a valid email address'
+    // Field-error copy mirrors the client's own validation wording so a
+    // server-caught error reads identically in the per-field slot.
+    if (!email) fieldErrors.email = 'Add an email so I can reply.'
+    else if (!EMAIL_PATTERN.test(email)) fieldErrors.email = 'Enter a valid email address.'
     else if (email.length > MAX_EMAIL_LENGTH) fieldErrors.email = 'Email is too long'
 
-    if (!message) fieldErrors.message = 'Message is required'
+    if (!message) fieldErrors.message = 'A sentence or two is enough; the field cannot be empty.'
     else if (message.length > MAX_MESSAGE_LENGTH) fieldErrors.message = 'Message is too long'
 
     if (Object.keys(fieldErrors).length > 0) {

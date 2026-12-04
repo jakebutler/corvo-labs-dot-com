@@ -78,8 +78,8 @@ export function HomeProof() {
           <p className="memo-head">From the memo: ranked first drafts</p>
           <ol className="memo-list">
             <li>
-              <b>The form&apos;s insurance step.</b> Drop-off doubles here;
-              rewrite the ask before touching anything else.
+              <b>The form&apos;s insurance step.</b> The biggest single drop
+              lands here; rewrite the ask before touching anything else.
             </li>
             <li>
               <b>Reminder timing.</b> The gap between sign-up and booking is
@@ -142,7 +142,7 @@ export function HomeFounder() {
       <div className="wrap founder-grid">
         <div>
           <p className="eyebrow">Work directly with Jake</p>
-          <h2 className="h2">I&apos;ve led product across the whole health-tech journey.</h2>
+          <h2 className="h2">I&apos;ve led product across health tech, from consumer scale to clinical care.</h2>
           <p className="founder-body">
             Head of Product at Form Health, Director of Product at Rally and
             Optum, and founder-era product on Walkadoo, where I launched the

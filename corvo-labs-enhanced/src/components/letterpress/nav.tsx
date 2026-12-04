@@ -13,7 +13,7 @@ import { Crow } from './crow'
 
 const LINKS = [
   { href: '/services', label: 'Services' },
-  { href: '/projects', label: 'Projects' },
+  { href: '/projects', label: 'Work' },
   { href: '/blog', label: 'Field notes' },
   { href: '/about', label: 'About' },
 ] as const
@@ -27,7 +27,7 @@ export function LetterpressNav() {
 
   return (
     <header className="lp-nav">
-      <Link href="/" className="wordmark" aria-label="Corvo Labs — home">
+      <Link href="/" className="wordmark" aria-label="Corvo Labs, home">
         <span className="wm-crow" aria-hidden="true">
           <Crow width={40} ariaHidden />
         </span>

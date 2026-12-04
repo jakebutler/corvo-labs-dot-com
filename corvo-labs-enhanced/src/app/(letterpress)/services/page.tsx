@@ -53,7 +53,7 @@ const OFFERS: Offer[] = [
     foot: 'Production builds stay with your engineers or a named partner. Corvo specifies, reviews and measures.',
   },
   {
-    id: 'validation-sprint',
+    id: 'product-validation',
     tag: 'For new programs',
     name: 'Validation Sprint',
     duration: '3 to 5 weeks · Fixed fee',
@@ -68,7 +68,7 @@ const OFFERS: Offer[] = [
     foot: 'The entry point when the problem is direction, not conversion.',
   },
   {
-    id: 'ai-readiness',
+    id: 'ai-workflows',
     tag: 'For patient-facing AI',
     name: 'AI Feature Readiness Review',
     duration: '3 to 4 weeks · Fixed fee',

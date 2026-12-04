@@ -5,14 +5,22 @@ import type { BlogPost } from '@/lib/blog'
  * "Built at Corvo Labs" cards and the Field Notes feature. The two cards
  * are the studio's real products: lower dB live, Freshproof launching.
  * Field Notes quotes and links real frozen blog posts — never rewritten.
+ * Section-head wording varies per page to match the approved screens;
+ * the homepage default is the approved homepage head.
  */
 
-export function HomeBuilt() {
+export function HomeBuilt({
+  eyebrow = 'Built at Corvo Labs',
+  title = 'Built by Corvo Labs, edited and shipped by Jake.',
+}: {
+  eyebrow?: string
+  title?: string
+}) {
   return (
     <section className="section rule-top">
       <div className="section-head">
-        <p className="eyebrow">Built at Corvo Labs</p>
-        <h2 className="h2">Built by Corvo Labs, edited and shipped by Jake.</h2>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="h2">{title}</h2>
       </div>
       <div className="built-grid">
         <article className="built-card">
