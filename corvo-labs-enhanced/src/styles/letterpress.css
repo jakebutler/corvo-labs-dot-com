@@ -1455,6 +1455,34 @@
 }
 
 /* ==========================================================================
+   Privacy policy — approved legal copy, Letterpress typography
+   ========================================================================== */
+
+.lp .policy {
+  max-width: 720px;
+  display: grid;
+  gap: 34px;
+}
+.lp .policy h2 {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.lp .policy p {
+  font: 400 17px/1.65 var(--font-alegreya), Georgia, sans-serif;
+  color: var(--lp-muted);
+}
+.lp .policy strong {
+  color: var(--lp-ink);
+}
+.lp .policy a {
+  color: var(--lp-teal);
+  border-bottom: 1.5px solid var(--lp-teal);
+}
+
+/* ==========================================================================
    Crow SVG strokes — ink variant (on paper) and paper variant (on ink)
    ========================================================================== */
 
