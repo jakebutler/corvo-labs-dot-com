@@ -1116,6 +1116,22 @@
   padding-left: 14px;
   margin-top: 4px;
 }
+/* Field Notes index tags: small ink-ruled chips under the quote. */
+.lp .fn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.lp .fn-tag {
+  font: 600 11.5px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--lp-muted);
+  border: 1px solid var(--lp-rule);
+  background: var(--lp-paper);
+  padding: 5px 9px;
+  border-radius: 999px;
+}
 .lp .fn-link {
   margin-top: auto;
   font: 700 14px/1 var(--font-career), var(--font-alegreya), sans-serif;
