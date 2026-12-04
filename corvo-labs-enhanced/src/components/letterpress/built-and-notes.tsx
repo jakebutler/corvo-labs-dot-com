@@ -21,7 +21,7 @@ function DbMark() {
         <path
           d="M 2.2 2.1 C 4.6 4.0 6.4 5.6 8.0 7.2 C 9.6 5.6 11.4 4.0 13.8 2.2"
           fill="none"
-          stroke="#173d24"
+          stroke="var(--lp-chalk)"
           strokeWidth="2.6"
           strokeLinecap="round"
         />
@@ -38,7 +38,7 @@ function FreshproofStamp() {
         <path
           d="M 5.4 12.6 C 7.2 14.2 8.7 15.9 10.0 17.6 C 12.4 13.6 15.4 9.6 18.8 6.2"
           fill="none"
-          stroke="#8fd6b7"
+          stroke="var(--lp-chalk-lite)"
           strokeWidth="2.2"
           strokeLinecap="round"
         />

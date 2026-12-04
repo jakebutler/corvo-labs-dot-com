@@ -1554,6 +1554,20 @@
   border-bottom: 1.5px solid var(--lp-teal);
 }
 
+/* Crow color variants (OD-2 D7b): custom properties pierce the <use>
+   shadow tree, so the classes below drive the sprite's mass/detail fills
+   from the token block; the SVG's var() fallback chain anchors them. */
+.lp .crow-ink {
+  --crow-mass: var(--lp-ink);
+  --crow-detail: var(--lp-paper2);
+}
+.lp .crow-paper {
+  --crow-mass: var(--lp-paper2);
+  --crow-detail: var(--lp-ink);
+}
+.lp .crow-sprite {
+  position: absolute;
+}
 /* ==========================================================================
    Crow SVG strokes — ink variant (on paper) and paper variant (on ink)
    ========================================================================== */
@@ -1604,16 +1618,7 @@
    The homepage hero only. Static (visible) fallback under reduced motion.
    ========================================================================== */
 
-@media (prefers-reduced-motion: no-preference) {
-  .lp .perch-crow {
-    opacity: 0;
-    transform: translateX(-52%) translateY(-26px) rotate(-3deg);
-    animation: lp-stamp-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) 0.2s forwards;
-  }
-  @keyframes lp-stamp-in {
-    to {
-      opacity: 1;
-      transform: translateX(-52%) translateY(0) rotate(0deg);
+@media (prefers-reduced-motionrotate(0deg);
     }
   }
   .lp .perch-panel {
@@ -1789,6 +1794,15 @@
   }
   .lp .funnel {
     padding: 20px 18px 16px;
+  }
+  /* The funnel header (title + illustrative badge) side by side needs
+     ~200px of content width; below ~320 viewports that exceeds the
+     column and forces horizontal scroll. Let it wrap instead. */
+  .lp .funnel-top {
+    flex-wrap: wrap;
+  }
+  .lp .funnel-cols,
+  .lp .fuding: 20px 18px 16px;
   }
   /* The funnel header (title + illustrative badge) side by side needs
      ~200px of content width; below ~320 viewports that exceeds the
