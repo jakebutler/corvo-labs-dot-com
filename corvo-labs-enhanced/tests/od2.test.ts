@@ -209,8 +209,8 @@ describe('Jake round-three feedback (fix/od2-jake-feedback)', () => {
     })
 
     it('new contrast pairs are certified in the css comment block', () => {
-      expect(css).toContain('--lp-coral-text #8a2005 on --lp-paper2 #f5f2e9 = 8.19:1')
-      expect(css).toContain('--lp-muted #5c5344 on --lp-paper2 #f5f2e9 = 6.76:1')
+      expect(css).toContain('--lp-coral-text #8a2005 on --lp-paper #e9e5d8 = 7.28:1')
+      expect(css).toContain('--lp-muted #5c5344 on --lp-paper #e9e5d8 = 6.00:1')
     })
 
     it('reduced motion disables the new transitions', () => {
