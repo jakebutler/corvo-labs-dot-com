@@ -1,10 +1,15 @@
-import './globals.css'
+import '../styles/consent.css'
 import { cn } from '@/lib/utils'
 import type { Metadata, Viewport } from 'next'
-import { EnhancedNav } from '@/components/enhanced-nav'
-import { EnhancedFooter } from '@/components/enhanced-footer'
-import { cabinetGrotesk } from './fonts'
+import {
+  youngSerif,
+  career,
+  alegreyaSans,
+  cabinetGrotesk,
+} from './fonts'
 import { ScrollProgress } from '@/components/magicui/scroll-progress'
+import { PostHogProvider } from '@/components/analytics/posthog-provider'
+import { ConsentNotice } from '@/components/analytics/consent-notice'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://corvolabs.com'),
@@ -49,11 +54,17 @@ export default function RootLayout({
           async
         />
       </head>
-      <body className={cn("min-h-screen bg-white text-gray-900 antialiased", cabinetGrotesk.variable)}>
-        <ScrollProgress />
-        <EnhancedNav />
+      <body className={cn(
+        "min-h-screen bg-white text-gray-900 antialiased",
+        cabinetGrotesk.variable,
+        youngSerif.variable,
+        career.variable,
+        alegreyaSans.variable,
+      )}>
+        <PostHogProvider>
+        <ConsentNotice />
         {children}
-        <EnhancedFooter />
+        </PostHogProvider>
       </body>
     </html>
   )

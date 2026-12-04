@@ -1,0 +1,93 @@
+/* Consent banner: the one component shared by both route groups, so it
+   carries its own styles instead of any group's stylesheet. */
+
+.cn-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: #171717;
+  color: #f5f5f5;
+  padding: 16px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.cn-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cn-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #f3f4f6;
+  text-align: center;
+}
+
+.cn-text a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.cn-text a:hover {
+  color: #ff6b47;
+}
+
+@media (min-width: 640px) {
+  .cn-inner {
+    flex-direction: row;
+  }
+  .cn-text {
+    text-align: left;
+  }
+}
+
+.cn-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.cn-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #6b7280;
+  background: transparent;
+  color: #e5e7eb;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cn-btn:hover {
+  background: #1f2937;
+}
+
+.cn-btn-primary {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: none;
+  background: #ff6b47;
+  color: #171717;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cn-btn-primary:hover {
+  background: #e0492a;
+}
+
+.cn-btn:focus-visible,
+.cn-btn-primary:focus-visible {
+  outline: 2px solid #ff6b47;
+  outline-offset: 2px;
+}
