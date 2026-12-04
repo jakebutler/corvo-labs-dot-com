@@ -175,6 +175,7 @@ export default function AboutPage() {
             republish other companies&rsquo; results. Titles and dates available
             on request.
           </p>
+          <RecordLogoBand />
         </div>
       </section>
 

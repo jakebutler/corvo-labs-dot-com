@@ -83,6 +83,9 @@ export function DecisionDiagram() {
       <text x="197" y="51" textAnchor="middle" className="av-label" fill="var(--lp-ink)">
         decides
       </text>
+      <text x="288" y="53" textAnchor="middle" className="av-label" fill="var(--lp-ink)">
+        acts
+      </text>
       {/* the decision point */}
       <circle cx="336" cy="49" r="9" fill="var(--lp-coral)" />
       {/* continues forward */}
@@ -94,7 +97,7 @@ export function DecisionDiagram() {
       {/* drops off */}
       <path d="M 336 58 C 336 92, 200 84, 160 118 L 96 156" fill="none" stroke="var(--lp-coral)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="6 5" />
       <path d="M 104 148 L 94 158 L 108 160" fill="none" stroke="var(--lp-coral)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="150" y="140" textAnchor="middle" className="av-label" fill="var(--lp-coral-text)">
+      <text x="204" y="146" textAnchor="middle" className="av-label" fill="var(--lp-coral-text)">
         lost here
       </text>
     </svg>
