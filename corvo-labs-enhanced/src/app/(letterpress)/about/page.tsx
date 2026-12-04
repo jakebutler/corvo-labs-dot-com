@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 import { HomeBuilt } from '@/components/letterpress/built-and-notes'
+import { ArcTimeline, DecisionDiagram, RecordLogoBand } from '@/components/letterpress/about-visuals'
 import { SectionIcon } from '@/components/letterpress/section-icon'
 
 export const metadata: Metadata = buildPageMetadata({
@@ -214,13 +215,6 @@ export default function AboutPage() {
                 How the diagnostic works
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-    </>
-  )
-}
- </div>
           </div>
         </div>
       </section>
