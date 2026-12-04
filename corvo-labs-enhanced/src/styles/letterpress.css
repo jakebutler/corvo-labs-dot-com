@@ -1,0 +1,1394 @@
+/* ==========================================================================
+   Letterpress design system (approved design pass 3, art_qNGUITcy)
+   Cool bone paper ground, deep ink contrast, coral accent, cut-paper panels
+   with single soft ink offsets, pressed-shadow buttons, Young Serif + Career.
+   Scoped under .lp (Letterpress root) so the blog keeps its current look.
+   ========================================================================== */
+
+.lp {
+  --lp-paper: #e9e5d8;
+  --lp-paper2: #f5f2e9;
+  --lp-paper3: #dfd9c8;
+  --lp-ink: #181310;
+  --lp-ink2: #2a231c;
+  --lp-coral: #e23a12;
+  --lp-coral-d: #b02a0b;
+  --lp-coral-l: #ff5a2e;
+  --lp-teal: #315b4e;
+  --lp-muted: #5c5344;
+  --lp-muted2: #7a7060;
+  --lp-rule: rgba(24, 19, 16, 0.22);
+  --lp-rule-soft: rgba(24, 19, 16, 0.12);
+
+  color: var(--lp-ink);
+  background: var(--lp-paper);
+  font-family: var(--font-alegreya), Georgia, serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(rgba(24, 19, 16, 0.055) 0.6px, transparent 0.6px);
+  background-size: 9px 9px;
+}
+
+.lp a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lp a:focus-visible,
+.lp button:focus-visible,
+.lp input:focus-visible,
+.lp textarea:focus-visible {
+  outline: 2.5px solid var(--lp-coral);
+  outline-offset: 3px;
+}
+
+.lp ::selection {
+  background: var(--lp-coral);
+  color: var(--lp-paper2);
+}
+
+.lp .wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Skip link */
+.lp .skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--lp-ink);
+  color: var(--lp-paper2);
+  padding: 12px 18px;
+  font: 600 14px/1 var(--font-alegreya), sans-serif;
+  text-decoration: none;
+}
+.lp .skip:focus {
+  left: 12px;
+  top: 12px;
+  outline: 2.5px solid var(--lp-coral);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Nav — letterpress masthead bar with double rules
+   ========================================================================== */
+
+.lp .lp-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 56px 18px;
+  border-bottom: 3px double var(--lp-rule);
+}
+.lp .wordmark {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-size: 30px;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lp .wm-crow {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+}
+.lp .nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+.lp .nav-links a {
+  font: 700 14px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--lp-muted);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+.lp .nav-links a:hover,
+.lp .nav-links a[aria-current='page'] {
+  color: var(--lp-ink);
+  border-bottom-color: var(--lp-coral);
+}
+.lp .nav-links a.cta-mini {
+  color: var(--lp-paper2);
+  background: var(--lp-ink);
+  padding: 10px 18px;
+  border: none;
+  box-shadow: 2px 2px 0 rgba(24, 19, 16, 0.28);
+}
+.lp .nav-links a.cta-mini:hover {
+  background: var(--lp-coral);
+  color: #fff3e9;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 rgba(24, 19, 16, 0.28);
+}
+.lp .nav-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+}
+.lp .nav-burger i {
+  width: 24px;
+  height: 2.5px;
+  background: var(--lp-ink);
+}
+
+/* ==========================================================================
+   Hero — crow perched on the panel stack
+   ========================================================================== */
+
+.lp .hero {
+  position: relative;
+  padding: 70px 56px 84px;
+}
+.lp .hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+}
+.lp .kicker {
+  font: 700 13px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lp-teal);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lp .kicker::before {
+  content: '';
+  width: 38px;
+  height: 3px;
+  background: var(--lp-teal);
+}
+.lp .lp-h1 {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(42px, 4.9vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+}
+.lp .lp-h1 .hb {
+  color: var(--lp-coral);
+}
+.lp .lp-h1 .hc {
+  color: var(--lp-teal);
+}
+.lp .lede {
+  margin-top: 26px;
+  max-width: 560px;
+  font-size: 18.5px;
+  line-height: 1.62;
+  color: var(--lp-muted);
+}
+.lp .lede strong {
+  color: var(--lp-ink);
+}
+.lp .hero-ctas {
+  margin-top: 34px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* The perch stack: crow sits on top of a tilted paper panel holding the diagnostic */
+.lp .perch {
+  position: relative;
+  padding-top: 120px;
+}
+.lp .perch-crow {
+  position: absolute;
+  top: -58px;
+  left: 50%;
+  transform: translateX(-52%);
+  z-index: 3;
+}
+.lp .perch-crow .crow-svg {
+  width: 250px;
+  height: auto;
+}
+.lp .perch-panel {
+  position: relative;
+  background: var(--lp-paper2);
+  border: 1.5px solid var(--lp-rule);
+  border-radius: 2px;
+  padding: 74px 32px 28px;
+  box-shadow:
+    5px 6px 0 rgba(24, 19, 16, 0.14),
+    0 2px 10px rgba(24, 19, 16, 0.05);
+}
+.lp .perch-panel::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--lp-rule-soft);
+  pointer-events: none;
+}
+
+/* Sample diagnostic: the crow gets its own static column so it never
+   sits on text. Static (no perch stack, no entrance animation). */
+.lp .diag-grid {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 48px;
+  align-items: center;
+}
+.lp .diag-crow {
+  position: static;
+  transform: none;
+  justify-self: center;
+}
+.lp .diag-crow .crow-svg {
+  width: 210px;
+}
+.lp .perch-cap {
+  text-align: center;
+  font: 700 10.5px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lp-muted2);
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   Buttons — letterpress: debossed ink block, press-in hover
+   ========================================================================== */
+
+.lp .btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 15px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.04em;
+  padding: 17px 28px;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+  border: none;
+  background: none;
+}
+.lp .btn-primary {
+  background: var(--lp-ink);
+  color: var(--lp-paper2);
+  box-shadow: 4px 4px 0 rgba(24, 19, 16, 0.28);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.lp .btn-primary:hover {
+  background: var(--lp-coral);
+  color: #fff3e9;
+  box-shadow: 2px 2px 0 rgba(24, 19, 16, 0.28);
+  transform: translate(2px, 2px);
+}
+.lp .btn-primary:active {
+  box-shadow: 0 0 0 rgba(24, 19, 16, 0.28);
+  transform: translate(4px, 4px);
+}
+.lp .btn-ghost {
+  background: transparent;
+  color: var(--lp-ink);
+  border: 2px solid var(--lp-ink);
+  box-shadow: 3px 3px 0 rgba(24, 19, 16, 0.14);
+}
+.lp .btn-ghost:hover {
+  background: var(--lp-ink);
+  color: var(--lp-paper2);
+  box-shadow: 1px 1px 0 rgba(24, 19, 16, 0.14);
+  transform: translate(2px, 2px);
+}
+.lp .btn-ghost:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0;
+}
+.lp .btn .btn-arrow {
+  transition: transform 0.15s ease;
+}
+.lp .btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+.lp .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Sections, page heads
+   ========================================================================== */
+
+.lp .section {
+  padding: 78px 56px;
+}
+.lp .eyebrow {
+  font: 700 12.5px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lp-coral);
+  margin-bottom: 14px;
+}
+/* An eyebrow that opens a block mid-section needs breathing room above it. */
+.lp .eyebrow-gap {
+  margin-top: 34px;
+}
+.lp .h2 {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.14;
+}
+.lp .h2 .it {
+  color: var(--lp-teal);
+}
+.lp .rule-top {
+  border-top: 3px double var(--lp-rule);
+}
+
+.lp .pagehead {
+  padding: 64px 56px 48px;
+  border-bottom: 1.5px solid var(--lp-rule);
+}
+.lp .pagehead h1 {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.1;
+}
+.lp .pagehead .lede {
+  font: 400 18px/1.6 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted);
+  max-width: 620px;
+  margin-top: 16px;
+}
+
+.lp .cards2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+/* ==========================================================================
+   Proof / offer / founder
+   ========================================================================== */
+
+.lp .proof-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: stretch;
+}
+.lp .proof-body {
+  margin-top: 14px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--lp-muted);
+  max-width: 520px;
+}
+.lp .proof-ctas {
+  margin-top: 26px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Funnel — enrollment-funnel readout artifact
+   ========================================================================== */
+
+.lp .funnel {
+  background: var(--lp-paper2);
+  border: 1.5px solid var(--lp-rule);
+  padding: 26px 30px 22px;
+  box-shadow:
+    5px 6px 0 rgba(24, 19, 16, 0.14),
+    0 2px 10px rgba(24, 19, 16, 0.05);
+}
+.lp .funnel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 2px solid var(--lp-ink);
+  padding-bottom: 14px;
+}
+.lp .funnel-doc {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-size: 19px;
+  line-height: 1.2;
+}
+.lp .funnel-sub {
+  font: 600 12px/1.5 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.05em;
+  color: var(--lp-muted2);
+  margin-top: 5px;
+}
+.lp .badge-ill {
+  font: 600 11px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--lp-paper2);
+  background: var(--lp-teal);
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+.lp .funnel-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 50px 64px;
+  column-gap: 12px;
+  font: 600 11px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--lp-muted2);
+  padding: 12px 0 8px;
+  border-bottom: 1px solid var(--lp-rule-soft);
+}
+.lp .funnel-cols span:not(:first-child) {
+  text-align: right;
+}
+.lp .funnel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 50px 64px;
+  column-gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--lp-rule-soft);
+}
+.lp .fr-stage {
+  min-width: 0;
+}
+.lp .fr-label {
+  font: 600 14.5px/1.3 var(--font-alegreya), sans-serif;
+  color: var(--lp-ink);
+}
+.lp .funnel-bar {
+  height: 11px;
+  border: 1px solid var(--lp-rule);
+  background: var(--lp-paper);
+  margin-top: 6px;
+}
+.lp .funnel-bar i {
+  display: block;
+  height: 100%;
+  background: var(--lp-coral);
+  width: 0;
+  animation: lp-bar-grow 0.9s cubic-bezier(0.25, 1, 0.4, 1) forwards;
+}
+@keyframes lp-bar-grow {
+  to {
+    width: var(--w);
+  }
+}
+.lp .fr-n,
+.lp .fr-step,
+.lp .fr-cum {
+  font: 600 14px/1 var(--font-alegreya), sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.lp .fr-n {
+  color: var(--lp-ink);
+}
+.lp .fr-step,
+.lp .fr-cum {
+  color: var(--lp-muted);
+}
+.lp .fr-cum {
+  color: var(--lp-teal);
+  font-weight: 700;
+}
+.lp .funnel-sums {
+  display: flex;
+  border-bottom: 1px solid var(--lp-rule-soft);
+}
+.lp .fflag {
+  flex: 1;
+  padding: 12px 0 10px;
+  border-right: 1px solid var(--lp-rule-soft);
+}
+.lp .fflag:last-child {
+  border-right: none;
+  padding-left: 14px;
+}
+.lp .fflag:first-child {
+  padding-left: 0;
+}
+.lp .fflag span {
+  display: block;
+  font: 600 11px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--lp-muted2);
+}
+.lp .fflag b {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--lp-ink);
+}
+.lp .col-cum-short {
+  display: none;
+}
+.lp .funnel-note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--lp-muted);
+}
+.lp .funnel-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid var(--lp-ink);
+  font: 500 12px/1.5 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--lp-muted2);
+}
+
+/* ==========================================================================
+   Memo — dark ink panel with numbered list
+   ========================================================================== */
+
+.lp .memo {
+  background: var(--lp-ink);
+  color: var(--lp-paper2);
+  padding: 32px;
+  box-shadow:
+    6px 7px 0 rgba(24, 19, 16, 0.14),
+    0 2px 10px rgba(24, 19, 16, 0.05);
+}
+.lp .memo-head {
+  font: 700 12px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lp-coral-l);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lp .memo-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(245, 242, 233, 0.2);
+}
+.lp .memo-list {
+  list-style: none;
+  counter-reset: mk;
+}
+.lp .memo-list li {
+  counter-increment: mk;
+  position: relative;
+  padding: 0 0 14px 44px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #cfc5b0;
+}
+.lp .memo-list li b {
+  color: var(--lp-paper2);
+  display: block;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+.lp .memo-list li::before {
+  content: counter(mk, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-size: 18px;
+  color: var(--lp-coral-l);
+}
+.lp .memo-foot {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(245, 242, 233, 0.25);
+  font-size: 12.5px;
+  color: #a99e88;
+}
+
+/* ==========================================================================
+   Offer band / founder
+   ========================================================================== */
+
+.lp .offer {
+  background: var(--lp-paper2);
+  border-top: 1.5px solid var(--lp-rule);
+  border-bottom: 1.5px solid var(--lp-rule);
+}
+.lp .offer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: stretch;
+}
+.lp .offer-body {
+  font-size: 17.5px;
+  line-height: 1.62;
+  color: var(--lp-muted);
+  margin-top: 18px;
+  max-width: 560px;
+}
+.lp .offer-follow {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--lp-muted);
+  max-width: 560px;
+}
+.lp .offer-follow a {
+  color: var(--lp-teal);
+  border-bottom: 1.5px solid var(--lp-teal);
+}
+.lp .offer-ctas {
+  margin-top: 30px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.lp .offer-visual {
+  position: relative;
+}
+
+.lp .founder-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: stretch;
+}
+.lp .founder-body {
+  font-size: 17.5px;
+  line-height: 1.62;
+  color: var(--lp-muted);
+  margin-top: 18px;
+  max-width: 560px;
+}
+.lp .founder-plate {
+  position: relative;
+  background: var(--lp-ink);
+  padding: 38px 30px 30px;
+  box-shadow:
+    6px 7px 0 rgba(24, 19, 16, 0.14),
+    0 2px 10px rgba(24, 19, 16, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.lp .founder-plate .crow-svg {
+  width: min(210px, 70%);
+  height: auto;
+}
+.lp .fp-cap {
+  font: 700 11px/1.5 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #b8ad98;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Built cards — studio products
+   ========================================================================== */
+
+.lp .built-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 44px;
+}
+.lp .built-card {
+  position: relative;
+  background: var(--lp-paper2);
+  border: 1.5px solid var(--lp-ink);
+  padding: 32px;
+  box-shadow:
+    5px 6px 0 rgba(24, 19, 16, 0.14),
+    0 2px 10px rgba(24, 19, 16, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.lp .built-card:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 8px 10px 0 rgba(24, 19, 16, 0.22);
+}
+.lp .bc-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font: 700 10px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  background: var(--lp-teal);
+  color: var(--lp-paper2);
+}
+.lp .bc-badge.soon {
+  background: var(--lp-coral);
+  color: #fff3e9;
+}
+.lp .bc-name {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-size: 27px;
+}
+.lp .bc-name .thin {
+  color: var(--lp-coral);
+}
+.lp .bc-body {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--lp-muted);
+  margin-top: 10px;
+}
+.lp .bc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font: 700 14px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  color: var(--lp-ink);
+  border-bottom: 2px solid var(--lp-coral);
+  padding-bottom: 3px;
+}
+.lp .bc-link:hover {
+  color: var(--lp-coral);
+}
+.lp .bc-url {
+  font: 600 12.5px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--lp-muted2);
+  margin-top: 8px;
+}
+.lp .bc-visual {
+  height: 92px;
+  background: var(--lp-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 18px;
+}
+.lp .bc-visual .db-mark {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-size: 30px;
+  color: var(--lp-paper2);
+}
+.lp .bc-visual .db-mark span {
+  color: var(--lp-coral-l);
+}
+.lp .bc-visual .db-sub {
+  position: absolute;
+  bottom: 9px;
+  left: 14px;
+  font: 700 10px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a99e88;
+}
+
+/* ==========================================================================
+   Field Notes
+   ========================================================================== */
+
+.lp .fn-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.lp .fn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.lp .fn-card {
+  position: relative;
+  background: var(--lp-paper2);
+  border: 1.5px solid var(--lp-rule);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: 4px 5px 0 rgba(24, 19, 16, 0.12);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.lp .fn-card:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 7px 9px 0 rgba(24, 19, 16, 0.2);
+}
+.lp .fn-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--lp-coral);
+}
+.lp .fn-card.fn-2::before {
+  background: var(--lp-teal);
+}
+.lp .fn-cat {
+  font: 700 11px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lp-teal);
+  margin-top: 6px;
+}
+.lp .fn-title {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.12;
+}
+.lp .fn-sub {
+  font: 400 16px/1.45 var(--font-career), var(--font-alegreya), sans-serif;
+  color: var(--lp-coral);
+}
+.lp .fn-meta {
+  font: 600 12.5px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--lp-muted2);
+}
+.lp .fn-quote {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--lp-muted);
+  border-left: 3px solid var(--lp-rule);
+  padding-left: 14px;
+  margin-top: 4px;
+}
+.lp .fn-link {
+  margin-top: auto;
+  font: 700 14px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  color: var(--lp-ink);
+  border-bottom: 2px solid var(--lp-coral);
+  padding-bottom: 4px;
+  align-self: start;
+}
+.lp .fn-link:hover {
+  color: var(--lp-coral);
+}
+.lp .fn-rotation {
+  font: 600 12px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--lp-muted2);
+}
+.lp .fn-rotation b {
+  color: var(--lp-coral);
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+.lp .contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: stretch;
+}
+.lp .contact-grid .memo {
+  grid-column: 1 / -1;
+}
+.lp .contact-sub {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--lp-muted);
+  margin-top: 16px;
+  max-width: 440px;
+}
+.lp .cform {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--lp-paper2);
+  border: 1.5px solid var(--lp-ink);
+  padding: 32px;
+  box-shadow:
+    5px 6px 0 rgba(24, 19, 16, 0.14),
+    0 2px 10px rgba(24, 19, 16, 0.05);
+}
+.lp .cfield {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.lp .cfield > span,
+.lp .cfield > .lp-label {
+  font: 700 12px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lp-muted);
+}
+.lp .cfield input,
+.lp .cfield textarea {
+  background: var(--lp-paper);
+  border: 1.5px solid var(--lp-rule);
+  color: var(--lp-ink);
+  font: 500 16px/1.4 var(--font-alegreya), sans-serif;
+  padding: 13px 14px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  resize: vertical;
+}
+.lp .cfield input:hover,
+.lp .cfield textarea:hover {
+  border-color: var(--lp-ink);
+}
+.lp .cfield input:focus,
+.lp .cfield textarea:focus {
+  outline: none;
+  border-color: var(--lp-coral);
+  box-shadow: 2px 2px 0 rgba(24, 19, 16, 0.15);
+}
+.lp .cfield-error {
+  font: 600 13px/1.4 var(--font-alegreya), sans-serif;
+  color: var(--lp-coral-d);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lp .cform-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.lp .cal-link {
+  font: 700 14px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  color: var(--lp-ink);
+  border-bottom: 2px dashed var(--lp-rule);
+  padding-bottom: 3px;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  cursor: pointer;
+}
+.lp .cal-link:hover {
+  color: var(--lp-coral);
+  border-color: var(--lp-coral);
+}
+.lp .cal-note {
+  color: var(--lp-muted2);
+}
+.lp .form-ok {
+  background: var(--lp-paper2);
+  border: 1.5px solid var(--lp-ink);
+  padding: 32px;
+  box-shadow:
+    5px 6px 0 rgba(24, 19, 16, 0.14),
+    0 2px 10px rgba(24, 19, 16, 0.05);
+}
+.lp .form-ok h2 {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+.lp .form-ok p {
+  font: 400 16px/1.6 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted);
+}
+
+/* ==========================================================================
+   Offer cards (services), record table (about)
+   ========================================================================== */
+
+.lp .ocard {
+  position: relative;
+  background: var(--lp-paper2);
+  border: 1.5px solid var(--lp-ink);
+  padding: 32px 30px 26px;
+  box-shadow:
+    5px 6px 0 rgba(24, 19, 16, 0.14),
+    0 2px 10px rgba(24, 19, 16, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lp .ocard .oc-tag {
+  position: absolute;
+  top: -13px;
+  left: 22px;
+  font: 600 11px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--lp-paper2);
+  background: var(--lp-teal);
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+.lp .ocard .oc-tag.hot {
+  background: var(--lp-coral);
+}
+.lp .ocard h3 {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 4px 0 0;
+}
+.lp .ocard .oc-promise {
+  font: 600 15px/1.5 var(--font-alegreya), sans-serif;
+  color: var(--lp-ink);
+}
+.lp .ocard .oc-dur {
+  font: 600 12px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.03em;
+  color: var(--lp-muted2);
+}
+.lp .ocard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font: 400 14.5px/1.5 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted);
+}
+.lp .ocard ul li {
+  position: relative;
+  padding-left: 17px;
+}
+.lp .ocard ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--lp-coral);
+}
+.lp .ocard .oc-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--lp-rule-soft);
+  font: 500 13px/1.5 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted2);
+}
+.lp .plist {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 26px;
+}
+.lp .plist b {
+  display: block;
+  font: 600 17px/1.4 var(--font-alegreya), sans-serif;
+  color: var(--lp-ink);
+}
+.lp .plist span {
+  display: block;
+  font: 400 15px/1.55 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted);
+  margin-top: 2px;
+}
+.lp .record {
+  background: var(--lp-paper2);
+  border: 1.5px solid var(--lp-rule);
+  padding: 26px 30px 18px;
+  margin-top: 40px;
+  box-shadow:
+    5px 6px 0 rgba(24, 19, 16, 0.14),
+    0 2px 10px rgba(24, 19, 16, 0.05);
+}
+.lp .rhead,
+.lp .rrow {
+  display: grid;
+  grid-template-columns: 230px 250px 1fr;
+  gap: 18px;
+}
+.lp .rhead {
+  font: 600 11px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--lp-muted2);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--lp-ink);
+}
+.lp .rrow {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--lp-rule-soft);
+}
+.lp .rrow:last-of-type {
+  border-bottom: none;
+}
+.lp .rrow b {
+  font: 600 17px/1.35 var(--font-alegreya), sans-serif;
+  color: var(--lp-ink);
+}
+.lp .r-role {
+  font: 600 13.5px/1.6 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted2);
+}
+.lp .r-work {
+  font: 400 15px/1.55 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted);
+}
+.lp .r-foot {
+  padding-top: 12px;
+  border-top: 2px solid var(--lp-ink);
+  font: 500 12px/1.5 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--lp-muted2);
+}
+.lp .note-line {
+  margin-top: 24px;
+  font: 400 15px/1.6 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted);
+}
+.lp .note-line b {
+  color: var(--lp-ink);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Crow SVG strokes — ink variant (on paper) and paper variant (on ink)
+   ========================================================================== */
+
+.lp .crow-svg .ck {
+  stroke: var(--lp-ink);
+  fill: none;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.lp .crow-svg .ck.scallop {
+  stroke-width: 0.75;
+  opacity: 0.55;
+}
+.lp .crow-svg .ck.hackle {
+  stroke-width: 0.9;
+  opacity: 0.7;
+}
+.lp .crow-svg .ck.ground,
+.lp .crow-svg .ck.ground2 {
+  stroke-width: 1.3;
+  opacity: 0.5;
+}
+/* Paper-stroke variant for crows on dark ink panels */
+.lp .crow-on-ink .crow-svg .ck {
+  stroke: var(--lp-paper2);
+}
+.lp .crow-on-ink .crow-svg .ck.ground,
+.lp .crow-on-ink .crow-svg .ck.ground2 {
+  stroke: var(--lp-paper2);
+}
+
+/* ==========================================================================
+   Motion — ink stamp: crow drops in, panel settles, headline fades up.
+   The homepage hero only. Static (visible) fallback under reduced motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp .perch-crow {
+    opacity: 0;
+    transform: translateX(-52%) translateY(-26px) rotate(-3deg);
+    animation: lp-stamp-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) 0.2s forwards;
+  }
+  @keyframes lp-stamp-in {
+    to {
+      opacity: 1;
+      transform: translateX(-52%) translateY(0) rotate(0deg);
+    }
+  }
+  .lp .perch-panel {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: lp-panel-settle 0.6s ease 0.75s forwards;
+  }
+  @keyframes lp-panel-settle {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .lp .hero .lp-h1 {
+    opacity: 0;
+    animation: lp-type-in 0.7s ease 0.1s forwards;
+  }
+  @keyframes lp-type-in {
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp .funnel-bar i {
+    width: var(--w) !important;
+    animation: none !important;
+  }
+  .lp .perch-crow,
+  .lp .perch-panel,
+  .lp .hero .lp-h1 {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .lp .perch-crow {
+    transform: translateX(-52%) !important;
+  }
+  .lp .built-card,
+  .lp .fn-card {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .lp .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 76px;
+  }
+  .lp .perch {
+    max-width: 520px;
+    margin: 0 auto;
+    padding-top: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .lp .lp-nav {
+    padding: 20px 24px 16px;
+  }
+  .lp .nav-links {
+    display: none;
+  }
+  .lp .nav-burger {
+    display: flex;
+  }
+  .lp .hero {
+    padding: 40px 24px 60px;
+  }
+  .lp .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 84px;
+  }
+  .lp .perch {
+    padding-top: 104px;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .lp .perch-crow {
+    top: -30px;
+  }
+  .lp .perch-crow .crow-svg {
+    width: 200px;
+  }
+  .lp .section {
+    padding: 56px 24px;
+  }
+  .lp .pagehead {
+    padding: 48px 24px 36px;
+  }
+  .lp .proof-grid,
+  .lp .offer-grid,
+  .lp .founder-grid,
+  .lp .built-grid,
+  .lp .fn-grid,
+  .lp .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .lp .diag-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .lp .diag-crow {
+    order: -1;
+    justify-self: flex-start;
+  }
+  .lp .diag-crow .crow-svg {
+    width: 150px;
+  }
+  .lp .lp-h1 {
+    font-size: 38px;
+  }
+  .lp .footer {
+    padding: 30px 24px;
+  }
+  .lp .lede {
+    font-size: 17px;
+  }
+  .lp .funnel {
+    padding: 20px 18px 16px;
+  }
+  .lp .funnel-cols,
+  .lp .funnel-row {
+    grid-template-columns: minmax(0, 1fr) 38px 54px;
+    column-gap: 10px;
+  }
+  .lp .funnel-cols span:nth-child(3),
+  .lp .funnel-row .fr-step {
+    display: none;
+  }
+  .lp .col-cum-full {
+    display: none;
+  }
+  .lp .col-cum-short {
+    display: inline;
+  }
+  .lp .cards2 {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .lp .rhead {
+    display: none;
+  }
+  .lp .rrow {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 14px 0;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.lp .footer {
+  padding: 38px 56px 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-top: 3px double var(--lp-rule);
+  flex-wrap: wrap;
+}
+.lp .footer .fwm {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-size: 22px;
+}
+.lp .footer-note {
+  font: 600 12px/1.5 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--lp-muted2);
+  max-width: 560px;
+}
+.lp .footer a {
+  border-bottom: 1.5px solid var(--lp-rule);
+}
+.lp .footer a:hover {
+  color: var(--lp-coral);
+}

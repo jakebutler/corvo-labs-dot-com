@@ -1,54 +1,95 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
-import { ContactInfo } from '@/components/contact/contact-info'
-import { ContactForm } from '@/components/contact/contact-form'
-import { AnimatedGradientText } from '@/components/magicui/animated-gradient-text'
+import { LetterpressContactForm } from '@/components/letterpress/contact-form'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact | Corvo Labs',
+  title: 'Contact · Corvo Labs',
   description:
-    'Get in touch with Corvo Labs. Tell Jake what you are working on, or book a 30-minute intro call directly.',
+    'Tell Jake about your funnel. Three fields, no gate: every engagement runs through Jake, and a kickoff waits until data, scope and owners are clear.',
   path: '/contact',
 })
+
+const NEXT_STEPS = [
+  {
+    title: 'You send the note.',
+    body: 'It reaches Jake directly.',
+  },
+  {
+    title: 'You get his honest read.',
+    body: 'He replies with his honest read on whether a diagnostic fits, and what he would look at first.',
+  },
+  {
+    title: 'You agree scope and timing.',
+    body: 'If it fits, you agree scope and timing. The engagement starts when the data is ready.',
+  },
+  {
+    title: 'The first artifact is the plan.',
+    body: 'The first working artifact is the diagnostic plan, not a deck.',
+  },
+]
 
 export default function ContactPage() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="min-h-[60vh] flex items-center justify-center bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1
-              className="text-display text-5xl md:text-6xl xl:text-7xl text-gray-900 mb-6"
-              style={{
-                fontFamily: 'var(--font-cabinet-grotesk)',
-                fontWeight: 900,
-                lineHeight: 0.85,
-                letterSpacing: '-0.02em',
-              }}
-            >
-              Let&apos;s <AnimatedGradientText colorFrom="#FF6B47" colorTo="#9c40ff" className="text-5xl md:text-6xl xl:text-7xl">Talk</AnimatedGradientText>
-            </h1>
-            <p className="text-body text-xl md:text-2xl text-gray-600 leading-relaxed mb-8">
-              Tell me what you are working on and where you are stuck. I read
-              every message and reply personally — or grab time on my calendar
-              right away.
-            </p>
-          </div>
+      <section className="pagehead">
+        <div className="wrap">
+          <p className="eyebrow">Contact · Corvo Labs</p>
+          <h1>Tell Jake about your funnel.</h1>
+          <p className="lede">
+            Three fields, no gate. Every engagement runs through Jake, and a
+            kickoff waits until data, scope and owners are clear.
+          </p>
         </div>
       </section>
 
-      {/* Contact Form and Info */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-3 gap-12">
-              {/* Contact Information (server-rendered) */}
-              <ContactInfo />
+      <section className="section">
+        <div className="wrap contact-grid">
+          <div>
+            <p className="eyebrow">The form</p>
+            <h2 className="h2">Send the note.</h2>
+            <p className="offer-body">
+              No pitch decks, no discovery call to get a scope. Jake reads
+              every message personally.
+            </p>
+          </div>
+          <LetterpressContactForm idPrefix="contact" />
+        </div>
+      </section>
 
-              {/* Contact Form (client island) */}
-              <div className="lg:col-span-2">
-                <ContactForm />
+      <section className="section offer">
+        <div className="wrap offer-grid">
+          <div>
+            <p className="eyebrow">What happens next</p>
+            <div className="plist">
+              {NEXT_STEPS.map((s, i) => (
+                <div key={s.title}>
+                  <b>
+                    {i + 1}. {s.title}
+                  </b>
+                  <span>{s.body}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow">Not ready yet</p>
+            <div className="memo">
+              <p className="memo-head">
+                Read the studio&rsquo;s Field notes instead.
+              </p>
+              <p className="offer-body">
+                The evaluation series shows how Corvo decides what AI may do
+                on its own, with the numbers published. The same discipline
+                applies to funnels.
+              </p>
+              <div className="offer-ctas">
+                <Link href="/blog" className="btn btn-ghost">
+                  Read Field notes
+                </Link>
+                <Link href="/" className="bc-link">
+                  Back to the homepage <span aria-hidden="true">&rarr;</span>
+                </Link>
               </div>
             </div>
           </div>

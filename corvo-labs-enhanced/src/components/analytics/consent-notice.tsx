@@ -46,7 +46,7 @@ export function ConsentNotice() {
     >
       <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-sm text-gray-100 text-center sm:text-left">
-          We use privacy-friendly analytics to understand how the site is used — only with your
+          We use privacy-friendly analytics to understand how the site is used, only with your
           consent. See our{' '}
           <Link href="/privacy" className="underline hover:text-accent">
             privacy policy
