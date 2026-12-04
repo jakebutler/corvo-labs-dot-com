@@ -18,6 +18,7 @@ export default function LetterpressLayout({
 }) {
   return (
     <div className="lp">
+      <RevealIsland />
       <CrowSprite />
       <a href="#main" className="skip">
         Skip to content
@@ -25,7 +26,6 @@ export default function LetterpressLayout({
       <LetterpressNav />
       <main id="main">{children}</main>
       <LetterpressFooter />
-      <RevealIsland />
     </div>
   )
 }

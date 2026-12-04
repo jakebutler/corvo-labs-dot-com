@@ -3,12 +3,23 @@
 import { useEffect } from 'react'
 
 /**
+ * Arming script: adds the JS-presence class to the root element before any
+ * reveal content parses (the island renders this inline script ahead of
+ * the page body in the letterpress layout). The CSS that pre-hides
+ * [data-reveal] elements is scoped to html.lp-reveal-armed, so the hidden
+ * state only ever exists while JS demonstrably runs.
+ */
+const ARM_SCRIPT = "document.documentElement.classList.add('lp-reveal-armed')"
+
+/**
  * The one Letterpress motion island (OD-2 D6): watches for [data-reveal]
  * elements and toggles .lp-revealed when they enter the viewport. The
  * animation itself lives in letterpress.css inside the
- * prefers-reduced-motion: no-preference gate, so with reduced motion (or
- * before/without JS) everything renders statically and fully opaque.
- * Server pages stay server-rendered — this island ships zero markup.
+ * prefers-reduced-motion: no-preference gate, and the pre-hide state is
+ * gated on the armed root class above — so without JS, or with reduced
+ * motion, everything renders statically and fully opaque. Server pages
+ * stay server-rendered — this island ships one inline script and zero
+ * visible markup.
  */
 export function RevealIsland() {
   useEffect(() => {
@@ -42,5 +53,5 @@ export function RevealIsland() {
     return () => io.disconnect()
   }, [])
 
-  return null
+  return <script dangerouslySetInnerHTML={{ __html: ARM_SCRIPT }} />
 }
