@@ -418,6 +418,22 @@
   transform: translate(3px, 3px);
   box-shadow: none;
 }
+/* Ghost buttons and text links sitting on ink panels read in paper
+   tones; the ink defaults above would vanish against the panel. */
+.lp .memo .btn-ghost {
+  color: var(--lp-paper2);
+  border-color: var(--lp-paper2);
+}
+.lp .memo .btn-ghost:hover {
+  background: var(--lp-paper2);
+  color: var(--lp-ink);
+}
+.lp .memo .bc-link {
+  color: var(--lp-paper2);
+}
+.lp .memo .bc-link:hover {
+  color: var(--lp-coral-l);
+}
 .lp .btn .btn-arrow {
   transition: transform 0.15s ease;
 }
@@ -1369,7 +1385,9 @@
 .lp .tbl thead th {
   font: 600 11px/1 var(--font-alegreya), sans-serif;
   letter-spacing: 0.02em;
-  color: var(--lp-muted2);
+  /* --lp-muted, not muted2: the record lands on the green wash, where
+     muted2 drops below AA. */
+  color: var(--lp-muted);
   border-bottom: 2px solid var(--lp-ink);
   padding-bottom: 10px;
 }
@@ -1385,7 +1403,7 @@
   margin-top: 18px;
   font: 500 12.5px/1.5 var(--font-alegreya), sans-serif;
   letter-spacing: 0.02em;
-  color: var(--lp-muted2);
+  color: var(--lp-muted);
 }
 .lp .note-line {
   margin-top: 24px;

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Privacy Policy — Corvo Labs',
+  title: 'Privacy Policy · Corvo Labs',
   description:
     'How Corvo Labs handles information collected through this website: analytics consent, contact form submissions, and your choices.',
   path: '/privacy',
@@ -16,7 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
  */
 export default function PrivacyPage() {
   return (
-    <section className="min-h-[calc(100vh-200px)] bg-white py-20">
+    <main className="min-h-[calc(100vh-200px)] bg-white py-20">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto">
           <h1
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
               <h2 className="text-heading text-2xl font-bold text-gray-900 mb-3">Analytics</h2>
               <p>
                 This site uses privacy-friendly analytics (PostHog) to understand
-                aggregate usage — which pages are visited and for how long. Analytics
+                aggregate usage, which pages are visited and for how long. Analytics
                 run <strong>only after you accept</strong> the consent notice; if you
                 decline or have not chosen, no analytics requests are made. If your
                 browser sends a Do Not Track signal, analytics stay off even after
@@ -67,15 +67,15 @@ export default function PrivacyPage() {
               <h2 className="text-heading text-2xl font-bold text-gray-900 mb-3">Questions</h2>
               <p>
                 Questions about this policy? Reach us through the{' '}
-                <Link href="/contact" className="text-accent underline">
+                <Link href="/contact" className="text-accent-800 underline">
                   contact form
                 </Link>{' '}
-                or at <a href="mailto:info@corvolabs.com" className="text-accent underline">info@corvolabs.com</a>.
+                or at <a href="mailto:info@corvolabs.com" className="text-accent-800 underline">info@corvolabs.com</a>.
               </p>
             </section>
           </div>
         </div>
       </div>
-    </section>
+    </main>
   )
 }
