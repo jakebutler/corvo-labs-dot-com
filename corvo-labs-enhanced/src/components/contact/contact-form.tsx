@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { ArrowRight, AlertCircle, Send } from 'lucide-react'
+import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { ShimmerButton } from '@/components/magicui/shimmer-button'
 
@@ -139,13 +140,13 @@ export function ContactForm() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
 
-              <a
+              <Link
                 href="/"
                 className="px-8 py-3 text-lg inline-flex items-center justify-center border-2 border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors duration-200"
               >
                 Back to Home
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
