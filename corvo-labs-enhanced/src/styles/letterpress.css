@@ -329,6 +329,13 @@
 .lp .section {
   padding: 78px 56px;
 }
+
+/* Skip layout/paint of off-screen sections on first render; the
+   contain-intrinsic sizes keep the scrollbar stable as they render in. */
+.lp .section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
 .lp .eyebrow {
   font: 700 12.5px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
   letter-spacing: 0.24em;
@@ -478,12 +485,15 @@
   display: block;
   height: 100%;
   background: var(--lp-coral);
-  width: 0;
+  width: var(--w);
+  transform-origin: left;
+  transform: scaleX(0);
   animation: lp-bar-grow 0.9s cubic-bezier(0.25, 1, 0.4, 1) forwards;
+  will-change: transform;
 }
 @keyframes lp-bar-grow {
   to {
-    width: var(--w);
+    transform: scaleX(1);
   }
 }
 .lp .fr-n,
@@ -1234,7 +1244,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lp .funnel-bar i {
-    width: var(--w) !important;
+    transform: none !important;
     animation: none !important;
   }
   .lp .perch-crow,

@@ -98,7 +98,7 @@ export default function SampleEnrollmentDiagnosticPage() {
             </p>
           </div>
           <div className="perch-crow diag-crow" aria-hidden="true">
-            <Crow width={210} suffix="diag" />
+            <Crow width={210} />
           </div>
         </div>
       </section>

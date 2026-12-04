@@ -48,7 +48,7 @@ export function ConsentNotice() {
         <p className="text-sm text-gray-100 text-center sm:text-left">
           We use privacy-friendly analytics to understand how the site is used, only with your
           consent. See our{' '}
-          <Link href="/privacy" className="underline hover:text-accent">
+          <Link href="/privacy" prefetch={false} className="underline hover:text-accent">
             privacy policy
           </Link>
           .

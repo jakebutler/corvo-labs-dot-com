@@ -9,7 +9,7 @@ import path from 'path'
  * check the built HTML output when present.
  */
 
-const appDir = path.join(process.cwd(), 'src/app')
+const appDir = path.join(process.cwd(), 'src/app/(letterpress)')
 
 function readSrc(rel: string): string {
   return fs.readFileSync(path.join(appDir, rel), 'utf8')
@@ -97,25 +97,35 @@ describe('commercial page content markers', () => {
 })
 
 describe('letterpress chrome', () => {
-  it('route-keyed chrome keeps Letterpress on commercial routes and legacy chrome on the blog', () => {
-    const src = fs.readFileSync(
-      path.join(process.cwd(), 'src/components/letterpress/site-chrome.tsx'),
+  it('commercial pages live in the letterpress route group with a server layout', () => {
+    const layout = fs.readFileSync(
+      path.join(process.cwd(), 'src/app/(letterpress)/layout.tsx'),
       'utf8',
     )
-    expect(src).toContain("'/services'")
-    expect(src).toContain("'/about'")
-    expect(src).toContain("'/projects'")
-    expect(src).toContain("'/contact'")
-    expect(src).toContain('EnhancedNav')
-    expect(src).toContain('EnhancedFooter')
+    expect(layout).toContain('LetterpressNav')
+    expect(layout).toContain('LetterpressFooter')
+    expect(layout).toContain('CrowSprite')
+    expect(layout).not.toContain('"use client"')
+    // The legacy framer-motion chrome must not be statically reachable from
+    // the commercial layout — that is what pulled it into every page bundle.
+    expect(layout).not.toContain('EnhancedNav')
+    expect(layout).not.toContain('EnhancedFooter')
   })
 
-  it('layout renders content through SiteChrome', () => {
+  it('legacy routes keep their chrome via the legacy route group', () => {
+    const layout = fs.readFileSync(
+      path.join(process.cwd(), 'src/app/(legacy)/layout.tsx'),
+      'utf8',
+    )
+    expect(layout).toContain('LegacyChrome')
+  })
+
+  it('root layout renders children directly with no route-keyed chrome switch', () => {
     const src = fs.readFileSync(
       path.join(process.cwd(), 'src/app/layout.tsx'),
       'utf8',
     )
-    expect(src).toContain('<SiteChrome>')
-    expect(src).not.toContain('<EnhancedNav />')
+    expect(src).toContain('{children}')
+    expect(src).not.toContain('<SiteChrome>')
   })
 })

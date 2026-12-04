@@ -2,7 +2,6 @@ import './globals.css'
 import '../styles/letterpress.css'
 import { cn } from '@/lib/utils'
 import type { Metadata, Viewport } from 'next'
-import { SiteChrome } from '@/components/letterpress/site-chrome'
 import {
   youngSerif,
   career,
@@ -65,10 +64,7 @@ export default function RootLayout({
       )}>
         <PostHogProvider>
         <ConsentNotice />
-        <SiteChrome>
-          {children}
-        </SiteChrome>
-        <ScrollProgress />
+        {children}
         </PostHogProvider>
       </body>
     </html>
