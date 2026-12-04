@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 import { HomeBuilt } from '@/components/letterpress/built-and-notes'
 import { FunnelReadout } from '@/components/letterpress/funnel-readout'
+import { SectionIcon } from '@/components/letterpress/section-icon'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Projects · Corvo Labs',
@@ -41,7 +42,7 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <section className="section offer">
+      <section className="section offer wash-green">
         <div className="wrap offer-grid">
           <div>
             <span className="oc-tag hot">Sample artifact · Illustrative</span>
@@ -80,7 +81,7 @@ export default function ProjectsPage() {
       <section className="section">
         <div className="wrap offer-grid">
           <div>
-            <p className="eyebrow">Next step</p>
+            <p className="eyebrow"><SectionIcon kind="ray" />Next step</p>
             <h2 className="h2">Start with a diagnostic.</h2>
             <div className="offer-ctas">
               <Link href="/contact" className="btn btn-primary">

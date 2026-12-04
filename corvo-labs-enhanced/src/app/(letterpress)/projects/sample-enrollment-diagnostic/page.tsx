@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 import { Crow } from '@/components/letterpress/crow'
+import { SectionIcon } from '@/components/letterpress/section-icon'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Sample Enrollment Diagnostic · Corvo Labs',
@@ -79,7 +80,7 @@ export default function SampleEnrollmentDiagnosticPage() {
       <section className="section">
         <div className="wrap diag-grid">
           <div>
-            <p className="eyebrow">The decision</p>
+            <p className="eyebrow"><SectionIcon kind="magnify" />The decision</p>
             <p className="offer-body">
               A fictional virtual-care program wants to know why people who
               begin enrollment often stop before booking a first visit. Its
@@ -88,7 +89,7 @@ export default function SampleEnrollmentDiagnosticPage() {
               before spending on a migration.
             </p>
 
-            <p className="eyebrow eyebrow-gap">What the funnel shows</p>
+            <p className="eyebrow eyebrow-gap"><SectionIcon kind="magnify" />What the funnel shows</p>
             <p className="offer-body">
               This example uses one cohort of <b>180 unique eligible
               prospects</b> who started enrollment during one month. Each row
@@ -136,7 +137,7 @@ export default function SampleEnrollmentDiagnosticPage() {
 
       <section className="section offer">
         <div className="wrap">
-          <p className="eyebrow">Findings and first tests</p>
+          <p className="eyebrow"><SectionIcon kind="magnify" />Findings and first tests</p>
           <div className="cards2">
             {FINDINGS.map((f) => (
               <article className="ocard" key={f.priority}>
@@ -152,7 +153,7 @@ export default function SampleEnrollmentDiagnosticPage() {
       <section className="section">
         <div className="wrap offer-grid">
           <div>
-            <p className="eyebrow">Recommendation in this example</p>
+            <p className="eyebrow"><SectionIcon kind="ray" />Recommendation in this example</p>
             <p className="offer-body">
               Keep the incumbent platform during the first review. Check the
               tracking, inspect the largest actionable drop-off and test one
@@ -161,7 +162,7 @@ export default function SampleEnrollmentDiagnosticPage() {
               minimum effect. If the platform blocks a verified fix or reliable
               measurement, compare alternatives against the same requirements.
             </p>
-            <p className="eyebrow">What the client receives</p>
+            <p className="eyebrow"><SectionIcon kind="checks" />What the client receives</p>
             <p className="offer-body">
               A funnel map, a short evidence memo, a ranked test plan, and a
               decision on what to change first. Product, operations and

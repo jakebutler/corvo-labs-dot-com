@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 import { LetterpressContactForm } from '@/components/letterpress/contact-form'
+import { SectionIcon } from '@/components/letterpress/section-icon'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact · Corvo Labs',
@@ -16,8 +17,8 @@ const NEXT_STEPS = [
     body: 'It reaches me directly.',
   },
   {
-    title: 'You get his honest read.',
-    body: 'He replies with his honest read on whether a diagnostic fits, and what he would look at first.',
+    title: 'You get my honest read.',
+    body: 'I reply with my honest read on whether a diagnostic fits, and what I would look at first.',
   },
   {
     title: 'You agree scope and timing.',
@@ -43,10 +44,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section wash-orange">
         <div className="wrap contact-grid">
           <div>
-            <p className="eyebrow">The form</p>
+            <p className="eyebrow"><SectionIcon kind="envelope" />The form</p>
             <h2 className="h2">Send the note.</h2>
             <p className="offer-body">
               No pitch decks, no discovery call to get a scope. I read every
@@ -60,7 +61,7 @@ export default function ContactPage() {
       <section className="section offer">
         <div className="wrap offer-grid">
           <div>
-            <p className="eyebrow">What happens next</p>
+            <p className="eyebrow"><SectionIcon kind="ray" />What happens next</p>
             <div className="plist">
               {NEXT_STEPS.map((s, i) => (
                 <div key={s.title}>
@@ -73,7 +74,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div>
-            <p className="eyebrow">Not ready yet</p>
+            <p className="eyebrow"><SectionIcon kind="news" />Not ready yet</p>
             <div className="memo">
               <p className="memo-head">
                 Read the studio&rsquo;s Field notes instead.

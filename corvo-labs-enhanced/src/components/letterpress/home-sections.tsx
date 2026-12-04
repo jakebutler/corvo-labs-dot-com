@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Crow } from './crow'
 import { FunnelReadout } from './funnel-readout'
+import { SectionIcon } from './section-icon'
 
 /**
  * Letterpress homepage sections, composed from the approved design
@@ -56,7 +57,7 @@ export function HomeProof() {
     <section className="section rule-top">
       <div className="wrap proof-grid">
         <div>
-          <p className="eyebrow">Featured proof · How the diagnostic reads</p>
+          <p className="eyebrow"><SectionIcon kind="magnify" />Featured proof · How the diagnostic reads</p>
           <h2 className="h2">
             A map of where people stop, the evidence behind it,{' '}
             <span className="it">and a plan for what to test.</span>
@@ -101,10 +102,10 @@ export function HomeProof() {
 
 export function HomeOffer() {
   return (
-    <section className="section offer">
+    <section className="section offer wash-green">
       <div className="wrap offer-grid">
         <div>
-          <p className="eyebrow">Best starting point</p>
+          <p className="eyebrow"><SectionIcon kind="ray" />Best starting point</p>
           <h2 className="h2">Start with an Enrollment Diagnostic</h2>
           <p className="offer-body">
             Bring the funnel data you have and someone who knows how
@@ -141,7 +142,7 @@ export function HomeFounder() {
     <section className="section">
       <div className="wrap founder-grid">
         <div>
-          <p className="eyebrow">Work directly with Jake</p>
+          <p className="eyebrow"><SectionIcon kind="feather" />Work directly with Jake</p>
           <h2 className="h2">I&apos;ve led product across health tech, from consumer scale to clinical care.</h2>
           <p className="founder-body">
             Head of Product at Form Health, Director of Product at Rally and

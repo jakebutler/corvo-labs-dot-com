@@ -70,8 +70,17 @@ describe('commercial page content markers', () => {
     const src = readSrc('about/page.tsx')
     expect(src).toContain('Form Health')
     expect(src).toContain('Rally Health and Optum')
+    expect(src).toContain('athenahealth')
     expect(src).toContain('MeYou Health')
     expect(src).toContain('Life360')
+    // The studio's own products appear in the record too.
+    expect(src).toContain('Corvo Labs')
+    expect(src).toContain('The lower dB')
+    // Jake-confirmed record copy (2026-12-04 chat direction).
+    expect(src).toContain('Corvo Labs is founder-led')
+    expect(src).toContain('over 10,000 patients')
+    expect(src).toContain('LillyDirect')
+    expect(src).toContain('randomized controlled trial (RCT)')
   })
 
   it('projects page presents builds and the illustrative sample', () => {

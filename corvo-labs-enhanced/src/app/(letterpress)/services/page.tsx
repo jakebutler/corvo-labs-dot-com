@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
+import { SectionIcon } from '@/components/letterpress/section-icon'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Services · Corvo Labs',
@@ -159,10 +160,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section offer">
+      <section className="section offer wash-green">
         <div className="wrap offer-grid">
           <div>
-            <p className="eyebrow">The method</p>
+            <p className="eyebrow"><SectionIcon kind="checks" />The method</p>
             <h2 className="h2">
               Evidence before commitment, <span className="it">with a stop rule.</span>
             </h2>
@@ -195,7 +196,7 @@ export default function ServicesPage() {
       <section className="section">
         <div className="wrap offer-grid">
           <div>
-            <p className="eyebrow">Next step</p>
+            <p className="eyebrow"><SectionIcon kind="ray" />Next step</p>
             <h2 className="h2">Start with a diagnostic.</h2>
             <div className="offer-ctas">
               <Link href="/contact" className="btn btn-primary">
