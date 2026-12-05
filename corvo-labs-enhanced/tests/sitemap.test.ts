@@ -25,7 +25,7 @@ function articleSlugsFromSitemap(): string[] {
 describe('sitemap', () => {
   it('resolves every article permalink in content/blog (permalink regression)', () => {
     const fromContent = articleSlugsFromContent()
-    // Guard the fixture: the published blog must hold every article (25 as of 2026-11-25).
+    // Guard the fixture: the published blog must hold every article (25 as of 2026-09-23).
     expect(fromContent.length).toBe(25)
     expect(articleSlugsFromSitemap()).toEqual(fromContent)
   })
@@ -47,7 +47,7 @@ describe('sitemap', () => {
   })
 
   it('snapshot: total URL count is articles plus static routes', () => {
-    // 25 published articles + 8 static routes; update deliberately when routes change.
+    // 25 published articles (golden sets reserved for the 2026-11-25 slot) + 8 static routes; update deliberately when routes change.
     expect(sitemap().length).toBe(33)
   })
 
