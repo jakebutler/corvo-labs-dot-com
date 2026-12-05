@@ -245,3 +245,89 @@ describe('Jake round-three feedback (fix/od2-jake-feedback)', () => {
     })
   })
 })
+
+describe('OD-2 visual audit fixes (fix/od2-visual-audit)', () => {
+  const css = read('src/styles/letterpress.css')
+
+  describe('services duplicated item-05', () => {
+    const page = read('src/app/(letterpress)/services/page.tsx')
+
+    it('the works-inside line renders exactly once, inside the NOT_DO list', () => {
+      const line = 'Corvo works inside your systems under your controls, or with de-identified data.'
+      const occurrences = page.split(line).length - 1
+      expect(occurrences).toBe(1)
+      // The line lives in the list data, not in a second rendering below it.
+      expect(page).toContain('const NOT_DO: string[] = [')
+      expect(page).not.toContain('memo-foot">\n                Corvo works inside')
+    })
+
+    it('the memo keeps its foot class available for other pages', () => {
+      // home and projects still use .memo-foot; only the services copy dup was removed.
+      expect(read('src/components/letterpress/home-sections.tsx')).toContain('memo-foot')
+    })
+  })
+
+  describe('diagnostic funnel mobile gap', () => {
+    const page = read('src/app/(letterpress)/projects/sample-enrollment-diagnostic/page.tsx')
+
+    it('the table section is marked so mobile can drop the stacked double padding', () => {
+      expect(page).toContain('section diag-tbl')
+    })
+
+    it('the mobile breakpoint closes the gap: no extra padding-top, no table margin', () => {
+      const mobile = css.split('@media (max-width: 900px)')[1] ?? ''
+      expect(mobile).toContain('.lp .section.diag-tbl')
+      expect(mobile).toContain('padding-top: 0')
+      expect(mobile).toContain('.lp .section.diag-tbl .tbl-wrap')
+      expect(mobile).toContain('margin-top: 0')
+    })
+
+    it('desktop keeps its section padding (the override lives only in the mobile block)', () => {
+      const beforeMobile = css.split('@media (max-width: 900px)')[0]
+      expect(beforeMobile).not.toContain('diag-tbl')
+    })
+  })
+
+  describe('blog permalink table scroll affordance', () => {
+    const permalink = read('src/app/(legacy)/blog/[slug]/page.tsx')
+
+    it('MDX tables render inside the tbl-scroll overflow wrapper', () => {
+      expect(permalink).toContain('tbl-scroll my-8 overflow-x-auto')
+    })
+
+    it('the affordance is styled from the coral token, visible only when scrollable', () => {
+      const globals = read('src/app/globals.css')
+      expect(globals).toContain('.tbl-scroll')
+      expect(globals).toContain('scrollbar-color: var(--coral-orange)')
+      expect(globals).toContain('.tbl-scroll::-webkit-scrollbar-thumb')
+      // Token-driven: no new hex literals in the affordance rules.
+      const block = globals.split('.tbl-scroll')[1]?.split('/* Print styles')[0] ?? ''
+      expect(block).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
+    })
+  })
+
+  describe('consent banner z-order', () => {
+    it('the banner sits at z-index 50, above every site-owned layer', () => {
+      const consent = read('src/styles/consent.css')
+      expect(consent).toContain('z-index: 50')
+    })
+
+    it('no letterpress layer exceeds the banner except the offscreen skip link', () => {
+      // .skip (z-index 200) sits at left:-9999px until focused and can never
+      // paint over the fixed bottom banner; every other layer stays <= 50.
+      const skip = css.split('.lp .skip {')[1]?.split('}')[0] ?? ''
+      expect(skip).toContain('z-index: 200')
+      expect(skip).toContain('left: -9999px')
+      const zIndices = [...css.matchAll(/z-index:\s*(\d+)/g)].map((m) => Number(m[1]))
+      const overBanner = zIndices.filter((z) => z > 50)
+      expect(overBanner).toEqual([200])
+    })
+  })
+
+  describe('Field Notes subtitle glyph (Feel Fast)', () => {
+    it('fn-sub disables ligatures so Career stops rasterizing a broken glyph', () => {
+      const block = css.split('.lp .fn-sub {')[1]?.split('}')[0] ?? ''
+      expect(block).toContain('font-variant-ligatures: none')
+    })
+  })
+})

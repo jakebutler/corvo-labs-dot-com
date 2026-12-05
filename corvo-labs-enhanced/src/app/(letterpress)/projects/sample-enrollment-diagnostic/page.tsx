@@ -104,7 +104,7 @@ export default function SampleEnrollmentDiagnosticPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section diag-tbl">
         <div className="wrap">
           <div className="tbl-wrap">
             <table className="tbl">
