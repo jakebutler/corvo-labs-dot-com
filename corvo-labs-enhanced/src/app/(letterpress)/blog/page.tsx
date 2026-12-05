@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/site'
 import { getBlogPosts } from '@/lib/blog'
 import FieldGuide, { type FieldGuidePost } from './FieldGuide'
-import { fgFontVariables } from './field-guide-fonts'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Field Notes · Corvo Labs',
@@ -67,7 +66,7 @@ export default function BlogPage() {
   }))
 
   return (
-    <div className={`fg ${fgFontVariables}`}>
+    <div className="fg">
       <header className="fg-head">
         <p className="fg-eyebrow">
           Field Notes · <span>organized like the work</span>
