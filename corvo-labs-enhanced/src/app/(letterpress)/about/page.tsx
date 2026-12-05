@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 import { HomeBuilt } from '@/components/letterpress/built-and-notes'
+import { ArcTimeline, DecisionDiagram, RecordLogoBand } from '@/components/letterpress/about-visuals'
 import { SectionIcon } from '@/components/letterpress/section-icon'
 
 export const metadata: Metadata = buildPageMetadata({
@@ -100,10 +101,11 @@ export default function AboutPage() {
       </section>
 
       <section className="section">
-        <div className="wrap">
-          <p className="eyebrow"><SectionIcon kind="feather" />The arc</p>
-          <h2 className="h2">Nearly twenty years of products that help people decide and act.</h2>
-          <div className="arc">
+        <div className="wrap arc-grid">
+          <div>
+            <p className="eyebrow"><SectionIcon kind="feather" />The arc</p>
+            <h2 className="h2">Nearly twenty years of products that help people decide and act.</h2>
+            <div className="arc">
             <p>
               I got here from the consumer side. At Life360, as the founding
               product manager, I learned how a product earns a place in
@@ -133,6 +135,10 @@ export default function AboutPage() {
               patient decision context, and Freshproof is the studio&rsquo;s
               newest build.
             </p>
+            </div>
+          </div>
+          <div className="about-visual" data-reveal>
+            <ArcTimeline />
           </div>
         </div>
       </section>
@@ -153,7 +159,7 @@ export default function AboutPage() {
               </thead>
               <tbody>
                 {RECORD.map((r) => (
-                  <tr key={r.org}>
+                  <tr key={r.org} data-reveal>
                     <th scope="row">{r.org}</th>
                     <td>{r.role}</td>
                     <td>{r.years}</td>
@@ -169,6 +175,7 @@ export default function AboutPage() {
             republish other companies&rsquo; results. Titles and dates available
             on request.
           </p>
+          <RecordLogoBand />
         </div>
       </section>
 
@@ -187,6 +194,9 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
+          </div>
+          <div className="about-visual" data-reveal>
+            <DecisionDiagram />
           </div>
         </div>
       </section>

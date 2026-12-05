@@ -106,7 +106,7 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
     const field = (key: 'name' | 'email' | 'message') => `${idPrefix}-${key}`
 
     return (
-        <form className="cform" onSubmit={handleSubmit} noValidate>
+        <form className="cform" data-reveal onSubmit={handleSubmit} noValidate>
             {/* Honeypot: hidden from people, filled only by bots. The API drops these. */}
             <div aria-hidden="true" hidden>
                 <label htmlFor={`${idPrefix}-company`}>Company</label>
@@ -181,6 +181,7 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
                     aria-describedby={
                         errors.message ? `${field('message')}-error` : `${field('message')}-hint`
                     }
+                    placeholder="e.g. We get demo signups from the pricing page, but most go cold before the call…"
                     value={formData.message}
                     onChange={(e) => handleInputChange('message', e.target.value)}
                 />
@@ -202,7 +203,7 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
 
             <div className="cform-actions">
                 <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-                    {isSubmitting ? 'Sending…' : 'Send inquiry'}
+                    {isSubmitting ? 'Sending…' : 'Fix my funnel'}
                 </button>
                 <a className="cal-link" href={CAL_COM_URL} target="_blank" rel="noopener noreferrer">
                     Book a 30-minute call{' '}

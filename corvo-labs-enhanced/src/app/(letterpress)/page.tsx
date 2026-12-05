@@ -5,6 +5,7 @@ import { HomeHero, HomeProof, HomeOffer, HomeFounder } from '@/components/letter
 import { HomeBuilt, HomeFieldNotes } from '@/components/letterpress/built-and-notes'
 import { LetterpressContactForm } from '@/components/letterpress/contact-form'
 import { SectionIcon } from '@/components/letterpress/section-icon'
+import { ContactSteps } from '@/components/letterpress/contact-steps'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Corvo Labs · Find where patients drop off between sign-up and first visit',
@@ -33,15 +34,16 @@ export default function Home() {
       <HomeBuilt />
       <HomeFieldNotes posts={posts} />
 
-      <section className="section rule-top wash-orange">
+      <section className="section rule-top wash-green">
         <div className="wrap contact-grid">
           <div>
             <p className="eyebrow"><SectionIcon kind="envelope" />Contact</p>
             <h2 className="h2">Where are people getting stuck?</h2>
             <p className="contact-sub">
-              Tell me what you&apos;re trying to improve and what you already
-              know. A few sentences are enough.
+              Describe what&rsquo;s stuck — a few sentences are enough. You
+              get a first read on your funnel, not a pitch.
             </p>
+            <ContactSteps />
           </div>
           <LetterpressContactForm idPrefix="home" />
         </div>
