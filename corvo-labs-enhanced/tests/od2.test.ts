@@ -350,10 +350,10 @@ describe('OD-2 visual audit fixes (fix/od2-visual-audit)', () => {
   })
 
   describe('blog permalink table scroll affordance', () => {
-    const permalink = read('src/app/(legacy)/blog/[slug]/page.tsx')
+    const permalink = read('src/app/(letterpress)/blog/[slug]/page.tsx')
 
     it('MDX tables render inside the tbl-scroll overflow wrapper', () => {
-      expect(permalink).toContain('tbl-scroll my-8 overflow-x-auto')
+      expect(permalink).toContain('className="tbl-scroll"')
     })
 
     it('the affordance is styled from the coral token, visible only when scrollable', () => {
@@ -390,5 +390,73 @@ describe('OD-2 visual audit fixes (fix/od2-visual-audit)', () => {
       const block = css.split('.lp .fn-sub {')[1]?.split('}')[0] ?? ''
       expect(block).toContain('font-variant-ligatures: none')
     })
+  })
+})
+
+describe('blog permalinks in Letterpress (feat/od2-permalinks-letterpress)', () => {
+  const css = read('src/styles/letterpress.css')
+  const permalink = read('src/app/(letterpress)/blog/[slug]/page.tsx')
+  const permalinkCss = css.slice(css.indexOf('Blog article permalinks'))
+
+  it('the permalink route moved route groups; the legacy page is gone', () => {
+    expect(existsSync(path.join(lpApp, 'blog/[slug]/page.tsx'))).toBe(true)
+    expect(existsSync(path.join(lpApp, '../(legacy)/blog/[slug]/page.tsx'))).toBe(false)
+  })
+
+  it('renders Letterpress markers and stays a server component off the legacy chrome', () => {
+    expect(permalink).toContain('pagehead')
+    expect(permalink).toContain('eyebrow')
+    expect(permalink).toContain('className="article"')
+    expect(permalink).toContain('SectionIcon')
+    expect(permalink).not.toContain("from 'framer-motion'")
+    expect(permalink).not.toContain('EnhancedCTA')
+    expect(permalink).not.toContain("'use client'")
+    expect(permalink).not.toContain('style={{')
+  })
+
+  it('keeps the figure-in-p hydration workaround by reference', () => {
+    expect(permalink).toContain('BlogImage')
+    expect(permalink).toContain('BlogImageMd')
+    expect(permalink).toContain('isBlockImage')
+  })
+
+  it('carries unchanged article metadata', () => {
+    expect(permalink).toContain('generateMetadata')
+    expect(permalink).toContain("type: 'article'")
+    expect(permalink).toContain('publishedTime')
+    expect(permalink).toContain('summary_large_image')
+    // The article metadata is bespoke (type: article, publishedTime,
+    // per-post OG images); switching it to buildPageMetadata would change it.
+    expect(permalink).not.toContain('buildPageMetadata')
+  })
+
+  it('spot-check: article typography comes from the token layer', () => {
+    // Young Serif headings and the reading measure are styled in
+    // letterpress.css from tokens — never inline classes or hexes.
+    expect(permalinkCss).toContain('var(--font-young-serif)')
+    expect(permalinkCss).toContain('max-width: 72ch')
+    expect(permalinkCss).toContain('var(--lp-coral-text)')
+  })
+
+  it('tables keep the token-driven overflow affordance on the letterpress surface', () => {
+    expect(permalink).toContain('tbl-scroll')
+    const block = permalinkCss.slice(permalinkCss.indexOf('.lp .tbl-scroll'))
+    expect(block).toContain('overflow-x: auto')
+    expect(block).toContain('scrollbar-color: var(--lp-coral)')
+  })
+
+  it('new text/background pairs are certified in the css comment block', () => {
+    expect(css).toContain('--lp-coral-text #8a2005 on --lp-paper #e9e5d8 = 7.28:1')
+    expect(css).toContain('--lp-ink #181310 on --lp-paper3 #dfd9c8 = 13.07:1')
+    expect(css).toContain('--lp-paper2 #f5f2e9 on --lp-panel #2a231c = 13.84:1')
+  })
+
+  it('every frozen slug still gets a static param from lib/blog', () => {
+    // Source-level guard: the runtime 200 loop over all 24 slugs runs
+    // against the built server (QA evidence in the PR). lib/blog's output
+    // is already pinned at 24 by the sitemap test.
+    expect(permalink).toContain('generateStaticParams')
+    expect(permalink).toContain('getBlogPosts()')
+    expect(permalink).toContain('notFound()')
   })
 })
