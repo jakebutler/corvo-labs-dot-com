@@ -18,6 +18,9 @@ export function ImageTest() {
           <h2 className="text-lg font-semibold mb-4">Crow Image Test</h2>
           <div className="space-y-2">
             <p>Status: {imageStatus.crow}</p>
+            {/* Raw <img>, not next/image: this page exists to test image
+                onLoad/onError directly, which next/image abstracts away. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/crow-hero-no-bg.png"
               alt="Crow Test"
@@ -34,6 +37,7 @@ export function ImageTest() {
           <h2 className="text-lg font-semibold mb-4">Logo Image Test</h2>
           <div className="space-y-2">
             <p>Status: {imageStatus.logo}</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/corvo-labs-stacked.svg"
               alt="Logo Test"

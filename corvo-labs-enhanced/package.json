@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
+    "test:visual": "playwright test --config=tests/visual/playwright.config.ts",
     "prepare": "cd .. && husky corvo-labs-enhanced/.husky"
   },
   "dependencies": {
@@ -44,6 +45,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@playwright/test": "1.58.2",
     "@tailwindcss/typography": "^0.5.19",
     "@types/bun": "^1.4.5",
     "@types/react": "^19",
