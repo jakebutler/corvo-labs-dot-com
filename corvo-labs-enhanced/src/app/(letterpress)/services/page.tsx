@@ -184,10 +184,6 @@ export default function ServicesPage() {
                   <li key={n}>{n}</li>
                 ))}
               </ul>
-              <p className="memo-foot">
-                Corvo works inside your systems under your controls, or with
-                de-identified data.
-              </p>
             </div>
           </div>
         </div>

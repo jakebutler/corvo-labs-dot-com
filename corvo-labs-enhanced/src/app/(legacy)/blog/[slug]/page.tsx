@@ -85,7 +85,7 @@ const components = {
         <code {...props} className="bg-gray-100 text-accent font-mono px-1.5 py-0.5 rounded text-sm" />
     ),
     table: (props: any) => (
-        <div className="my-8 overflow-x-auto rounded-xl border border-gray-200 bg-white">
+        <div className="tbl-scroll my-8 overflow-x-auto rounded-xl border border-gray-200 bg-white">
             <table {...props} className="min-w-full border-collapse text-left text-base text-gray-700 !my-0 m-0" />
         </div>
     ),
