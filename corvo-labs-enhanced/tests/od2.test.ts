@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { Linter } from 'eslint'
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
+import { addedRevealTargets } from '../src/components/letterpress/reveal'
 
 /**
  * OD-2 deliverable tests: the Letterpress laggard pages (Field Notes
@@ -108,6 +109,60 @@ describe('reveal island (OD-2 D6)', () => {
     // island ships ahead of the page body — no second client island.
     expect(island).toContain("classList.add('lp-reveal-armed')")
     expect(island).toContain('<script')
+  })
+
+  it('watches for late-mounted reveal targets with a document-wide MutationObserver', () => {
+    // The contact-form regression (OD-2 round five): [data-reveal] nodes
+    // that mount after the island's initial query — a client island
+    // hydrating late, or a client-side navigation remounting page content
+    // — were never observed and sat pre-hidden forever under the armed
+    // root. The watcher must therefore run for the life of the document.
+    expect(island).toContain('new MutationObserver')
+    expect(island).toContain("mo.observe(document, { childList: true, subtree: true })")
+  })
+
+  it('the late-mount watcher reveals targets immediately under reduced motion or no IO', () => {
+    // The immediate path (reduced motion / no IntersectionObserver) must
+    // apply to late mounts too, not just the initial query: the observe
+    // helper adds .lp-revealed directly when the observer is absent.
+    expect(island).toContain("el.classList.add('lp-revealed')")
+    const effect = island.slice(island.indexOf('useEffect'))
+    const observeHelper = effect.slice(effect.indexOf('const observe'), effect.indexOf('document.querySelectorAll'))
+    expect(observeHelper).toContain('if (io) io.observe(el)')
+    expect(observeHelper).toContain("else el.classList.add('lp-revealed')")
+  })
+
+  it('addedRevealTargets picks reveal targets out of mutation records (unit)', () => {
+    // Pure-function test over the watcher's decision core, no DOM needed:
+    // element nodes carrying data-reveal (the form island hydrating late)
+    // and their nested targets are returned; text nodes and reveal-free
+    // subtrees are skipped.
+    // The fakes are structural stand-ins for MutationRecord nodes; the
+    // function only reads nodeType/hasAttribute/querySelectorAll on them,
+    // so the casts below are the honest minimal shape.
+    const form = {
+      nodeType: 1,
+      hasAttribute: (n: string) => n === 'data-reveal',
+      querySelectorAll: () => [],
+    } as unknown as HTMLElement
+    const wrapper = {
+      nodeType: 1,
+      hasAttribute: () => false,
+      querySelectorAll: (sel: string) => (sel === '[data-reveal]' ? [form] : []),
+    } as unknown as HTMLElement
+    const text = { nodeType: 3 } as unknown as HTMLElement
+    const plain = {
+      nodeType: 1,
+      hasAttribute: () => false,
+      querySelectorAll: () => [],
+    } as unknown as HTMLElement
+
+    const targets = addedRevealTargets([{ addedNodes: [text, wrapper, plain, form] }])
+    expect(targets).toContain(form)
+    expect(targets.filter((t) => t === form).length).toBe(2) // direct + via wrapper
+    expect(targets).not.toContain(text)
+    expect(targets).not.toContain(plain)
+    expect(addedRevealTargets([{ addedNodes: [] }, { addedNodes: [text] }])).toEqual([])
   })
 })
 
