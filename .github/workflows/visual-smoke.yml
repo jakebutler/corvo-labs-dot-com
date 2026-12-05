@@ -1,0 +1,50 @@
+name: Visual smoke
+
+# Headless cold-load smoke of the built site: asserts the Letterpress reveal
+# system settles content fully visible (JS on, via the observer or the 2.5s
+# CSS failsafe) and never pre-hides content (JS off). Regression-tests the
+# PR #97 failsafe; catches the occluded-tab artifact class, because CI
+# browsers always run their animations.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  visual-smoke:
+    # Pinned: Playwright's --with-deps has no package map for ubuntu 26.04
+    # images yet (fails with "does not support chromium on ubuntu26.04-x64").
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        working-directory: corvo-labs-enhanced
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        working-directory: corvo-labs-enhanced
+        run: bunx playwright install --with-deps chromium
+
+      - name: Build the site
+        working-directory: corvo-labs-enhanced
+        run: bun run build
+
+      - name: Run visual smoke (serves the build itself)
+        working-directory: corvo-labs-enhanced
+        run: bun run test:visual
+
+      - name: Upload smoke captures on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-smoke-failure
+          path: |
+            corvo-labs-enhanced/test-results/
+            corvo-labs-enhanced/playwright-report/
+          retention-days: 7
