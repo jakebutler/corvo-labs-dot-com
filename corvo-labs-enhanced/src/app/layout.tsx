@@ -7,7 +7,6 @@ import {
   alegreyaSans,
   cabinetGrotesk,
 } from './fonts'
-import { ScrollProgress } from '@/components/magicui/scroll-progress'
 import { PostHogProvider } from '@/components/analytics/posthog-provider'
 import { ConsentNotice } from '@/components/analytics/consent-notice'
 

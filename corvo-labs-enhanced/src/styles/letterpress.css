@@ -73,9 +73,21 @@
 
   /* Section washes: the teal and coral at 10% over the bone paper. Every
      text token on a wash stays above AA body contrast (--lp-muted is
-     5.2:1 on green, 5.3:1 on orange; --lp-coral-text 6.4:1 on orange). */
+     5.2:1 on green, 5.3:1 on orange; --lp-coral-text 6.4:1 on orange).
+     Green-wash certification (OD-2, computed per WCAG 2.x relative
+     luminance): --lp-coral-d #b02a0b on --lp-wash-green #d7d7ca is
+     4.55:1 — AA body-passing, so form error text keeps --lp-coral-d on
+     the green wash (the darker --lp-coral-text measures 6.32:1 on green
+     if a future change needs more margin). */
   --lp-wash-green: #d7d7ca;
   --lp-wash-orange: #e8d4c4;
+
+  /* Chalk stroke greens: the hand-drawn check strokes on the dark Built
+     card panels (dB badge, Freshproof stamp). Named from the pre-token
+     hex literals they replace (OD-2 review fix); both sit inside the
+     product marks' own palettes. */
+  --lp-chalk: #173d24;
+  --lp-chalk-lite: #8fd6b7;
 
   color: var(--lp-ink);
   background: var(--lp-paper);
@@ -301,6 +313,78 @@
 .lp .arc p {
   font: 400 17px/1.65 var(--font-alegreya), Georgia, sans-serif;
   color: var(--lp-ink);
+}
+/* About section visuals (OD-2 D4): text column + right-hand diagram. */
+.lp .arc-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.lp .about-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lp .about-visual-svg {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+}
+.lp .about-visual-svg .av-year {
+  font: 700 13px var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.04em;
+}
+.lp .about-visual-svg .av-label {
+  font: 600 11.5px var(--font-alegreya), Georgia, sans-serif;
+}
+/* Grayscale logo band beside the record table. */
+.lp .logo-band-wrap {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--lp-rule-soft);
+}
+.lp .logo-band-cap {
+  font: 700 12.5px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lp-muted);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.lp .logo-band-cap .sic {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lp .logo-band {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+  align-items: center;
+}
+.lp .logo-band li {
+  background: var(--lp-paper2);
+  border: 1px solid var(--lp-rule-soft);
+  border-radius: 3px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: center;
+}
+.lp .logo-band img {
+  /* Pre-baked grayscale plates at reduced strength on the paper tokens. */
+  width: 150px;
+  height: auto;
+  opacity: 0.72;
 }
 .lp .hero-ctas {
   margin-top: 34px;
@@ -851,16 +935,31 @@
 .lp .founder-plate {
   position: relative;
   background: var(--lp-panel);
-  padding: 38px 30px 30px;
+  /* Uniform mat (Jake round-three fix): the plate frames its content with
+     even padding on all sides — precise, not off-kilter. */
+  padding: 30px;
   box-shadow: var(--lp-shadow-card);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 .lp .founder-plate .crow-svg {
   width: min(210px, 70%);
   height: auto;
+}
+/* Founder headshot (OD-2 D5, reframed per Jake's round-three review):
+   true vertical alignment inside a deliberate mat — no rotation, a fine
+   paper rule as the mat border, even margins. Explicit width/height
+   attributes prevent layout shift; CSS sizes the display. */
+.lp .founder-plate .fp-photo {
+  width: min(300px, 82%);
+  height: auto;
+  border-radius: 2px;
+  border: 1px solid var(--lp-rule);
+  outline: 1px solid var(--lp-rule-soft);
+  outline-offset: 3px;
+  box-shadow: var(--lp-shadow-card);
 }
 .lp .fp-cap {
   font: 700 11px/1.5 var(--font-career), var(--font-alegreya), sans-serif;
@@ -1086,11 +1185,17 @@
 .lp .fn-sub {
   font: 400 16px/1.45 var(--font-career), var(--font-alegreya), sans-serif;
   color: var(--lp-coral-d);
+  /* Career's contextual ligatures rasterize "Feel" as a broken quote glyph
+     at 16px (OD-2 audit, home Field Notes card). Markup is clean ASCII;
+     disabling ligatures on this line repairs the rendering. */
+  font-variant-ligatures: none;
 }
 .lp .fn-meta {
   font: 600 12.5px/1 var(--font-alegreya), sans-serif;
   letter-spacing: 0.08em;
-  color: var(--lp-muted2);
+  /* --lp-muted2 measures 4.36:1 on the card paper (Lighthouse color-contrast
+     fail on the home fn-cards); --lp-muted is 6.8:1 on --lp-paper2. */
+  color: var(--lp-muted);
 }
 .lp .fn-quote {
   font-size: 15.5px;
@@ -1099,6 +1204,22 @@
   border-left: 3px solid var(--lp-rule);
   padding-left: 14px;
   margin-top: 4px;
+}
+/* Field Notes index tags: small ink-ruled chips under the quote. */
+.lp .fn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.lp .fn-tag {
+  font: 600 11.5px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--lp-muted);
+  border: 1px solid var(--lp-rule);
+  background: var(--lp-paper);
+  padding: 5px 9px;
+  border-radius: 999px;
 }
 .lp .fn-link {
   margin-top: auto;
@@ -1129,7 +1250,9 @@
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 48px;
-  align-items: stretch;
+  /* Balance the shorter left column against the tall form card
+     (Jake round-four review). */
+  align-items: center;
 }
 .lp .contact-grid .memo {
   grid-column: 1 / -1;
@@ -1149,6 +1272,30 @@
   border: 1.5px solid var(--lp-ink);
   padding: 32px;
   box-shadow: var(--lp-shadow-card);
+}
+/* What-happens-next steps in the left column (Jake round-four review):
+   plain typography, no box — coral numerals in the existing idiom.
+   New pairs certified (WCAG 2.x relative luminance, computed 2026-12-04):
+   --lp-coral-text #8a2005 on --lp-wash-green #d7d7ca = 6.32:1 (numerals);
+   --lp-muted #5c5344 on --lp-wash-green #d7d7ca = 5.21:1 (step body). */
+.lp .contact-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+  list-style: none;
+}
+.lp .contact-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 400 15.5px/1.5 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted);
+}
+.lp .contact-steps b {
+  font: 700 13px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  color: var(--lp-coral-text);
+  flex-shrink: 0;
 }
 .lp .cfield {
   display: flex;
@@ -1175,6 +1322,15 @@
     border-color 0.15s ease,
     box-shadow 0.15s ease;
   resize: vertical;
+}
+/* Placeholder certified (WCAG 2.x relative luminance, computed
+   2026-12-04): --lp-muted #5c5344 on --lp-paper #e9e5d8 = 6.00:1 —
+   legible but clearly secondary to typed text. The visible label stays
+   the accessible name; the placeholder only suggests an example. */
+.lp .cfield input::placeholder,
+.lp .cfield textarea::placeholder {
+  color: var(--lp-muted);
+  opacity: 1;
 }
 .lp .cfield input:hover,
 .lp .cfield textarea:hover {
@@ -1203,7 +1359,7 @@
 .lp .cal-link {
   font: 700 14px/1 var(--font-career), var(--font-alegreya), sans-serif;
   color: var(--lp-ink);
-  border-bottom: 2px dashed var(--lp-rule);
+  border-bottom: 2px solid var(--lp-rule);
   padding-bottom: 3px;
   background: none;
   border-top: none;
@@ -1423,6 +1579,243 @@
 }
 
 /* ==========================================================================
+   Privacy policy — approved legal copy, Letterpress typography
+   ========================================================================== */
+
+.lp .policy {
+  max-width: 720px;
+  display: grid;
+  gap: 34px;
+}
+.lp .policy h2 {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.lp .policy p {
+  font: 400 17px/1.65 var(--font-alegreya), Georgia, sans-serif;
+  color: var(--lp-muted);
+}
+.lp .policy strong {
+  color: var(--lp-ink);
+}
+.lp .policy a {
+  color: var(--lp-teal);
+  border-bottom: 1.5px solid var(--lp-teal);
+}
+
+/* ==========================================================================
+   Blog article permalinks (OD-2 round three) — the ~24 /blog/[slug]
+   routes restyled from the legacy chrome into the Letterpress system,
+   matching the Field Notes index. Reading measure, MDX typography and
+   table overflow live here; the page composes the shared primitives
+   (pagehead, eyebrow, fn-meta, fn-tag, fn-link).
+
+   Certified contrast pairs (WCAG 2.x relative luminance, computed
+   2026-12-05) for this section, against the ACTUAL rendered grounds:
+   --lp-coral-text #8a2005 on --lp-paper #e9e5d8 = 7.28:1 (article links)
+   --lp-coral-text #8a2005 on --lp-paper2 #f5f2e9 = 8.19:1
+   --lp-ink #181310 on --lp-paper3 #dfd9c8 = 13.07:1 (inline code)
+   --lp-paper2 #f5f2e9 on --lp-panel #2a231c = 13.84:1 (pre blocks)
+   --lp-coral-d #b02a0b on --lp-paper #e9e5d8 = 5.24:1 (list markers,
+   decorative); --lp-coral #e23a12 measures 3.44:1 on paper — decoration
+   only (underlines, chips), never body text.
+   ========================================================================== */
+
+/* Byline and tag rows re-use the index idioms at page scale. */
+.lp .post-head-meta {
+  margin-top: 22px;
+  border-top: 1px solid var(--lp-rule-soft);
+  padding-top: 14px;
+}
+.lp .post-head-tags {
+  margin-top: 14px;
+}
+
+/* Cover and article figures sit on a cut-paper plate. */
+.lp .fig-plate {
+  display: block;
+  background: var(--lp-paper2);
+  border: 1.5px solid var(--lp-rule);
+  border-radius: 3px;
+  box-shadow: var(--lp-shadow-card);
+  padding: 12px;
+}
+.lp .fig-plate img {
+  width: 100%;
+  height: auto;
+}
+.lp .post-cover {
+  padding-top: 40px;
+}
+.lp .post-cover-fig {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* MDX article body: a typographic measure (~65–75ch), ink headings in
+   Young Serif, Alegreya body in the muted tone (6.00:1 on paper). */
+.lp .article {
+  max-width: 72ch;
+  margin: 0 auto;
+}
+.lp .article > * + * {
+  margin-top: 24px;
+}
+.lp .article p,
+.lp .article li {
+  font: 400 17.5px/1.7 var(--font-alegreya), Georgia, serif;
+  color: var(--lp-muted);
+}
+.lp .article > h2,
+.lp .article > h3 {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  color: var(--lp-ink);
+}
+.lp .article > h2 {
+  font-size: clamp(26px, 2.6vw, 32px);
+  line-height: 1.18;
+  margin-top: 52px;
+}
+.lp .article > h3 {
+  font-size: 22px;
+  line-height: 1.25;
+  margin-top: 38px;
+}
+.lp .article strong,
+.lp .article b {
+  color: var(--lp-ink);
+}
+/* Links: text-safe coral with a coral-d rule; hover deepens the rule, the
+   text color never leaves the certified pair. */
+.lp .article a {
+  color: var(--lp-coral-text);
+  border-bottom: 1.5px solid var(--lp-coral-d);
+}
+.lp .article a:hover {
+  border-bottom-width: 2.5px;
+}
+.lp .article blockquote {
+  border-left: 3px solid var(--lp-coral);
+  padding-left: 18px;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--lp-muted);
+}
+/* The reset removes list markers everywhere; restore them inside the
+   article, with hand-pressed coral-d squares as bullets. */
+.lp .article ul,
+.lp .article ol {
+  list-style: none;
+  padding: 0;
+}
+.lp .article ul li,
+.lp .article ol li {
+  position: relative;
+  padding-left: 22px;
+  margin-top: 8px;
+}
+.lp .article ul li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  background: var(--lp-coral-d);
+  transform: rotate(-4deg);
+}
+.lp .article ol {
+  counter-reset: lp-art-list;
+}
+.lp .article ol li {
+  counter-increment: lp-art-list;
+}
+.lp .article ol li::before {
+  content: counter(lp-art-list) '.';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 700 15px/1.7 var(--font-alegreya), Georgia, sans-serif;
+  color: var(--lp-coral-text);
+}
+/* Inline code on a paper chip; fenced blocks on the ink panel (text pair
+   certified above). No post uses fenced blocks today; styled anyway. */
+.lp .article code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--lp-paper3);
+  color: var(--lp-ink);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.lp .article pre {
+  background: var(--lp-panel);
+  color: var(--lp-paper2);
+  padding: 22px 24px;
+  border-radius: 3px;
+  overflow-x: auto;
+}
+.lp .article pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+/* Reference superscripts (e.g. [1]) pick up the text-safe coral. */
+.lp .article sup {
+  color: var(--lp-coral-text);
+  font-weight: 600;
+}
+.lp .article hr {
+  border: none;
+  border-top: 1.5px solid var(--lp-rule);
+  width: 38%;
+  margin: 40px auto;
+}
+/* Table overflow affordance ported from the legacy .tbl-scroll (the
+   audit fix this section must keep): token-driven coral scrollbar,
+   visible while the table is wider than its measure. Tables reuse the
+   system .tbl styles. */
+.lp .tbl-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--lp-coral) transparent;
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+.lp .tbl-scroll .tbl {
+  margin: 0;
+}
+.lp .post-cap {
+  margin-top: 12px;
+  text-align: center;
+  font: 500 12.5px/1.5 var(--font-alegreya), Georgia, sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--lp-muted);
+}
+.lp .post-close .fn-link {
+  font-size: 15px;
+}
+
+/* Crow color variants (OD-2 D7b): custom properties pierce the <use>
+   shadow tree, so the classes below drive the sprite's mass/detail fills
+   from the token block; the SVG's var() fallback chain anchors them. */
+.lp .crow-ink {
+  --crow-mass: var(--lp-ink);
+  --crow-detail: var(--lp-paper2);
+}
+.lp .crow-paper {
+  --crow-mass: var(--lp-paper2);
+  --crow-detail: var(--lp-ink);
+}
+.lp .crow-sprite {
+  position: absolute;
+}
+/* ==========================================================================
    Crow SVG strokes — ink variant (on paper) and paper variant (on ink)
    ========================================================================== */
 
@@ -1520,8 +1913,64 @@
     transform: translateX(-52%) !important;
   }
   .lp .built-card,
-  .lp .fn-card {
+  .lp .fn-card,
+  .lp .cform,
+  .lp .cform input,
+  .lp .cform textarea {
     transition: none !important;
+  }
+  /* OD-2 D6 scroll-reveal: fully static and opaque under reduced motion. */
+  .lp [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Scroll reveals (OD-2 D6) — CSS-only, armed by the RevealIsland client
+   island (letterpress/reveal.tsx) toggling .lp-revealed on [data-reveal]
+   elements. The initial hidden state only applies once JS has armed it
+   (html.lp-reveal-armed, added by the island's pre-paint inline script),
+   so without JS — or with reduced motion — everything renders statically
+   and fully opaque.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.lp-reveal-armed .lp [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  /* Dead-man's switch: if JS never reveals an element — hydration failing
+     or arriving very late on a cold load, the observer never firing — the
+     CSS settles it itself after a bounded wait. Hidden state is never
+     terminal. Scoped to :not(.lp-revealed) so a JS reveal replaces this
+     animation (no 2.5s wait) and the failsafe cannot re-hide anything. */
+  html.lp-reveal-armed .lp [data-reveal]:not(.lp-revealed) {
+    animation: lp-reveal-settle 0.4s ease 2.5s forwards;
+  }
+  .lp [data-reveal].lp-revealed {
+    animation: lp-reveal-settle 0.4s ease forwards;
+  }
+  /* Field Notes cards settle in a light stagger. */
+  .lp .fn-grid .fn-card.lp-revealed:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .lp .fn-grid .fn-card.lp-revealed:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .lp .fn-grid .fn-card.lp-revealed:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  @keyframes lp-reveal-settle {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
@@ -1585,6 +2034,7 @@
   .lp .proof-grid,
   .lp .offer-grid,
   .lp .founder-grid,
+  .lp .arc-grid,
   .lp .built-grid,
   .lp .fn-grid,
   .lp .contact-grid {
@@ -1594,6 +2044,16 @@
   .lp .diag-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  /* The funnel intro and its table sit in adjacent sections; stacked,
+     the default 56/56 section padding plus the table's own 34px margin
+     left a ~146px blank band that read as missing content. The bottom
+     padding alone carries the separation. */
+  .lp .section.diag-tbl {
+    padding-top: 0;
+  }
+  .lp .section.diag-tbl .tbl-wrap {
+    margin-top: 0;
   }
   .lp .diag-crow {
     order: -1;

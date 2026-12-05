@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 import { LetterpressContactForm } from '@/components/letterpress/contact-form'
 import { SectionIcon } from '@/components/letterpress/section-icon'
+import { ContactSteps } from '@/components/letterpress/contact-steps'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact · Corvo Labs',
@@ -44,15 +45,17 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section wash-orange">
+      <section className="section wash-green">
         <div className="wrap contact-grid">
           <div>
             <p className="eyebrow"><SectionIcon kind="envelope" />The form</p>
             <h2 className="h2">Send the note.</h2>
             <p className="offer-body">
-              No pitch decks, no discovery call to get a scope. I read every
-              message personally.
+              No pitch decks, no discovery call to get a scope. Tell me where
+              your funnel is stuck — I read every message personally and
+              you&rsquo;ll get a first read back, not a form letter.
             </p>
+            <ContactSteps />
           </div>
           <LetterpressContactForm idPrefix="contact" />
         </div>

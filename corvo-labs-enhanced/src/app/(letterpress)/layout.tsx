@@ -2,6 +2,7 @@ import '../../styles/letterpress.css'
 import { LetterpressNav } from '@/components/letterpress/nav'
 import { LetterpressFooter } from '@/components/letterpress/footer'
 import { CrowSprite } from '@/components/letterpress/crow'
+import { RevealIsland } from '@/components/letterpress/reveal'
 
 /**
  * Chrome for the five commercial pages and the sample diagnostic. A server
@@ -17,6 +18,7 @@ export default function LetterpressLayout({
 }) {
   return (
     <div className="lp">
+      <RevealIsland />
       <CrowSprite />
       <a href="#main" className="skip">
         Skip to content

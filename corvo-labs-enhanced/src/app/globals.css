@@ -249,6 +249,26 @@
   }
 }
 
+/* Scroll affordance for MDX tables in blog permalinks: a table wider than
+   its container scrolls horizontally, which is invisible without a cue.
+   The thumb renders only when the wrapper can actually scroll, so fitting
+   tables (and every other element) are unaffected. Colors reuse the
+   existing --coral-orange token rather than introducing new literals. */
+.tbl-scroll {
+  scrollbar-color: var(--coral-orange) transparent;
+}
+.tbl-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.tbl-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+.tbl-scroll::-webkit-scrollbar-thumb {
+  background: var(--coral-orange);
+  border-radius: 4px;
+}
+
 /* Print styles */
 @media print {
   .no-print {
