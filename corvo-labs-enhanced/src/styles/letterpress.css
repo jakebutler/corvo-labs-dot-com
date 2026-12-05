@@ -1941,6 +1941,14 @@
     opacity: 0;
     transform: translateY(14px);
   }
+  /* Dead-man's switch: if JS never reveals an element — hydration failing
+     or arriving very late on a cold load, the observer never firing — the
+     CSS settles it itself after a bounded wait. Hidden state is never
+     terminal. Scoped to :not(.lp-revealed) so a JS reveal replaces this
+     animation (no 2.5s wait) and the failsafe cannot re-hide anything. */
+  html.lp-reveal-armed .lp [data-reveal]:not(.lp-revealed) {
+    animation: lp-reveal-settle 0.4s ease 2.5s forwards;
+  }
   .lp [data-reveal].lp-revealed {
     animation: lp-reveal-settle 0.4s ease forwards;
   }
