@@ -14,7 +14,9 @@ on:
 
 jobs:
   visual-smoke:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright's --with-deps has no package map for ubuntu 26.04
+    # images yet (fails with "does not support chromium on ubuntu26.04-x64").
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
