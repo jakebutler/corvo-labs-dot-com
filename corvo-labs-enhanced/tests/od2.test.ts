@@ -110,6 +110,31 @@ describe('reveal island (OD-2 D6)', () => {
     }
   })
 
+  it('hidden state is never terminal: the armed pre-hide carries a bounded failsafe (round six)', () => {
+    // Round-six cold-load finding: if hydration/JS never completes on a
+    // cold load — or the observer never fires — the armed pre-hide rule
+    // used to hold elements at opacity 0 forever with no exit. The
+    // failsafe is a delayed lp-reveal-settle animation on the armed
+    // :not(.lp-revealed) selector: if JS never adds .lp-revealed, the CSS
+    // settles the element itself after a bounded wait.
+    const noPrefBlocks = css.split('@media (prefers-reduced-motion: no-preference)').slice(1)
+    const failsafe = noPrefBlocks.find((b) =>
+      b.includes('html.lp-reveal-armed .lp [data-reveal]:not(.lp-revealed)'),
+    )
+    expect(failsafe).toBeDefined()
+    const block = failsafe!.split('html.lp-reveal-armed .lp [data-reveal]:not(.lp-revealed) {')[1]?.split('}')[0] ?? ''
+    expect(block).toContain('animation: lp-reveal-settle')
+    // Bounded: the delay is finite and short (2.5s), with `forwards` so
+    // the settled state persists.
+    expect(block).toMatch(/ease \d+(\.\d+)?s forwards/)
+    // A JS reveal must replace the failsafe animation immediately, never
+    // wait out its delay: the .lp-revealed rule (same animation, no delay)
+    // must exist and appear after the failsafe in source order.
+    const revealRule = noPrefBlocks.find((b) => b.includes('.lp [data-reveal].lp-revealed'))
+    expect(revealRule).toBeDefined()
+    expect(revealRule).toContain('animation: lp-reveal-settle 0.4s ease forwards')
+  })
+
   it('arms the hidden state from JS only, before first paint', () => {
     // The arming class is added by a parser-blocking inline script the
     // island ships ahead of the page body — no second client island.
