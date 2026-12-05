@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
-import { getBlogPosts, type BlogPost } from '@/lib/blog'
+import { getBlogPosts } from '@/lib/blog'
+import FieldGuide, { type FieldGuidePost } from './FieldGuide'
+import { fgFontVariables } from './field-guide-fonts'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Field Notes · Corvo Labs',
@@ -10,58 +11,39 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/blog',
 })
 
-/** Post card label from the post's first tag, mapped to the design's categories. */
-const CATEGORY_LABELS: Record<string, string> = {
-  workflows: 'Context engineering',
-  'product development': 'Front-end craft',
-}
-
-function formatDate(iso: string | undefined): string {
+function formatLongDate(iso: string | undefined): string {
   if (!iso) return ''
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
     year: 'numeric',
-    month: 'long',
+    month: 'short',
     day: 'numeric',
     timeZone: 'UTC',
   })
 }
 
-function PostCard({ post, index }: { post: BlogPost; index: number }) {
-  return (
-    <article className={`fn-card fn-${(index % 2) + 1}`} data-reveal>
-      <p className="fn-cat">
-        Field note · {CATEGORY_LABELS[post.category] ?? post.category}
-      </p>
-      <h2 className="fn-title">
-        <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-      </h2>
-      {post.subtitle ? <p className="fn-sub">{post.subtitle}</p> : null}
-      <p className="fn-meta">
-        {post.author} · {formatDate(post.date)} · {post.readTime}
-      </p>
-      <blockquote className="fn-quote">&ldquo;{post.excerpt}&rdquo;</blockquote>
-      {post.tags.length > 0 ? (
-        <p className="fn-tags">
-          {post.tags.map((tag) => (
-            <span className="fn-tag" key={tag}>
-              {tag}
-            </span>
-          ))}
-        </p>
-      ) : null}
-      <Link className="fn-link" href={`/blog/${post.slug}`}>
-        Read the note <span aria-hidden="true">&rarr;</span>
-      </Link>
-    </article>
-  )
+function formatShortDate(iso: string | undefined): string {
+  if (!iso) return ''
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
+/** "8 min read" → "8 min", matching the Field Guide's compact meta format. */
+function formatReadLabel(readTime: string | undefined): string {
+  return (readTime ?? '').replace(/\s*read$/i, '').trim()
 }
 
 /**
- * Field Notes index — a Letterpress server page (OD-2 D1). Same /blog URL
- * as the legacy page it replaces, no framer-motion in the page tree: the
- * hand-set post list composes the same paper-panel card idiom the homepage
- * Field Notes section uses. Posts, dates, read-times and tags come straight
- * from lib/blog, unmodified.
+ * Field Guide blog index (OD-3) — a Letterpress server page rendering the
+ * approved prototype (art_OWhHCyZc, direction C). The page stays a server
+ * component for metadata and data loading; one client island (FieldGuide)
+ * owns search, tag filtering, the TOC scroll and the results view. Posts,
+ * dates, read-times and tags come straight from lib/blog, unmodified —
+ * chapter membership and Essential flags live in the posts' own frontmatter.
+ * No framer-motion in the page tree (site convention), and nothing is
+ * pre-hidden: all chapters render server-side on first paint.
  */
 export default function BlogPage() {
   const posts = getBlogPosts()
@@ -72,31 +54,34 @@ export default function BlogPage() {
       ? posts
       : posts.filter((post) => post.published)
 
-  return (
-    <>
-      <section className="pagehead">
-        <div className="wrap">
-          <p className="eyebrow">Field Notes · Corvo Labs</p>
-          <h1>
-            How the studio thinks, <span className="hb">written down.</span>
-          </h1>
-          <p className="lede">
-            The evaluation notebook: what AI was allowed to do on its own,
-            what humans checked, and the numbers. Written as the work
-            happens, not after.
-          </p>
-        </div>
-      </section>
+  const fieldGuidePosts: FieldGuidePost[] = publishedPosts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    summary: post.excerpt,
+    chapter: post.chapter ?? '',
+    essential: post.fieldGuideEssential === true,
+    tags: post.tags,
+    dateLong: formatLongDate(post.date),
+    dateShort: formatShortDate(post.date),
+    readLabel: formatReadLabel(post.readTime),
+  }))
 
-      <section className="section">
-        <div className="wrap">
-          <div className="fn-grid">
-            {publishedPosts.map((post, i) => (
-              <PostCard post={post} index={i} key={post.slug} />
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+  return (
+    <div className={`fg ${fgFontVariables}`}>
+      <header className="fg-head">
+        <p className="fg-eyebrow">
+          Field Notes · <span>organized like the work</span>
+        </p>
+        <h1>
+          Five lines of inquiry, <em>one notebook.</em>
+        </h1>
+        <p className="fg-lede">
+          At Corvo Labs, experiments are part of our process. Maintaining
+          detailed lab notebooks makes it easy to document, share, and compound
+          those learnings.
+        </p>
+      </header>
+      <FieldGuide posts={fieldGuidePosts} />
+    </div>
   )
 }
