@@ -19,6 +19,10 @@ export type BlogPost = {
     featured?: boolean
     readTime?: string
     category?: string
+    /** Field Guide chapter this post belongs to (curated per post, see content/blog frontmatter). */
+    chapter?: 'evals' | 'editorial' | 'ai' | 'perf' | 'studio'
+    /** Marks the one curated Essential post shown at the top of its Field Guide chapter. */
+    fieldGuideEssential?: boolean
 }
 
 export function getBlogPosts(): BlogPost[] {
