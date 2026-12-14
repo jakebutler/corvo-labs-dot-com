@@ -237,11 +237,9 @@ export function HeroRaven() {
       root.dataset.flight = 'waiting'
       html.classList.remove('lp-flight-armed')
       const images = Array.from(flyer.querySelectorAll('img'))
-      const ready = Promise.all([
-        ...images.map((img) => img.decode()),
-        document.fonts?.ready,
-        new Promise((r) => window.setTimeout(r, 450)),
-      ])
+      // take off as soon as the pieces are decoded. The perch is empty until then, so no padding:
+      // web fonts are not awaited either, a late swap only nudges the path through the headline
+      const ready = Promise.all(images.map((img) => img.decode()))
       startTimer = window.setTimeout(() => perch(false), deadline - performance.now())
       ready.then(
         () => {
@@ -303,21 +301,22 @@ export function HeroRaven() {
       </div>
       <div ref={flyerRef} className="raven-flyer" hidden>
         {/* eslint-disable @next/next/no-img-element -- transform-only layers, sized by CSS */}
-        <img data-part="shadow" src="/raven/flight/shadow.webp" alt="" decoding="async" draggable={false} />
+        {/* high priority: images in a hidden element are otherwise fetched last, and take-off waits for them */}
+        <img data-part="shadow" src="/raven/flight/shadow.webp" alt="" decoding="async" fetchPriority="high" draggable={false} />
         <div className="rf-lift">
           <div className="rf-turn">
             <div className="rf-sprite" data-part="wings-far">
-              <img src="/raven/flight/wings.webp" alt="" decoding="async" draggable={false} />
+              <img src="/raven/flight/wings.webp" alt="" decoding="async" fetchPriority="high" draggable={false} />
             </div>
             {LAYERS.map((name) => (
-              <img key={name} data-part={name} src={`/raven/flight/${name}.webp`} alt="" decoding="async" draggable={false} />
+              <img key={name} data-part={name} src={`/raven/flight/${name}.webp`} alt="" decoding="async" fetchPriority="high" draggable={false} />
             ))}
             <div className="rf-sprite" data-part="wings">
-              <img src="/raven/flight/wings.webp" alt="" decoding="async" draggable={false} />
+              <img src="/raven/flight/wings.webp" alt="" decoding="async" fetchPriority="high" draggable={false} />
             </div>
           </div>
           <div className="rf-sprite" data-part="front">
-            <img src="/raven/flight/front.webp" alt="" decoding="async" draggable={false} />
+            <img src="/raven/flight/front.webp" alt="" decoding="async" fetchPriority="high" draggable={false} />
           </div>
         </div>
         {/* eslint-enable @next/next/no-img-element */}
