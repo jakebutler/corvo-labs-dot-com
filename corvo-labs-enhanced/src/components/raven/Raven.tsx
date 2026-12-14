@@ -123,9 +123,9 @@ export const Raven = forwardRef<RavenHandle, RavenProps>(function Raven(
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const w = wrap.clientWidth * (1 + 2 * RAVEN_PAD)
       puppet.resize(w * dpr, ((w * rig.h) / rig.w) * dpr)
-      // a resize clears the canvas: draw the held frame again (a zero step, so nothing moves)
+      // a resize clears the canvas: draw the frame that was showing again, exactly as it was
       if (stillRef.current) puppet.renderStill(stillRef.current)
-      else puppet.tick(0, performance.now())
+      else puppet.redraw()
     }
 
     /** The one place that decides whether the puppet exists, shows and runs. */

@@ -3,6 +3,9 @@ import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { flightPose, planFlight, position, type FlightLayout } from '../src/components/raven/raven-flight'
 import sheet from '../src/components/raven/wings.json'
+import { RavenPuppet } from '../src/components/raven/raven-puppet'
+import rigs from '../src/components/raven/rigs.json'
+import { restFrame, type RavenFrame, type RavenRig } from '../src/components/raven/raven-rig'
 
 /**
  * The homepage raven: the flight maths, and the contract that the perched
@@ -196,6 +199,34 @@ describe('raven flight pose', () => {
         }
       }
     }
+  })
+})
+
+describe('raven puppet redraw', () => {
+  it('redraws the frame that was showing, without running a step', () => {
+    // a resize clears the canvas; with fps set the behaviours move on between draws, so the
+    // redraw has to use the frame last drawn, not compose a new one
+    const rig = (rigs as unknown as Record<string, RavenRig>)['three-quarter']
+    const shown = { ...restFrame(rig), blink: 0.4 }
+    const drawn: RavenFrame[] = []
+    const puppet = Object.create(RavenPuppet.prototype) as RavenPuppet
+    const state = puppet as unknown as Record<string, unknown>
+    Object.assign(state, { frame: shown, t: 3.21, renderer: { draw: (f: RavenFrame) => drawn.push(f) } })
+    state.tick = () => {
+      throw new Error('redraw must not step the behaviours')
+    }
+    puppet.redraw()
+    expect(drawn).toEqual([shown])
+    expect(drawn[0]).toBe(shown)
+    expect(state.t).toBe(3.21)
+  })
+
+  it('Raven redraws after every resize', () => {
+    const src = read('src/components/raven/Raven.tsx')
+    const size = src.slice(src.indexOf('const size = () => {'), src.indexOf('/** The one place'))
+    expect(size).toContain('puppet.resize(')
+    expect(size).toContain('puppet.redraw()')
+    expect(size).not.toContain('tick(')
   })
 })
 

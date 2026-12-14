@@ -158,6 +158,11 @@ export class RavenPuppet {
     this.lastDrawn = -1
   }
 
+  /** Draw the last frame again as it was, e.g. after a resize cleared the canvas. Runs no behaviour. */
+  redraw(): void {
+    this.renderer.draw(this.frame)
+  }
+
   start(): void {
     if (live.has(this)) return
     live.add(this)
