@@ -37,6 +37,8 @@ async function captureTopic(topic: string, formId: string) {
         if (!shouldTrack(readStoredConsent(), isDoNotTrackEnabled(navigator.doNotTrack))) return
         const { default: posthog } = await import('posthog-js')
         if (!posthog.__loaded) return
+        // Consent can change while the import is pending: check it again.
+        if (!shouldTrack(readStoredConsent(), isDoNotTrackEnabled(navigator.doNotTrack))) return
         posthog.capture('contact_form_submitted', { topic, form: formId })
     } catch {
         // Analytics must never affect the submission.

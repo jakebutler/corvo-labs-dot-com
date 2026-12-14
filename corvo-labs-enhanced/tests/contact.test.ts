@@ -215,3 +215,21 @@ describe('contact topic', () => {
         expect(buildContactEmailBody(base, at)).not.toContain('Topic:')
     })
 })
+
+describe('contact topic analytics consent', () => {
+    it('re-checks consent after posthog-js loads, before capture', () => {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const fs = require('node:fs') as typeof import('node:fs')
+        const src = fs.readFileSync(
+            new URL('../src/components/letterpress/contact-form.tsx', import.meta.url),
+            'utf8',
+        )
+        const fn = src.slice(src.indexOf('async function captureTopic'))
+        const importAt = fn.indexOf("await import('posthog-js')")
+        const captureAt = fn.indexOf('posthog.capture(')
+        const recheckAt = fn.indexOf('shouldTrack(', importAt)
+        expect(fn.indexOf('shouldTrack(')).toBeLessThan(importAt)
+        expect(recheckAt).toBeGreaterThan(importAt)
+        expect(recheckAt).toBeLessThan(captureAt)
+    })
+})
