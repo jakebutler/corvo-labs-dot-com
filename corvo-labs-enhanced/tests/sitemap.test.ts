@@ -47,8 +47,8 @@ describe('sitemap', () => {
   })
 
   it('snapshot: total URL count is articles plus static routes', () => {
-    // 26 published articles + 8 static routes; update deliberately when routes change.
-    expect(sitemap().length).toBe(34)
+    // 26 published articles + 9 static routes; update deliberately when routes change.
+    expect(sitemap().length).toBe(35)
   })
 
   it('uses the canonical non-www host everywhere', () => {
