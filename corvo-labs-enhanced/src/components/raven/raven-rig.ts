@@ -281,7 +281,11 @@ void main() {
 // A paper eye: feather-coloured patch over the drawn eye, ink outline, white disc,
 // pupil with a soft cast shadow, and a lid that slides down from the top.
 const EYE_FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 vL;
 uniform vec2 uR;
 uniform vec2 uS;
@@ -443,6 +447,9 @@ export class RavenRenderer {
     this.texture = gl.createTexture()!
     gl.bindTexture(gl.TEXTURE_2D, this.texture)
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 1)
+    // an upload can fail without throwing (out of memory, a texture too large for the GPU):
+    // clear the error flag, then check it, so the caller keeps the plain image instead
+    for (let i = 0; i < 8 && gl.getError() !== gl.NO_ERROR; i++);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
@@ -452,6 +459,10 @@ export class RavenRenderer {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
     } else {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+    }
+    if (gl.getError() !== gl.NO_ERROR) {
+      gl.deleteTexture(this.texture)
+      throw new Error('raven: the texture did not upload')
     }
 
     gl.enable(gl.BLEND)

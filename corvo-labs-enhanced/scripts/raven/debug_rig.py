@@ -23,7 +23,8 @@ names = [n for n in rigs if not only or n in only]
 tiles = []
 for n in names:
     r = rigs[n]
-    im = Image.open(f'{CUT}/{n}.png').convert('RGBA')
+    # the cut-outs can be larger than the rig (extract.py writes them at up to 2x); the guides are in rig units
+    im = Image.open(f'{CUT}/{n}.png').convert('RGBA').resize((r['w'], r['h']), Image.LANCZOS)
     base = Image.new('RGBA', im.size, (235, 235, 235, 255)); base.alpha_composite(im)
     arr = np.asarray(base).astype(np.float32)[..., :3]
     Y, X = np.mgrid[:im.height, :im.width].astype(np.float32)

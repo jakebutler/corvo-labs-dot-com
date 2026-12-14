@@ -20,6 +20,8 @@ import sheet from '@/components/raven/wings.json'
  *   hydrates.
  * - Once hydrated, this component owns the state through `data-flight` on its
  *   root: waiting (pieces loading, or the perch is off screen), flying, done.
+ *   The live raven is built straight away but holds its first frame until then,
+ *   so the flight has the frame budget to itself.
  * - The flight is a cut-out of the same drawing (body, legs, folded wings) with
  *   spread wings from a drawn sheet (scripts/raven/wings.py), and a head-on
  *   drawing for the turn. Everything moves with transforms and opacity only, so
@@ -31,7 +33,7 @@ import sheet from '@/components/raven/wings.json'
  */
 
 const ARM_SCRIPT =
-  "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&'animate'in document.documentElement)document.documentElement.classList.add('lp-flight-armed')}catch(e){}"
+  "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&'animate'in document.documentElement){document.documentElement.classList.add('lp-flight-armed');window.__lpFlightAt=performance.now()}}catch(e){}"
 
 const POSE = 'three-quarter'
 /** The cut-out, back to front. */
@@ -47,8 +49,14 @@ const FRONT_AT = [300, 250]
  * perched raven and the hand-over does not move it.
  */
 const MIRROR_SHIFT = 2 * (52 - 50)
-/** Give up on the flight if its pieces have not loaded by then. */
-const START_BUDGET_MS = 3500
+/**
+ * Give up on the flight if its pieces have not loaded this long after the script above armed
+ * it. Counted from arming, not from hydration, so a late hydration can never hide a raven that
+ * the CSS failsafe (6s, letterpress.css) has already shown.
+ */
+const START_BUDGET_MS = 4500
+/** How much of the perch has to be on screen before the raven takes off. */
+const IN_VIEW = 0.6
 
 const box = (el: Element): Box => {
   const r = el.getBoundingClientRect()
@@ -61,6 +69,7 @@ export function HeroRaven() {
   const flyerRef = useRef<HTMLDivElement>(null)
   const ravenRef = useRef<RavenHandle>(null)
   const [gaze, setGaze] = useState<{ x: number; y: number } | null>(null)
+  const [perched, setPerched] = useState(false)
 
   useEffect(() => {
     const root = rootRef.current
@@ -70,6 +79,7 @@ export function HeroRaven() {
     if (!root || !home || !flyer || !hero) return
 
     const html = document.documentElement
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const part = (name: string) => flyer.querySelector<HTMLElement>(`[data-part="${name}"]`)
     const liftEl = flyer.querySelector<HTMLElement>('.rf-lift')
     const turnEl = flyer.querySelector<HTMLElement>('.rf-turn')
@@ -137,6 +147,7 @@ export function HeroRaven() {
       flyer.hidden = true
       root.dataset.flight = 'done'
       html.classList.remove('lp-flight-armed')
+      setPerched(true)
       if (landed) {
         // a beat after its last hop, it looks down at the buttons
         lookTimer = window.setTimeout(look, 380)
@@ -174,7 +185,8 @@ export function HeroRaven() {
 
     const fly = () => {
       if (cancelled || flying) return
-      if (document.hidden) return perch(false)
+      // the preference can change between arming and take-off
+      if (document.hidden || motion.matches) return perch(false)
       const panel = hero.querySelector('.perch-panel')
       const copy = hero.querySelector('.hero-grid > :first-child')
       if (!panel) return perch(false)
@@ -209,37 +221,49 @@ export function HeroRaven() {
       else if (root.dataset.flight === 'done') look()
     }
     window.addEventListener('resize', onResize)
+    // reduced motion switched on while waiting or mid-flight: straight to the perch
+    const onMotion = () => {
+      if (motion.matches && root.dataset.flight !== 'done') perch(false)
+    }
+    motion.addEventListener?.('change', onMotion)
 
-    if (!html.classList.contains('lp-flight-armed') && root.dataset.flight !== 'waiting') {
+    const armed = html.classList.contains('lp-flight-armed') || root.dataset.flight === 'waiting'
+    const armedAt = (window as Window & { __lpFlightAt?: number }).__lpFlightAt ?? performance.now()
+    const deadline = armedAt + START_BUDGET_MS
+    if (!armed || motion.matches || performance.now() >= deadline) {
       perch(false)
     } else {
       // JS is running, so take over from the CSS failsafe
       root.dataset.flight = 'waiting'
       html.classList.remove('lp-flight-armed')
-      const mounted = performance.now()
       const images = Array.from(flyer.querySelectorAll('img'))
       const ready = Promise.all([
         ...images.map((img) => img.decode()),
         document.fonts?.ready,
         new Promise((r) => window.setTimeout(r, 450)),
       ])
-      startTimer = window.setTimeout(() => perch(false), START_BUDGET_MS)
+      startTimer = window.setTimeout(() => perch(false), deadline - performance.now())
       ready.then(
         () => {
-          if (cancelled || performance.now() - mounted > START_BUDGET_MS) return
+          // too late, or something else (the timer, reduced motion) already perched it
+          if (cancelled || root.dataset.flight !== 'waiting' || performance.now() >= deadline) return
           window.clearTimeout(startTimer)
-          // take off once the perch is on screen (on a phone that is after a scroll)
+          // The pieces are in. From here the wait is for the perch to come on screen, which on
+          // a phone is after a scroll and has no deadline: the perch is off screen until then.
           seen = new IntersectionObserver(
             ([entry]) => {
-              if (!entry.isIntersecting) return
+              // the first report comes whatever the ratio is, so check it
+              if (!entry.isIntersecting || entry.intersectionRatio < IN_VIEW - 0.05) return
               seen?.disconnect()
               fly()
             },
-            { threshold: 0.6 },
+            { threshold: IN_VIEW },
           )
           seen.observe(home)
         },
-        () => perch(false),
+        () => {
+          if (!cancelled) perch(false)
+        },
       )
     }
 
@@ -250,6 +274,7 @@ export function HeroRaven() {
       window.clearTimeout(startTimer)
       seen?.disconnect()
       window.removeEventListener('resize', onResize)
+      motion.removeEventListener?.('change', onMotion)
       if (flying) {
         flying = false
         flyer.hidden = true
@@ -267,6 +292,7 @@ export function HeroRaven() {
           pose={POSE}
           flip
           calm
+          paused={!perched}
           follow={false}
           interactive={false}
           gaze={gaze}

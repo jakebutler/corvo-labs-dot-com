@@ -278,8 +278,8 @@ export class RavenPuppet {
       if (this.rand() < 0.28) this.blink()
     }
 
-    // head-cock: on a timer, and once whenever the pointer comes close
-    if (near && !this.wasNear) {
+    // head-cock: on a timer, and once whenever the pointer comes close (not when calm)
+    if (near && !this.wasNear && !opts.calm) {
       this.tiltGoal = (this.rand() < 0.5 ? -1 : 1) * (0.7 + this.rand() * 0.3)
       this.cockUntil = t + 1.2 + this.rand()
     }

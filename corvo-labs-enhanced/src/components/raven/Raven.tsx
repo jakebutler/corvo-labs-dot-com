@@ -50,6 +50,8 @@ export interface RavenProps {
   fps?: number
   /** Pin a still pose instead of animating. */
   still?: RavenManualPose
+  /** Hold the first frame without running, for a raven that is on the page but not shown yet. */
+  paused?: boolean
   /** Alt text. Pass an empty string when the raven is decoration. */
   alt?: string
   /** Load the image eagerly, for a raven above the fold. */
@@ -76,6 +78,7 @@ export const Raven = forwardRef<RavenHandle, RavenProps>(function Raven(
     sizes,
     fps,
     still,
+    paused = false,
     alt = 'Corvo Labs raven',
     priority = false,
     className,
@@ -90,6 +93,9 @@ export const Raven = forwardRef<RavenHandle, RavenProps>(function Raven(
   const puppetRef = useRef<RavenPuppet | null>(null)
   const stillRef = useRef(still)
   stillRef.current = still
+  const pausedRef = useRef(paused)
+  pausedRef.current = paused
+  const syncRef = useRef<(() => void) | null>(null)
   const [alive, setAlive] = useState(false)
 
   useImperativeHandle(ref, () => ({
@@ -103,12 +109,14 @@ export const Raven = forwardRef<RavenHandle, RavenProps>(function Raven(
     const img = imgRef.current
     const canvas = canvasRef.current
     if (!wrap || !img || !canvas) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced && !stillRef.current) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     let puppet: RavenPuppet | null = null
     let cancelled = false
-    let visible = false
+    // without an observer there is nothing to say it is off screen
+    let visible = typeof IntersectionObserver !== 'function'
+    let lost = false
+    let broken = false
 
     const size = () => {
       if (!puppet) return
@@ -117,53 +125,80 @@ export const Raven = forwardRef<RavenHandle, RavenProps>(function Raven(
       puppet.resize(w * dpr, ((w * rig.h) / rig.w) * dpr)
       if (stillRef.current) puppet.renderStill(stillRef.current)
     }
-    const run = () => {
-      if (!puppet || stillRef.current) return
-      if (visible && !document.hidden) puppet.start()
+
+    /** The one place that decides whether the puppet exists, shows and runs. */
+    const sync = () => {
+      if (cancelled) return
+      const pinned = stillRef.current
+      // reduced motion keeps the plain image, unless a still pose was asked for
+      if (lost || broken || (motion.matches && !pinned)) {
+        puppet?.stop()
+        setAlive(false)
+        return
+      }
+      if (!puppet) {
+        if (!img.complete || img.naturalWidth === 0) return
+        try {
+          puppet = new RavenPuppet(canvas, rig, img, { follow, flip, fps, mood, gaze, calm })
+        } catch {
+          broken = true // no WebGL, or the texture would not upload: the image stays
+          return
+        }
+        puppetRef.current = puppet
+        size()
+        if (!pinned) puppet.tick(0, performance.now())
+      } else if (pinned) {
+        puppet.renderStill(pinned)
+      }
+      setAlive(true)
+      if (!pinned && !pausedRef.current && visible && !document.hidden) puppet.start()
       else puppet.stop()
     }
-    const boot = () => {
-      if (cancelled || puppet) return
-      try {
-        puppet = new RavenPuppet(canvas, rig, img, { follow, flip, fps, mood, gaze, calm })
-      } catch {
-        return // no WebGL: the image stays
-      }
-      puppetRef.current = puppet
-      size()
-      if (!stillRef.current) puppet.tick(0, performance.now())
-      setAlive(true)
-      run()
-    }
     const onLost = (e: Event) => {
-      e.preventDefault()
+      e.preventDefault() // ask for the context back
+      lost = true
+      sync()
+    }
+    const onRestored = () => {
+      // everything the old renderer made went with the context: build a new one
+      lost = false
       puppet?.stop()
-      setAlive(false)
+      puppet = null
+      puppetRef.current = null
+      sync()
     }
 
-    if (img.complete && img.naturalWidth > 0) boot()
-    else img.addEventListener('load', boot, { once: true })
-
-    const resize = new ResizeObserver(size)
-    resize.observe(wrap)
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting
-        run()
-      },
-      { rootMargin: '120px' },
-    )
-    seen.observe(wrap)
-    document.addEventListener('visibilitychange', run)
+    if (!img.complete || img.naturalWidth === 0) img.addEventListener('load', sync, { once: true })
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(size) : null
+    resize?.observe(wrap)
+    const seen =
+      typeof IntersectionObserver === 'function'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              visible = entry.isIntersecting
+              sync()
+            },
+            { rootMargin: '120px' },
+          )
+        : null
+    seen?.observe(wrap)
+    document.addEventListener('visibilitychange', sync)
+    motion.addEventListener?.('change', sync)
     canvas.addEventListener('webglcontextlost', onLost)
+    canvas.addEventListener('webglcontextrestored', onRestored)
+    syncRef.current = sync
+    sync()
 
     return () => {
       cancelled = true
-      img.removeEventListener('load', boot)
-      resize.disconnect()
-      seen.disconnect()
-      document.removeEventListener('visibilitychange', run)
+      syncRef.current = null
+      img.removeEventListener('load', sync)
+      resize?.disconnect()
+      seen?.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+      motion.removeEventListener?.('change', sync)
       canvas.removeEventListener('webglcontextlost', onLost)
+      canvas.removeEventListener('webglcontextrestored', onRestored)
       puppet?.dispose()
       puppetRef.current = null
       setAlive(false)
@@ -177,15 +212,8 @@ export const Raven = forwardRef<RavenHandle, RavenProps>(function Raven(
   }, [follow, flip, fps, mood, gaze, calm, alive])
 
   useEffect(() => {
-    const puppet = puppetRef.current
-    if (!puppet || !alive) return
-    if (still) {
-      puppet.stop()
-      puppet.renderStill(still)
-    } else {
-      puppet.start()
-    }
-  }, [still, alive])
+    syncRef.current?.()
+  }, [still, paused])
 
   const pad = `${RAVEN_PAD * 100}%`
   const span = `${(1 + 2 * RAVEN_PAD) * 100}%`

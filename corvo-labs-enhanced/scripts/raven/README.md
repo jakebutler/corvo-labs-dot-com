@@ -71,8 +71,10 @@ detail, so for anything larger than that, re-render the pose itself at higher re
 layer, so stacked with no rotation they are the original drawing. The wing outline
 (`WING_BACK`, `WING_TIPS`), the leg cut (`LEGS`) and the two hinges (`SHOULDER`, `HIP`) are
 at the top of the script. The hinges also appear as `transform-origin` percentages in
-`letterpress.css` (`.raven-flyer`), so change both together. The path and the wingbeat live
-in `src/components/raven/raven-flight.ts`.
+`letterpress.css` (`.raven-flyer`), so change both together. `wings.py` reads the shoulder
+from the `flight.json` that `flight.py` writes, so after moving a hinge re-run `wings.py` as
+well and copy its `wings.json` across, or the drawn wings stay attached at the old shoulder.
+The path and the wingbeat live in `src/components/raven/raven-flight.ts`.
 
 The foot shadow drawn into the artwork goes to the shadow layer, not the legs, so it stays
 on the ground when the raven hops.

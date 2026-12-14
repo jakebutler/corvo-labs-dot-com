@@ -1,12 +1,21 @@
-"""find eye discs + pupils in each cutout (2x texture coords); write eyes.json and a gridded debug sheet"""
+"""find eye discs + pupils in each cutout, in rig units; write eyes.json and a gridded debug sheet"""
 import sys, json, numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 OUT = sys.argv[1]
 meta = json.load(open(f'{OUT}/meta.json'))
 res = {}
+
+
+def cutout(name):
+    """the pose at rig size: extract.py writes the PNGs at up to 2x, and every size below is in rig units"""
+    im = Image.open(f'{OUT}/{name}.png').convert('RGBA')
+    size = (meta[name]['w'], meta[name]['h'])
+    return im if im.size == size else im.resize(size, Image.LANCZOS)
+
+
 for name in meta:
-    im = np.asarray(Image.open(f'{OUT}/{name}.png')).astype(np.float32)
+    im = np.asarray(cutout(name)).astype(np.float32)
     rgb, a = im[..., :3], im[..., 3]
     luma = rgb @ np.array([.299, .587, .114])
     sat = rgb.max(axis=2) - rgb.min(axis=2)
@@ -47,11 +56,11 @@ for name in meta:
     res[name] = eyes
     print(name, json.dumps(eyes))
 json.dump(res, open(f'{OUT}/eyes.json', 'w'), indent=1)
-# gridded sheet (2x coords, grid every 100)
+# gridded sheet (rig units, grid every 100)
 names = list(meta); cw, chh = 940, 610
 sheet = Image.new('RGB', (cw * 3, chh * 4), (255, 107, 71))
 for i, n in enumerate(names):
-    im = Image.open(f'{OUT}/{n}.png').convert('RGBA')
+    im = cutout(n)
     ox, oy = (i % 3) * cw + 10, (i // 3) * chh + 10
     sheet.paste(im, (ox, oy), im)
     d = ImageDraw.Draw(sheet)

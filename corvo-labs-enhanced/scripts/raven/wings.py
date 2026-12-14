@@ -32,8 +32,10 @@ HINGE = (500, 520)          # the shoulder inside that frame
 SAVE = 0.75                 # the sheet is saved at this many px per rig unit
 U = 1.4                     # wing size against the folded wing of the artwork
 COLS = 6
-BODY = (570, 530)           # the three-quarter frame, and where its shoulder is
-SHOULDER = (312, 190)
+# the three-quarter frame and where its shoulder is: flight.py owns both
+_flight = json.load(open(f'{FLIGHT}/flight.json'))
+BODY = (_flight['w'], _flight['h'])
+SHOULDER = tuple(_flight['shoulder'])
 ART_TILT = 20               # the standing artwork leans back this much; flying, it is levelled
 
 # ---------------------------------------------------------------- paper from the art
