@@ -22,9 +22,10 @@ export type FunnelStep = {
 }
 
 const STEPS: FunnelStep[] = [
-  { label: 'Signed up', n: 100, step: '–', cum: '100%', width: '100%', delay: 0.9 },
-  { label: 'Completed form', n: 61, step: '61%', cum: '61%', width: '61%', delay: 1.25 },
-  { label: 'Booked first visit', n: 24, step: '39%', cum: '24%', width: '24%', delay: 1.6 },
+  { label: 'Started enrollment', n: 180, step: '–', cum: '100%', width: '100%', delay: 0.9 },
+  { label: 'Confirmed eligibility', n: 120, step: '67%', cum: '67%', width: '67%', delay: 1.2 },
+  { label: 'Completed enrollment', n: 72, step: '60%', cum: '40%', width: '40%', delay: 1.5 },
+  { label: 'Booked first visit', n: 45, step: '63%', cum: '25%', width: '25%', delay: 1.8 },
 ]
 
 export function FunnelReadout({ className }: { className?: string }) {
@@ -34,7 +35,7 @@ export function FunnelReadout({ className }: { className?: string }) {
         <div>
           <div className="funnel-doc">Enrollment funnel readout</div>
           <div className="funnel-sub">
-            Sample cohort · 30-day sign-ups · web form source · n = 100
+            Sample cohort · one month of starts · 14-day window · n&nbsp;=&nbsp;180
           </div>
         </div>
         <span className="badge-ill">Illustrative</span>
@@ -56,7 +57,7 @@ export function FunnelReadout({ className }: { className?: string }) {
               <i style={{ '--w': width, animationDelay: `${delay}s` } as React.CSSProperties} />
             </div>
           </div>
-          <div className="fr-n" aria-label={`${n} of 100`}>
+          <div className="fr-n" aria-label={`${n} of 180`}>
             {n}
           </div>
           <div className="fr-step">{step}</div>
@@ -67,18 +68,17 @@ export function FunnelReadout({ className }: { className?: string }) {
       <div className="funnel-sums">
         <div className="fflag">
           <span>Overall completion</span>
-          <b>24%</b>
+          <b>25%</b>
         </div>
         <div className="fflag">
           <span>Largest drop-off</span>
-          <b>Form &rarr; booking</b>
+          <b>Eligibility &rarr; enrollment</b>
         </div>
       </div>
 
       <p className="funnel-note">
         Sample numbers, not client data. The readout pairs with a ranked memo:
-        the form&apos;s insurance step first, then reminder timing, then
-        tracking on the booking page.
+        tracking first, then the qualifying step, then booking availability.
       </p>
 
       <div className="funnel-foot">

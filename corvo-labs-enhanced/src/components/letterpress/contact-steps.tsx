@@ -13,7 +13,7 @@ export function ContactSteps() {
             </li>
             <li>
                 <b>2.</b>
-                <span>I reply with a first read on your funnel.</span>
+                <span>I reply with a first read on the problem.</span>
             </li>
             <li>
                 <b>3.</b>

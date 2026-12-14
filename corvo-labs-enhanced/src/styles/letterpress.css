@@ -679,6 +679,9 @@
   font-family: var(--font-young-serif), Georgia, serif;
   font-size: 19px;
   line-height: 1.2;
+  /* Set explicitly: inside the dark .memo panel (Work page) the title
+     otherwise inherits the panel's light text and vanishes on the card. */
+  color: var(--lp-ink);
 }
 .lp .funnel-sub {
   font: 600 12px/1.5 var(--font-alegreya), sans-serif;
@@ -1338,6 +1341,27 @@
 }
 .lp .cfield input:focus,
 .lp .cfield textarea:focus {
+  outline: none;
+  border-color: var(--lp-coral);
+  box-shadow: 1px 2px 5px rgba(24, 19, 16, 0.15);
+}
+/* ── Contact: topic field (2026-12) ── */
+/* Native select styled like the text inputs: same paper ground, rule border,
+   ink text (--lp-ink on --lp-paper, the certified input pair), coral focus
+   ring. Native arrow kept so the control stays recognisable and keyboard
+   operable. No transition, so nothing for reduced motion to disable. */
+.lp .cfield select {
+  background: var(--lp-paper);
+  border: 1.5px solid var(--lp-rule);
+  border-radius: 0;
+  color: var(--lp-ink);
+  font: 500 16px/1.4 var(--font-alegreya), sans-serif;
+  padding: 13px 14px;
+}
+.lp .cfield select:hover {
+  border-color: var(--lp-ink);
+}
+.lp .cfield select:focus {
   outline: none;
   border-color: var(--lp-coral);
   box-shadow: 1px 2px 5px rgba(24, 19, 16, 0.15);
@@ -2361,6 +2385,12 @@
 .fg-chapter[data-chapter='studio']::before {
   background-image: url('/images/blog/field-guide/studio.jpg');
 }
+/* ── Field Guide: chapter without sketch (2026-12) ──
+   A line with no art (data-sketch='none') drops the sketch pseudo-element
+   entirely: no empty blended box, and the text column stays as is. */
+.fg-chapter[data-sketch='none']::before {
+  content: none;
+}
 .fg-chapter > * {
   position: relative;
   z-index: 1;
@@ -2610,6 +2640,248 @@
   .fg-findbar input[type='search'] {
     min-width: 0;
     width: 100%;
+  }
+}
+
+/* ── Home: three questions (2026-12) ──
+   The Three questions section (HomeQuestions), the founder-body source
+   links, and the three-card Field Notes grid. Mobile first: one column,
+   three columns from 901px (the min-width queries sit after the 900px
+   stack rules above, so they cannot undo them). No new motion.
+
+   Certified contrast pairs (WCAG 2.x relative luminance, computed
+   2026-12-13) against the ACTUAL rendered grounds:
+   --lp-muted #5c5344 on --lp-paper2 #f5f2e9 = 6.76:1 (card body, Start/Then values)
+   --lp-coral-text #8a2005 on --lp-paper2 #f5f2e9 = 8.19:1 (card label, Start/Then keys)
+   --lp-paper2 #f5f2e9 on --lp-coral-d #b02a0b = 5.90:1 (Most teams start here tag)
+   --lp-muted #5c5344 on --lp-paper #e9e5d8 = 6.00:1 (line under the cards)
+   --lp-teal #315b4e on --lp-paper #e9e5d8 = 6.09:1 (founder source links) */
+.lp .q-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  margin-top: 44px;
+}
+.lp .q-card {
+  gap: 10px;
+}
+.lp .q-label {
+  font: 700 11px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lp-coral-text);
+}
+.lp .q-title {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.2;
+}
+.lp .q-body {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--lp-muted);
+  margin-bottom: 8px;
+}
+.lp .q-path {
+  margin: auto 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--lp-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lp .q-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+}
+.lp .q-row dt {
+  font: 700 11px/1.4 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lp-coral-text);
+}
+.lp .q-row dd {
+  margin: 0;
+  font: 600 15px/1.4 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted);
+}
+.lp .q-link {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+.lp .q-line {
+  margin-top: 36px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--lp-muted);
+}
+/* Source links: founder paragraph (paper) and the About record table
+   (wash-green; --lp-teal on --lp-wash-green is above 5:1). Scoped to
+   .tbl-record so links inside article tables keep the article link style. */
+.lp .founder-body a,
+.lp .tbl-record td a {
+  color: var(--lp-teal);
+  border-bottom: 1.5px solid var(--lp-teal);
+}
+.lp .founder-body a:hover,
+.lp .tbl-record td a:hover {
+  color: var(--lp-coral-text);
+  border-bottom-color: var(--lp-coral-text);
+}
+.lp .fn-card.fn-3::before {
+  background: var(--lp-ink);
+}
+@media (min-width: 901px) {
+  .lp .q-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .lp .fn-grid.fn-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .lp .fn-grid-3 .fn-card {
+    padding: 28px 24px;
+  }
+}
+
+/* ── Question bands: services + work (2026-12) ── */
+/* One band per question a team brings; the question sits left, the band's
+   content right, stacking below 900px (question first). Bands alternate
+   plain and .wash-green. No motion.
+   Contrast certification (WCAG 2.x, computed): --lp-muted #5c5344 on
+   --lp-paper #e9e5d8 = 6.00:1 and on --lp-wash-green #d7d7ca = 5.21:1
+   (for-line); --lp-ink on wash-green = 12.69:1 (for-line label);
+   --lp-coral-text on wash-green = 6.32:1 (eyebrow, arrow);
+   --lp-teal #315b4e on --lp-paper2 #f5f2e9 = 6.85:1 (source links in
+   card footers); --lp-ink2 on paper2 is above 13:1 (card body). */
+.lp .qband-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.38fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+.lp .qband-for {
+  margin-top: 16px;
+  max-width: 340px;
+  font: 400 15.5px/1.6 var(--font-alegreya), sans-serif;
+  color: var(--lp-muted);
+}
+.lp .qband-for b {
+  font: 700 12px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lp-ink);
+  margin-right: 6px;
+}
+.lp .qband-body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+.lp .qband-body > .note-line {
+  margin-top: 0;
+}
+.lp .qband-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.lp .qband-step {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.lp .qband-step .ocard {
+  flex: 1;
+}
+.lp .qband-step-label {
+  font: 700 12px/1 var(--font-career), var(--font-alegreya), sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lp-muted);
+}
+.lp .qband-arrow {
+  align-self: center;
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--lp-coral-text);
+}
+.lp .ocard h3 {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 4px 0 0;
+}
+.lp .ocard .oc-body {
+  font: 400 15.5px/1.6 var(--font-alegreya), sans-serif;
+  color: var(--lp-ink2);
+}
+.lp .ocard .oc-foot a {
+  color: var(--lp-teal);
+  border-bottom: 1.5px solid var(--lp-teal);
+}
+.lp .ocard .oc-foot a:hover {
+  color: var(--lp-coral-text);
+  border-bottom-color: var(--lp-coral-text);
+}
+/* The sample diagnostic block (Work, band 1): the old offer-grid pair
+   stacked as tag, head, body, memo and buttons. */
+.lp .qband-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lp .qband-sample > .oc-tag {
+  align-self: flex-start;
+  font: 600 11px/1 var(--font-alegreya), sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--lp-paper2);
+  background: var(--lp-coral-d);
+  padding: 5px 11px;
+}
+.lp .qband-sample .h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+.lp .qband-sample .offer-body,
+.lp .qband-sample .offer-ctas {
+  margin-top: 0;
+}
+/* HomeBuilt is a full section; inside a band it drops its own padding
+   and rule, and its two cards wrap to the width available. */
+.lp .qband-body > .section {
+  padding: 0;
+  border-top: 0;
+}
+.lp .qband-body .built-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-top: 28px;
+}
+/* The notes that follow the last band share its breathing room. */
+.lp .qband-notes {
+  padding-top: 0;
+}
+@media (max-width: 1100px) {
+  .lp .qband-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .lp .qband-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+@media (max-width: 900px) {
+  .lp .qband-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
 }
 

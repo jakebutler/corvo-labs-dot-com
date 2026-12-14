@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { BlogPost } from '@/lib/blog'
+import { cn } from '@/lib/utils'
 import { SectionIcon } from './section-icon'
 
 /**
@@ -75,7 +76,8 @@ export function HomeBuilt({
           <p className="bc-body">
             A GLP-1 publication built by Corvo Labs. Jake edits it: the site
             links readers to sources, and the decision about what to publish
-            stays with an editor, not a feed.
+            stays with an editor, not a feed. How its AI workflow gets checked
+            is written up in Field notes.
           </p>
           <a
             className="bc-link"
@@ -122,6 +124,7 @@ export function HomeBuilt({
 const CATEGORY_LABELS: Record<string, string> = {
   workflows: 'Context engineering',
   'product development': 'Front-end craft',
+  research: 'AI evaluation',
 }
 
 function formatDate(iso: string | undefined): string {
@@ -147,7 +150,7 @@ export function HomeFieldNotes({ posts }: { posts: BlogPost[] }) {
           <Link href="/blog">full archive</Link>
         </p>
       </div>
-      <div className="fn-grid">
+      <div className={cn('fn-grid', posts.length === 3 && 'fn-grid-3')}>
         {posts.map((post, i) => (
           <article className={`fn-card fn-${i + 1}`} key={post.slug} data-reveal>
             <p className="fn-cat">
@@ -156,7 +159,7 @@ export function HomeFieldNotes({ posts }: { posts: BlogPost[] }) {
             <h3 className="fn-title">
               <Link href={`/blog/${post.slug}`}>{post.title}</Link>
             </h3>
-            <p className="fn-sub">{post.subtitle}</p>
+            {post.subtitle ? <p className="fn-sub">{post.subtitle}</p> : null}
             <p className="fn-meta">
               {post.author} · {formatDate(post.date)} · {post.readTime}
             </p>

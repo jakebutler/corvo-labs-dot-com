@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { buildPageMetadata } from '@/lib/site'
 import { HomeBuilt } from '@/components/letterpress/built-and-notes'
@@ -8,21 +9,21 @@ import { SectionIcon } from '@/components/letterpress/section-icon'
 export const metadata: Metadata = buildPageMetadata({
   title: 'About · Corvo Labs',
   description:
-    'Corvo Labs is Jake Butler: a studio of one, accountable for the work. Nearly twenty years of product work across health tech, consumer to clinical, from Life360 and Walkadoo to Form Health and the lower dB.',
+    'Corvo Labs is Jake Butler: a studio of one, accountable for the work. Nearly twenty years of product work across health tech, from Life360 and Walkadoo to Form Health and the lower dB.',
   path: '/about',
 })
 
-// Qualitative career record, most recent first. Roles, scopes and dates only;
-// no scale figures — the Form Health patient figures were omitted at Jake's
-// direction (no public press announcement supports them; listed as "figures
-// to confirm" in the PR). Qualitative by policy: no outcome figures. Any
-// metric added later needs Jake's confirmation in the PR.
-const RECORD = [
+// Employment record, most recent first. Figures link to a public source where
+// one exists. "tens of patients" is first-hand from the founder (2026-12-13
+// direction). Any new figure needs a source or the founder's confirmation.
+type RecordEntry = { org: string; role: string; years: string; work: ReactNode }
+
+const RECORD: RecordEntry[] = [
   {
     org: 'Corvo Labs',
     role: 'Founder',
     years: '2025 to present',
-    work: 'A studio for selective healthcare AI product work: client delivery and independent product development.',
+    work: 'A studio for digital health product and growth teams: enrollment and onboarding, product leadership, and AI that is checked before it ships. Client delivery and independent products.',
   },
   {
     org: 'The lower dB',
@@ -34,13 +35,58 @@ const RECORD = [
     org: 'Form Health',
     role: 'Head of Product',
     years: '2021 to 2025',
-    work: 'Led product for a telehealth medical clinic as it scaled across the US, pivoting it from direct-to-consumer to B2B2C through employer plan sponsors, with a pharma integration via LillyDirect.',
+    work: (
+      <>
+        Led product for a telehealth obesity-care clinic as it grew from
+        tens of patients to{' '}
+        <a
+          href="https://www.hospitalmanagement.net/news/form-health-series-b-funding/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          tens of thousands
+        </a>
+        , moved from direct-to-consumer to B2B2C through employer plan
+        sponsors, and became one of the first telehealth providers on{' '}
+        <a
+          href="https://www.nbcnews.com/health/health-news/weight-loss-drug-online-website-eli-lilly-rcna131597"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LillyDirect in 2024
+        </a>
+        . Built eligibility by file and by real-time check, led the data and
+        reporting integration with Lilly, and grew the product, design and
+        engineering team.
+      </>
+    ),
   },
   {
     org: 'Rally Health and Optum',
     role: 'Senior PM, then Product Lead, Rally Recover, then Director of Product Strategy',
     years: '2017 to 2021',
-    work: 'Population health programs at consumer scale, and value-based clinical care.',
+    work: (
+      <>
+        Population health programs at consumer scale, and value-based clinical
+        care. The Rally platform reported{' '}
+        <a
+          href="https://hitconsultant.net/2019/03/11/rally-health-launches/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          more than 22 million registered users in 2019
+        </a>{' '}
+        and{' '}
+        <a
+          href="https://www.unitedhealthgroup.com/newsroom/2020/2020-05-27-rally-hitrust-csf-certification.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          nearly 30 million in 2020
+        </a>
+        . Built four teams from internal talent and new hires.
+      </>
+    ),
   },
   {
     org: 'athenahealth',
@@ -52,20 +98,48 @@ const RECORD = [
     org: 'MeYou Health',
     role: 'Product Manager',
     years: '2010 to 2016',
-    work: 'Launched Walkadoo, a clinically validated walking program, and ran a randomized controlled trial (RCT) to prove what actually moved patients.',
+    work: (
+      <>
+        Led product on Walkadoo, an adaptive walking program, and on the app
+        that ran its trial. In a{' '}
+        <a
+          href="https://www.jmir.org/2016/2/e34"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          randomized controlled trial of 265 adults
+        </a>{' '}
+        it raised daily steps by 970 over a control group in six weeks. Built
+        out the Walkadoo team.
+      </>
+    ),
   },
   {
     org: 'Life360',
     role: 'Founding product manager',
     years: '2008 to 2010',
-    work: 'Consumer product established at product-market fit and carried through the growth stage.',
+    work: (
+      <>
+        Life360 was a{' '}
+        <a
+          href="https://www.lightreading.com/cable-technology/life360-wins-google-prize"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          first-place winner in Google&rsquo;s 2008 Android Developer Challenge
+        </a>
+        , one of ten chosen from 1,788 entries. Followed early use from disaster
+        readiness to family communication to GPS location sharing, and pushed
+        for Android first.
+      </>
+    ),
   },
 ]
 
 const METHOD = [
   {
-    title: 'Find the real drop-off.',
-    body: 'Diagnose with data and patient research before prescribing. Fixes are guesses until the funnel is measured.',
+    title: 'Diagnose first.',
+    body: 'Data and research with the people affected before prescribing. A fix is a guess until the problem is measured.',
   },
   {
     title: 'Test before you scale.',
@@ -73,7 +147,7 @@ const METHOD = [
   },
   {
     title: 'Clear stops.',
-    body: 'Every engagement ends in a decision: build, change or stop. The studio stops when the question is answered, not when the hours run out.',
+    body: 'Every engagement ends in a decision: build, change or stop. Ongoing work gets the same rule at each quarterly review.',
   },
   {
     title: 'Checked, not assumed.',
@@ -94,8 +168,9 @@ export default function AboutPage() {
             Corvo Labs is founder-led, with extensive product experience
             across consumer, mobile, and health tech. Every engagement runs
             through our founder, Jake: the product judgment, the design, and
-            the build. If a job needs engineering hands beyond his, he brings
-            them in and stays accountable for the result.
+            the build. When a job needs more hands, he brings in people he
+            trusts, named to you before they start, and stays accountable for
+            the result.
           </p>
         </div>
       </section>
@@ -130,10 +205,11 @@ export default function AboutPage() {
               on: people hit a decision point, the product either makes the
               next step obvious or it loses them. Most health funnels lose
               people in exactly that place. Corvo Labs exists to find the
-              loss and fix it, for clients and in our own products: the lower
-              dB, which I edit, packages GLP-1 news, research and access into
-              patient decision context, and Freshproof is the studio&rsquo;s
-              newest build.
+              loss and fix it: in a funnel, in a roadmap, or in a workflow a
+              team is about to hand to AI. The studio does the same in its own
+              products: the lower dB, which I edit, packages GLP-1 news,
+              research and access into patient decision context, and Freshproof
+              is the studio&rsquo;s newest build.
             </p>
             </div>
           </div>
@@ -148,7 +224,7 @@ export default function AboutPage() {
           <p className="eyebrow"><SectionIcon kind="magnify" />The record</p>
           <h2 className="h2">Product work across health tech, consumer to clinical.</h2>
           <div className="tbl-wrap">
-            <table className="tbl">
+            <table className="tbl tbl-record">
               <thead>
                 <tr>
                   <th scope="col">Where</th>
@@ -170,10 +246,9 @@ export default function AboutPage() {
             </table>
           </div>
           <p className="tbl-note">
-            Employment record, most recent first. Roles, scopes, dates and
-            scale as fact; no outcome figures, because the studio does not
-            republish other companies&rsquo; results. Titles and dates available
-            on request.
+            Employment record, most recent first. Figures link to a public
+            source where one exists. Unlinked figures are first-hand, from
+            work Jake led.
           </p>
           <RecordLogoBand />
         </div>

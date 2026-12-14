@@ -19,9 +19,10 @@ describe('field notes index (OD-2 D1)', () => {
   const page = read('src/app/(letterpress)/blog/page.tsx')
 
   it('renders Letterpress markers', () => {
-    expect(page).toContain('pagehead')
-    expect(page).toContain('eyebrow')
-    expect(page).toContain('fn-card')
+    // The Field Guide replaced the earlier pagehead/eyebrow/fn-card index.
+    expect(page).toContain('"fg"')
+    expect(page).toContain('fg-head')
+    expect(page).toContain('fg-eyebrow')
   })
 
   it('sources posts from lib/blog and keeps server rendering', () => {
@@ -277,8 +278,11 @@ describe('Jake round-three feedback (fix/od2-jake-feedback)', () => {
       css.indexOf('Offer cards (services), record table (about)'),
     )
 
-    it('the CTA reads Fix my funnel', () => {
-      expect(form).toContain("'Fix my funnel'")
+    // The 2026-12-13 three-questions direction replaced the earlier CTA,
+    // steps wording and placeholder asserted by this group.
+    it('the CTA reads Get a first read', () => {
+      expect(form).toContain("'Get a first read'")
+      expect(form).not.toContain('Fix my funnel')
       expect(form).not.toContain('Send inquiry')
     })
 
@@ -296,14 +300,22 @@ describe('Jake round-three feedback (fix/od2-jake-feedback)', () => {
     it('the steps use the same qualitative wording, no box', () => {
       const steps = read('src/components/letterpress/contact-steps.tsx')
       expect(steps).toContain('You describe what&rsquo;s stuck.')
-      expect(steps).toContain('I reply with a first read on your funnel.')
+      expect(steps).toContain('I reply with a first read on the problem.')
       expect(steps).toContain('If it&rsquo;s a fit, we book 30 minutes.')
       expect(steps).not.toContain('use client')
     })
 
     it('the textarea carries a realistic first-person placeholder under its label', () => {
-      expect(form).toContain('placeholder="e.g. We get demo signups')
+      expect(form).toContain(
+        "placeholder=\"e.g. People finish our eligibility form, but fewer than half book a first visit, and we can't tell why.\"",
+      )
       expect(form).toContain('What are you trying to improve?')
+    })
+
+    it('the optional topic field sits above the message and uses the shared topic list', () => {
+      expect(form).toContain('What&rsquo;s this about?')
+      expect(form).toContain('CONTACT_TOPICS')
+      expect(form.indexOf("field('topic')")).toBeLessThan(form.indexOf("field('message')}>"))
     })
 
     it('the card carries no dashed or dotted decoration', () => {

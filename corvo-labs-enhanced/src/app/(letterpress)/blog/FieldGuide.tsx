@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { getVisibleChapters } from './chapters'
 
 /** Serialized post data the server page passes into the island. */
 export type FieldGuidePost = {
@@ -18,58 +19,6 @@ export type FieldGuidePost = {
     /** e.g. "8 min" */
     readLabel: string
 }
-
-type FieldGuideChapter = {
-    id: string
-    label: string
-    headline: string
-    description: string
-    sketch: string
-}
-
-/** Curated chapter copy from the approved prototype (direction C). */
-const CHAPTERS: FieldGuideChapter[] = [
-    {
-        id: 'evals',
-        label: 'Evaluation & Evals',
-        headline: 'How do we know the machine is right?',
-        description:
-            'Golden sets, release boundaries, gates that fail, judges that flatter. The full arc from "the pipeline proposes an answer for every row" to "we know how often it\'s right."',
-        sketch: '/images/blog/field-guide/evals.jpg',
-    },
-    {
-        id: 'editorial',
-        label: 'Editorial Systems',
-        headline: 'Where do the hard decisions go?',
-        description:
-            "The lower dB digest taught us the durable artifact isn't a model or a screen — it's an editorial standard. Notes on sources, standards and gates.",
-        sketch: '/images/blog/field-guide/editorial.jpg',
-    },
-    {
-        id: 'ai',
-        label: 'AI Systems & Context',
-        headline: 'Context, routing and the shape of the task',
-        description:
-            'Model routing only pays off after the workflow is atomized. Context engineering beats prompt engineering. What we learned building agent teams.',
-        sketch: '/images/blog/field-guide/routing.jpg',
-    },
-    {
-        id: 'perf',
-        label: 'Performance',
-        headline: 'Making it feel fast',
-        description:
-            "Measurement first, then delete accidental work. Kinisi's pipeline went from four minutes to four seconds; our Next.js app from sluggish to instant.",
-        sketch: '/images/blog/field-guide/speed.jpg',
-    },
-    {
-        id: 'studio',
-        label: 'The Studio',
-        headline: 'The studio itself',
-        description:
-            'Why Corvo Labs exists, the intelligence desk we built, and what one team produced in three hours when the clock was the brief.',
-        sketch: '/images/blog/field-guide/studio.jpg',
-    },
-]
 
 /** Every whitespace-separated word must appear in title, summary or tags. */
 function matchesQuery(post: FieldGuidePost, query: string): boolean {
@@ -128,6 +77,9 @@ export default function FieldGuide({ posts }: { posts: FieldGuidePost[] }) {
     const searchRef = useRef<HTMLInputElement>(null)
     const resultsRef = useRef<HTMLDivElement>(null)
 
+    // Lines with no posts at all are hidden everywhere (list, TOC, numbering).
+    // Computed from all posts, not the filtered set, so searching never hides a line.
+    const chapters = useMemo(() => getVisibleChapters(posts), [posts])
     const tagIndex = useMemo(() => buildTagIndex(posts), [posts])
     const searching = query.trim() !== '' || activeTags.length > 0
 
@@ -204,7 +156,7 @@ export default function FieldGuide({ posts }: { posts: FieldGuidePost[] }) {
             </div>
 
             <nav className="fg-toc" aria-label="Lines of inquiry">
-                {CHAPTERS.map((chapter) => {
+                {chapters.map((chapter) => {
                     const count = posts.filter((p) => p.chapter === chapter.id).length
                     return (
                         <button
@@ -265,9 +217,8 @@ export default function FieldGuide({ posts }: { posts: FieldGuidePost[] }) {
                 </div>
             ) : (
                 <div className="fg-chapters">
-                    {CHAPTERS.map((chapter, chapterIndex) => {
+                    {chapters.map((chapter, chapterIndex) => {
                         const chapterPosts = posts.filter((p) => p.chapter === chapter.id)
-                        if (chapterPosts.length === 0) return null
                         const essentials = chapterPosts.filter((p) => p.essential)
                         const rest = chapterPosts.filter((p) => !p.essential)
                         return (
@@ -276,6 +227,7 @@ export default function FieldGuide({ posts }: { posts: FieldGuidePost[] }) {
                                 id={`fg-${chapter.id}`}
                                 className="fg-chapter"
                                 data-chapter={chapter.id}
+                                data-sketch={chapter.sketch ? undefined : 'none'}
                             >
                                 <p className="fg-ch-no">
                                     Line {String(chapterIndex + 1).padStart(2, '0')} ·{' '}

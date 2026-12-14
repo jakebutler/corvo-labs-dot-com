@@ -6,8 +6,8 @@ import { useState } from 'react'
 import { Crow } from './crow'
 
 /**
- * Letterpress masthead: wordmark crow, page links, and the "Start with a
- * Diagnostic" call to action. Client island only for the mobile disclosure
+ * Letterpress masthead: wordmark crow, page links, and the "Talk about a
+ * project" call to action. Client island only for the mobile disclosure
  * and current-path marking; every link is a real route.
  */
 
@@ -46,7 +46,7 @@ export function LetterpressNav() {
           </Link>
         ))}
         <Link href="/contact" prefetch={false} className="cta-mini">
-          Start with a Diagnostic
+          Talk about a project
         </Link>
       </nav>
 
@@ -76,7 +76,7 @@ export function LetterpressNav() {
             </Link>
           ))}
           <Link href="/contact" onClick={() => setOpen(false)}>
-            Start with a Diagnostic
+            Talk about a project
           </Link>
         </nav>
       )}

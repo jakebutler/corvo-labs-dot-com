@@ -23,10 +23,12 @@ export function HomeHero() {
           <p className="lede">
             I&apos;m Jake Butler, founder of Corvo Labs. I help digital health
             product and growth teams find where enrollment and onboarding lose
-            people, decide what to fix first, and make the change. Every
-            engagement runs through me: the product judgment, the design, and
-            the build. If a job needs engineering hands beyond mine, I bring
-            them in and stay accountable for the result.
+            people, decide what to fix first, and build the fix. Teams also
+            bring me in to lead product through a stage they haven&apos;t
+            staffed yet, and to put AI to work once there&apos;s evidence it
+            holds up. Every engagement runs through me. When a job needs more
+            hands, I bring in people I trust and stay accountable for the
+            result.
           </p>
           <div className="hero-ctas">
             <Link href="/contact" prefetch={false} className="btn btn-primary">
@@ -47,6 +49,89 @@ export function HomeHero() {
           </div>
           <p className="perch-cap">Illustrative sample · not client data</p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+type Question = {
+  label: string
+  question: string
+  body: string
+  start: string
+  then: string
+  linkText: string
+  href: string
+  hot?: boolean
+}
+
+const QUESTIONS: Question[] = [
+  {
+    label: 'Enrollment + onboarding',
+    question: 'Where are we losing patients?',
+    body: 'People sign up and then stop: at the insurance question, in the wait for a first visit, after an email nobody opened. I map every step, find where and why, and test the fixes.',
+    start: 'Enrollment Diagnostic · 2 weeks',
+    then: 'Conversion & Engagement Sprint',
+    linkText: 'How the diagnostic works',
+    href: '/services#enrollment-diagnostic',
+    hot: true,
+  },
+  {
+    label: 'Product leadership',
+    question: 'What should we build, and who leads it?',
+    body: 'For a new program, a change of buyer, or a roadmap that has outgrown its founder. I test the direction before you staff it, then lead product until the role is ready to hire.',
+    start: 'Validation Sprint · 3 to 5 weeks',
+    then: 'Fractional Head of Product',
+    linkText: 'How the sprint works',
+    href: '/services#product-validation',
+  },
+  {
+    label: 'AI + automation',
+    question: 'What can AI safely take off our plate?',
+    body: 'Intake, onboarding follow-up, support, the research your team does by hand. I find where an AI workflow fails before patients or staff do, decide what a person must check, and build what passes.',
+    start: 'AI Readiness Review · 3 to 4 weeks',
+    then: 'Automation Sprint',
+    linkText: 'How the review works',
+    href: '/services#ai-workflows',
+  },
+]
+
+/** Three questions: the homepage's second section, directly under the hero. */
+export function HomeQuestions() {
+  return (
+    <section className="section rule-top">
+      <div className="wrap">
+        <div className="section-head">
+          <p className="eyebrow"><SectionIcon kind="checks" />What teams bring me in for</p>
+          <h2 className="h2">Three questions, one way of answering them.</h2>
+        </div>
+        <div className="q-grid">
+          {QUESTIONS.map((q) => (
+            <article className="ocard q-card" key={q.href}>
+              {q.hot ? <span className="oc-tag hot">Most teams start here</span> : null}
+              <p className="q-label">{q.label}</p>
+              <h3 className="q-title">{q.question}</h3>
+              <p className="q-body">{q.body}</p>
+              <dl className="q-path">
+                <div className="q-row">
+                  <dt>Start</dt>
+                  <dd>{q.start}</dd>
+                </div>
+                <div className="q-row">
+                  <dt>Then</dt>
+                  <dd>{q.then}</dd>
+                </div>
+              </dl>
+              <Link href={q.href} prefetch={false} className="bc-link q-link">
+                {q.linkText} <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+        <p className="q-line">
+          One method across all three: diagnose first, test before you scale,
+          and stop on a decision.
+        </p>
       </div>
     </section>
   )
@@ -79,16 +164,19 @@ export function HomeProof() {
           <p className="memo-head">From the memo: ranked first drafts</p>
           <ol className="memo-list">
             <li>
-              <b>The form&apos;s insurance step.</b> The biggest single drop
-              lands here; rewrite the ask before touching anything else.
+              <b>Check the tracking first.</b> Form starts and submissions
+              don&apos;t yet reconcile with the operations counts. Settle the
+              cohort before measuring any change.
             </li>
             <li>
-              <b>Reminder timing.</b> The gap between sign-up and booking is
-              where people go quiet.
+              <b>The qualifying step and the handoff into the form.</b> 48 of
+              120 eligible people stop here, the largest proportional loss.
+              Walk it with real users before rewriting it.
             </li>
             <li>
-              <b>Booking-page tracking.</b> The numbers stop halfway; add
-              events before trusting any verdict.
+              <b>Booking availability and follow-up.</b> People who finish the
+              form still have to find a slot. Check supply and reminder timing
+              before blaming the form.
             </li>
           </ol>
           <p className="memo-foot">
@@ -114,10 +202,9 @@ export function HomeOffer() {
             measure. Aggregate counts and a walkthrough are enough to start.
           </p>
           <p className="offer-follow">
-            From there, I design and build the fixes myself, alongside your
-            engineers when you have them. Teams also bring me in to{' '}
-            <Link href="/services#product-validation" prefetch={false}>test a product decision</Link> or{' '}
-            <Link href="/services#ai-workflows" prefetch={false}>evaluate an AI workflow</Link>.
+            Two weeks, fixed fee, from $10,000, credited toward the sprint if
+            you continue. From there, I design and build the fixes myself,
+            alongside your engineers when you have them.
           </p>
           <div className="offer-ctas">
             <Link href="/contact" prefetch={false} className="btn btn-primary">
@@ -137,6 +224,11 @@ export function HomeOffer() {
   )
 }
 
+// Public sources for the founder figures (spec section 10).
+const FORM_HEALTH_SOURCE = 'https://www.hospitalmanagement.net/news/form-health-series-b-funding/'
+const RALLY_SOURCE = 'https://hitconsultant.net/2019/03/11/rally-health-launches/'
+const WALKADOO_SOURCE = 'https://www.jmir.org/2016/2/e34'
+
 export function HomeFounder() {
   return (
     <section className="section">
@@ -145,13 +237,29 @@ export function HomeFounder() {
           <p className="eyebrow"><SectionIcon kind="feather" />Work directly with Jake</p>
           <h2 className="h2">I&apos;ve led product across health tech, from consumer scale to clinical care.</h2>
           <p className="founder-body">
-            Head of Product at Form Health, Director of Product at Rally and
-            Optum, and founder-era product on Walkadoo, where I launched the
-            program and ran a randomized experiment to prove what actually
-            moved patients. Referral tracking, patient onboarding, consumer
-            growth at scale: that&apos;s the range. At Corvo Labs, all of it
-            shows up in your engagement: I lead the work from the first review
-            through implementation.
+            I was Head of Product at Form Health as it grew from tens of
+            patients to{' '}
+            <a href={FORM_HEALTH_SOURCE} target="_blank" rel="noopener noreferrer">
+              tens of thousands
+            </a>{' '}
+            and moved from selling to patients to selling through employers.
+            Before that I was Director of Product Strategy at Rally Health, on
+            a platform with more than{' '}
+            <a href={RALLY_SOURCE} target="_blank" rel="noopener noreferrer">
+              22 million registered users
+            </a>
+            . Earlier I launched Walkadoo, where a randomized trial showed the
+            program added{' '}
+            <a href={WALKADOO_SOURCE} target="_blank" rel="noopener noreferrer">
+              970 steps a day
+            </a>{' '}
+            over a control group. Building teams runs through all of it: I
+            built the Walkadoo team, four teams at Rally from internal talent
+            and new hires, and helped scale up the product team at Form Health.
+            Enrollment funnels, a change of buyer, teams built and grown,
+            experiments that settle an argument: that&apos;s the range. At
+            Corvo Labs, all of it shows up in your engagement. I lead the work
+            from the first review through the build.
           </p>
           <div className="offer-ctas">
             <Link href="/about" prefetch={false} className="btn btn-ghost">
