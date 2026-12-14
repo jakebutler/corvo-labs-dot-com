@@ -52,6 +52,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
     changeFrequency: 'weekly',
     priority: 0.6,
   },
+  {
+    url: `${baseUrl}/raven-lab`,
+    lastModified: new Date(),
+    changeFrequency: 'yearly',
+    priority: 0.4,
+  },
 ]
 
 // Generated from the content directory so new articles are picked up
