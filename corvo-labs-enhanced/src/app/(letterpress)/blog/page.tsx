@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/site'
 import { getBlogPosts } from '@/lib/blog'
 import FieldGuide, { type FieldGuidePost } from './FieldGuide'
+import { getVisibleChapters, numberWord } from './chapters'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Field Notes · Corvo Labs',
   description:
-    'Expert insights on implementing AI in healthcare workflows, industry trends, and best practices.',
+    'Field notes from Corvo Labs: enrollment and onboarding, product leadership, and how the studio checks AI before it ships. Experiments, written down with the numbers.',
   path: '/blog',
 })
 
@@ -65,6 +66,8 @@ export default function BlogPage() {
     readLabel: formatReadLabel(post.readTime),
   }))
 
+  const lineCount = getVisibleChapters(fieldGuidePosts).length
+
   return (
     <div className="fg">
       <header className="fg-head">
@@ -72,7 +75,7 @@ export default function BlogPage() {
           Field Notes · <span>organized like the work</span>
         </p>
         <h1>
-          Five lines of inquiry, <em>one notebook.</em>
+          {numberWord(lineCount)} {lineCount === 1 ? 'line' : 'lines'} of inquiry, <em>one notebook.</em>
         </h1>
         <p className="fg-lede">
           At Corvo Labs, experiments are part of our process. Maintaining

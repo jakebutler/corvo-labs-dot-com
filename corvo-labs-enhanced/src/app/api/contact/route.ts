@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import {
     buildContactEmailBody,
+    getContactTopicLabel,
     isHoneypotFilled,
     validateContactPayload,
 } from '@/lib/contact'
@@ -76,12 +77,14 @@ export async function POST(request: NextRequest) {
 
     const fromEmail = process.env.RESEND_FROM_EMAIL || 'Corvo Labs Website <help@corvolabs.com>'
 
+    const topicLabel = getContactTopicLabel(payload.topic)
+
     try {
         const { error } = await resend.emails.send({
             from: fromEmail,
             to: recipientEmail,
             replyTo: payload.email,
-            subject: `Corvo Labs inquiry — ${payload.name}`,
+            subject: `Corvo Labs inquiry${topicLabel ? ` (${topicLabel})` : ''} — ${payload.name}`,
             text: buildContactEmailBody(payload, new Date()),
         })
 

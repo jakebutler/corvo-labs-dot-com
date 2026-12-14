@@ -2,10 +2,13 @@
 
 import { useState } from 'react'
 import { CAL_COM_URL } from '@/components/contact/cal'
+import { CONTACT_TOPICS } from '@/lib/contact'
+import { isDoNotTrackEnabled, readStoredConsent, shouldTrack } from '@/lib/consent'
 
 /**
- * Letterpress contact form: three fields per the approved copy — Your name,
- * Email for my reply, What are you trying to improve? — plus the honeypot
+ * Letterpress contact form: Your name, Email for my reply, an optional
+ * "What's this about?" topic, and What are you trying to improve? (the
+ * 2026-12-13 three-questions direction added the topic), plus the honeypot
  * the API expects. Confirmation renders only after a successful request.
  * Errors are announced via aria-live; every control is keyboard-operable.
  */
@@ -17,7 +20,28 @@ type FieldErrors = {
     form?: string
 }
 
-const initialForm = { name: '', email: '', message: '', company: '' }
+const initialForm = { name: '', email: '', topic: '', message: '', company: '' }
+
+/**
+ * Sends the chosen topic to PostHog after a successful submit. Only the topic
+ * value and the form instance are sent, never name, email or message text.
+ * Mirrors the consent gate in PostHogProvider: with no stored grant, with Do
+ * Not Track, with no key, or before PostHog has been initialised, this does
+ * nothing and posthog-js is never downloaded. The dynamic import keeps it out
+ * of the page bundle; PostHog is a singleton so this reaches the instance the
+ * tracking provider initialised.
+ */
+async function captureTopic(topic: string, formId: string) {
+    try {
+        if (!topic || !process.env.NEXT_PUBLIC_POSTHOG_KEY) return
+        if (!shouldTrack(readStoredConsent(), isDoNotTrackEnabled(navigator.doNotTrack))) return
+        const { default: posthog } = await import('posthog-js')
+        if (!posthog.__loaded) return
+        posthog.capture('contact_form_submitted', { topic, form: formId })
+    } catch {
+        // Analytics must never affect the submission.
+    }
+}
 
 export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string }) {
     const [formData, setFormData] = useState(initialForm)
@@ -78,6 +102,7 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
             }
 
             setIsSubmitted(true)
+            void captureTopic(formData.topic, idPrefix)
         } catch {
             setErrors({
                 form: 'Something went wrong sending your message. Please try again, or email info@corvolabs.com.',
@@ -103,7 +128,7 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
         )
     }
 
-    const field = (key: 'name' | 'email' | 'message') => `${idPrefix}-${key}`
+    const field = (key: 'name' | 'email' | 'topic' | 'message') => `${idPrefix}-${key}`
 
     return (
         <form className="cform" data-reveal onSubmit={handleSubmit} noValidate>
@@ -168,6 +193,25 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
             </div>
 
             <div className="cfield">
+                <label htmlFor={field('topic')}>
+                    <span>What&rsquo;s this about?</span>
+                </label>
+                <select
+                    id={field('topic')}
+                    name="topic"
+                    value={formData.topic}
+                    onChange={(e) => handleInputChange('topic', e.target.value)}
+                >
+                    <option value="">Choose one (optional)</option>
+                    {CONTACT_TOPICS.map((t) => (
+                        <option key={t.value} value={t.value}>
+                            {t.label}
+                        </option>
+                    ))}
+                </select>
+            </div>
+
+            <div className="cfield">
                 <label htmlFor={field('message')}>
                     <span>What are you trying to improve?</span>
                 </label>
@@ -181,7 +225,7 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
                     aria-describedby={
                         errors.message ? `${field('message')}-error` : `${field('message')}-hint`
                     }
-                    placeholder="e.g. We get demo signups from the pricing page, but most go cold before the call…"
+                    placeholder="e.g. People finish our eligibility form, but fewer than half book a first visit, and we can't tell why."
                     value={formData.message}
                     onChange={(e) => handleInputChange('message', e.target.value)}
                 />
@@ -203,7 +247,7 @@ export function LetterpressContactForm({ idPrefix = 'lp' }: { idPrefix?: string 
 
             <div className="cform-actions">
                 <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-                    {isSubmitting ? 'Sending…' : 'Fix my funnel'}
+                    {isSubmitting ? 'Sending…' : 'Get a first read'}
                 </button>
                 <a className="cal-link" href={CAL_COM_URL} target="_blank" rel="noopener noreferrer">
                     Book a 30-minute call{' '}

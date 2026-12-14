@@ -5,10 +5,27 @@
 
 export const CONTACT_FIELDS = ['name', 'email', 'message'] as const
 
+/** Optional "What's this about?" choices: stable value to display label. One
+ * constant shared by the form, the validator and the email body. */
+export const CONTACT_TOPICS = [
+    { value: 'enrollment', label: 'Enrollment and onboarding' },
+    { value: 'product', label: 'Product leadership' },
+    { value: 'ai', label: 'AI and automation' },
+    { value: 'unsure', label: 'Not sure yet' },
+] as const
+
+export type ContactTopic = (typeof CONTACT_TOPICS)[number]['value']
+
+export function getContactTopicLabel(topic: string | undefined): string | undefined {
+    return CONTACT_TOPICS.find((t) => t.value === topic)?.label
+}
+
 export type ContactPayload = {
     name: string
     email: string
     message: string
+    /** Optional; absent when missing, empty or not one of CONTACT_TOPICS. */
+    topic?: ContactTopic
     /** Honeypot — must be absent or empty; real users never see this field. */
     company?: string
 }
@@ -56,12 +73,16 @@ export function validateContactPayload(input: unknown): ContactValidation {
         return { status: 'error', fieldErrors }
     }
 
+    // An unknown topic is dropped, never rejected and never echoed back.
+    const topic = CONTACT_TOPICS.find((t) => t.value === raw.topic)?.value
+
     return {
         status: 'ok',
         value: {
             name,
             email,
             message,
+            topic,
             company: typeof raw.company === 'string' ? raw.company : undefined,
         },
     }
@@ -73,11 +94,13 @@ export function isHoneypotFilled(payload: ContactPayload): boolean {
 
 /** Renders the plain-text email body sent to the Corvo Labs inbox. */
 export function buildContactEmailBody(payload: ContactPayload, submittedAt: Date): string {
+    const topicLabel = getContactTopicLabel(payload.topic)
     return [
         'New inquiry from the Corvo Labs contact form',
         '',
         `Name: ${payload.name}`,
         `Email: ${payload.email}`,
+        ...(topicLabel ? [`Topic: ${topicLabel}`] : []),
         '',
         'Message:',
         payload.message,

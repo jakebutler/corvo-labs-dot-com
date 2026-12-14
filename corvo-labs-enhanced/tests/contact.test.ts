@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'bun:test'
 import {
     buildContactEmailBody,
+    CONTACT_TOPICS,
     isHoneypotFilled,
     validateContactPayload,
 } from '@/lib/contact'
@@ -175,5 +176,42 @@ describe('buildContactEmailBody', () => {
         expect(body).toContain('Name: Jane Doe')
         expect(body).toContain('Email: jane@hospital.org')
         expect(body).toContain('Onboarding help, please.')
+    })
+})
+
+describe('contact topic', () => {
+    const base = { name: 'Jane', email: 'jane@hospital.org', message: 'Help.' }
+
+    function topicOf(input: Record<string, unknown>) {
+        const result = validateContactPayload({ ...base, ...input })
+        if (result.status !== 'ok') throw new Error('expected ok')
+        return result.value.topic
+    }
+
+    it('accepts each known topic value', () => {
+        for (const t of CONTACT_TOPICS) {
+            expect(topicOf({ topic: t.value })).toBe(t.value)
+        }
+        expect(CONTACT_TOPICS.map((t) => t.value)).toEqual(['enrollment', 'product', 'ai', 'unsure'])
+    })
+
+    it('treats a missing or empty topic as absent without rejecting', () => {
+        expect(topicOf({})).toBeUndefined()
+        expect(topicOf({ topic: '' })).toBeUndefined()
+    })
+
+    it('drops unknown or non-string topics without rejecting the submission', () => {
+        expect(topicOf({ topic: 'crypto' })).toBeUndefined()
+        expect(topicOf({ topic: 42 })).toBeUndefined()
+        expect(topicOf({ topic: 'Product leadership' })).toBeUndefined()
+    })
+
+    it('adds a Topic line after Email only when a topic is set', () => {
+        const at = new Date('2026-12-13T12:00:00Z')
+        const withTopic = buildContactEmailBody({ ...base, topic: 'product' }, at)
+        expect(withTopic).toContain('Topic: Product leadership')
+        expect(withTopic.indexOf('Topic:')).toBeGreaterThan(withTopic.indexOf('Email:'))
+        expect(withTopic.indexOf('Topic:')).toBeLessThan(withTopic.indexOf('Message:'))
+        expect(buildContactEmailBody(base, at)).not.toContain('Topic:')
     })
 })
