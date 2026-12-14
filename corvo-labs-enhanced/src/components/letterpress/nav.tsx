@@ -3,10 +3,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { Crow } from './crow'
+import { RavenMark } from './raven-mark'
 
 /**
- * Letterpress masthead: wordmark crow, page links, and the "Talk about a
+ * Letterpress masthead: wordmark raven, page links, and the "Talk about a
  * project" call to action. Client island only for the mobile disclosure
  * and current-path marking; every link is a real route.
  */
@@ -29,7 +29,7 @@ export function LetterpressNav() {
     <header className="lp-nav">
       <Link href="/" className="wordmark" aria-label="Corvo Labs, home">
         <span className="wm-crow" aria-hidden="true">
-          <Crow width={40} ariaHidden />
+          <RavenMark />
         </span>
         Corvo Labs
       </Link>

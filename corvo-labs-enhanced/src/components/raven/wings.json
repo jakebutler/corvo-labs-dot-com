@@ -1,0 +1,47 @@
+{
+ "scale": 0.75,
+ "frame": [
+  560,
+  1040
+ ],
+ "hinge": [
+  500,
+  520
+ ],
+ "cols": 6,
+ "rows": 2,
+ "frames": [
+  "beat0",
+  "beat1",
+  "beat2",
+  "beat3",
+  "beat4",
+  "beat5",
+  "beat6",
+  "beat7",
+  "glide",
+  "flare",
+  "brake",
+  "half"
+ ],
+ "beat": 8,
+ "body": [
+  570,
+  530
+ ],
+ "shoulder": [
+  312,
+  190
+ ],
+ "front": {
+  "frame": [
+   1000,
+   1080
+  ],
+  "centre": [
+   500.0,
+   640
+  ],
+  "count": 2
+ }
+}

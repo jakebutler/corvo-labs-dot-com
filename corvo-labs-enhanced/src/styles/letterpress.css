@@ -89,6 +89,11 @@
   --lp-chalk: #173d24;
   --lp-chalk-lite: #8fd6b7;
 
+  /* The raven mark (raven-mark.tsx): the two paper tones of the cut-out
+     raven that are not already tokens, sampled from the artwork. */
+  --lp-raven-wing: #3a3632;
+  --lp-raven-beak: #66727a;
+
   color: var(--lp-ink);
   background: var(--lp-paper);
   font-family: var(--font-alegreya), Georgia, serif;
@@ -184,6 +189,26 @@
   border-radius: 55% 45% 48% 52% / 48% 55% 45% 52%;
   transform: rotate(3deg);
   pointer-events: none;
+}
+/* The raven mark: a flat redrawing of the cut-paper raven for small sizes. */
+.lp .raven-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: center;
+}
+.lp .raven-mark .rm-body,
+.lp .raven-mark .rm-pupil {
+  fill: var(--lp-ink);
+}
+.lp .raven-mark .rm-wing {
+  fill: var(--lp-raven-wing);
+}
+.lp .raven-mark .rm-beak {
+  fill: var(--lp-raven-beak);
+}
+.lp .raven-mark .rm-eye {
+  fill: var(--lp-paper2);
 }
 .lp .nav-links {
   display: flex;
@@ -409,6 +434,89 @@
 .lp .perch-crow .crow-svg {
   width: 250px;
   height: auto;
+}
+
+/* The hero raven (hero-raven.tsx). .raven-home holds the perched raven, the
+   end state that is server-rendered. .raven-flyer is the cut-out that flies
+   in: it sits exactly over the perched raven and is moved with transforms
+   and opacity only, so the flight never causes layout. .rf-lift carries the
+   hops (lifted and squashed about the feet, while the shadow stays on the
+   card), .rf-turn the facing and pitch. Hinge points are the shoulder and
+   hip of the three-quarter artwork, as fractions of its frame
+   (scripts/raven/flight.py). .rf-sprite boxes show one drawing of a sheet
+   (scripts/raven/wings.py); the island sizes and places them. */
+.lp .perch-raven {
+  top: -60px;
+}
+.lp .raven-home {
+  width: 300px;
+}
+.lp .raven-flyer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.lp .raven-flyer .rf-lift,
+.lp .raven-flyer .rf-turn {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+/* Landed, the bird is mirrored about the middle of the box: its feet, at 52%
+   in the artwork, stand at 48%. The shadow is mirrored about the middle too. */
+.lp .raven-flyer .rf-lift {
+  transform-origin: 48% 91%;
+}
+.lp .raven-flyer [data-part='shadow'] {
+  transform-origin: 50% 91%;
+}
+.lp .raven-flyer .rf-turn {
+  transform-origin: 52% 56%;
+}
+.lp .raven-flyer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  will-change: transform, opacity;
+}
+.lp .raven-flyer [data-part='wing'],
+.lp .raven-flyer [data-part='wing-far'] {
+  transform-origin: 54.74% 35.85%;
+}
+.lp .raven-flyer [data-part='legs'] {
+  transform-origin: 51.93% 70.94%;
+}
+.lp .raven-flyer .rf-sprite {
+  position: absolute;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.lp .raven-flyer .rf-sprite img {
+  inset: 0 auto auto 0;
+}
+.lp .raven-flyer [data-part='wings-far'] {
+  filter: brightness(0.7);
+}
+/* While a flight is pending or under way the perch is empty. The armed
+   class is set before first paint by the island's inline script; if the
+   island then never hydrates, the timer below puts the raven on its perch
+   anyway. Once hydrated, data-flight carries the state instead. */
+html.lp-flight-armed .lp .raven-home {
+  visibility: hidden;
+  animation: lp-raven-failsafe 0s linear 6s forwards;
+}
+.lp .perch-raven[data-flight='waiting'] .raven-home,
+.lp .perch-raven[data-flight='flying'] .raven-home {
+  visibility: hidden;
+}
+@keyframes lp-raven-failsafe {
+  to {
+    visibility: visible;
+  }
 }
 .lp .perch-panel {
   position: relative;
@@ -1901,6 +2009,13 @@
       transform: translateX(-52%) translateY(0) rotate(0deg);
     }
   }
+  /* The raven arrives by air when JS is running; the stamp is the no-JS entrance. */
+  html.lp-flight-armed .lp .perch-raven,
+  .lp .perch-raven[data-flight] {
+    opacity: 1;
+    transform: translateX(-52%);
+    animation: none;
+  }
   .lp .perch-panel {
     opacity: 0;
     transform: translateY(14px);
@@ -2048,6 +2163,12 @@
   }
   .lp .perch-crow .crow-svg {
     width: 200px;
+  }
+  .lp .perch-raven {
+    top: -32px;
+  }
+  .lp .raven-home {
+    width: 240px;
   }
   .lp .section {
     padding: 56px 24px;
