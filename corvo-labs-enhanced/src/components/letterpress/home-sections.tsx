@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Crow } from './crow'
 import { FunnelReadout } from './funnel-readout'
+import { HeroRaven } from './hero-raven'
 import { SectionIcon } from './section-icon'
 
 /**
@@ -41,9 +42,7 @@ export function HomeHero() {
         </div>
 
         <div className="perch" role="complementary" aria-label="Sample diagnostic artifact">
-          <div className="perch-crow" aria-hidden="true">
-            <Crow width={250} />
-          </div>
+          <HeroRaven />
           <div className="perch-panel">
             <FunnelReadout />
           </div>
