@@ -60,14 +60,35 @@ describe('raven flight plan', () => {
       for (let t = step; t <= plan.landAt; t += step) {
         const now = position(plan, t)
         const speed = Math.hypot(now.x - before.x, now.y - before.y) / step
-        // never faster than five raven-widths a second, and never changing speed by more than a tenth in a frame
-        expect(speed).toBeLessThan(layout.home.width * 5)
+        // never faster than six and a half raven-widths a second, and never changing speed by more than a tenth in a frame
+        expect(speed).toBeLessThan(layout.home.width * 6.5)
         if (lastSpeed > 0) expect(Math.abs(speed - lastSpeed)).toBeLessThan(Math.max(lastSpeed * 0.1, 30))
         lastSpeed = speed
         before = now
       }
       // it arrives slowly
       expect(lastSpeed).toBeLessThan(layout.home.width * 0.8)
+    })
+
+    it(`${name}: flies in briskly, speeds up through the dive, bleeds it off climbing and eases onto the perch`, () => {
+      const plan = planFlight(layout)
+      const w = layout.home.width
+      const speedAt = (t: number) => {
+        const a = position(plan, t - 0.01)
+        const b = position(plan, t + 0.01)
+        return Math.hypot(b.x - a.x, b.y - a.y) / 0.02 / w
+      }
+      const bottom = plan.glideTo + 0.08
+      const entry = speedAt(0.03)
+      const peak = Math.max(...Array.from({ length: 40 }, (_, i) => speedAt(bottom - 0.4 + i * 0.01)))
+      expect(entry).toBeGreaterThan(2.2)
+      // gravity: the dive at least doubles its speed by the bottom, and the speed keeps rising until then
+      expect(peak).toBeGreaterThan(entry * 1.6)
+      for (let t = plan.glideFrom + 0.05; t < bottom - 0.15; t += 0.05) expect(speedAt(t + 0.05)).toBeGreaterThan(speedAt(t))
+      // the climb trades that speed for height: slow through the turn
+      expect(speedAt(plan.turnAt)).toBeLessThan(peak * 0.3)
+      // and the last stretch only ever slows down
+      for (let t = plan.landAt - 0.35; t < plan.landAt - 0.03; t += 0.02) expect(speedAt(t + 0.02)).toBeLessThanOrEqual(speedAt(t) + 0.02)
     })
 
     it(`${name}: stays inside the right edge of the viewport`, () => {
@@ -140,7 +161,11 @@ describe('raven flight pose', () => {
     const beat = new Set<number>()
     for (let t = plan.glideTo + 0.06; t < plan.glideTo + 0.4; t += 1 / 48) beat.add(flightPose(plan, t).wingFrame)
     expect(beat.size).toBe(sheet.beat)
-    expect(flightPose(plan, (plan.glideFrom + plan.glideTo) / 2).wingFrame).toBe(sheet.frames.indexOf('glide'))
+    // the dive opens with the wings held out, tucks them back for the fast part, and opens them to pull out
+    expect(flightPose(plan, plan.glideFrom + 0.02).wingFrame).toBe(sheet.frames.indexOf('glide'))
+    expect(flightPose(plan, (plan.tuckFrom + plan.tuckTo) / 2).wingFrame).toBe(sheet.frames.indexOf('half'))
+    expect(flightPose(plan, plan.glideTo - 0.03).wingFrame).toBe(sheet.frames.indexOf('glide'))
+    expect(plan.tuckTo - plan.tuckFrom).toBeGreaterThan(0.12)
     expect(flightPose(plan, plan.landAt + 0.35).wingFrame).toBe(-1)
   })
 

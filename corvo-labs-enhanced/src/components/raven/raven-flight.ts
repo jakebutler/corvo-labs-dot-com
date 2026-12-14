@@ -40,6 +40,9 @@ export interface FlightPlan {
   /** wings are held still between these times (the dive) */
   glideFrom: number
   glideTo: number
+  /** inside the glide, the wings are swept back along the body for the fastest part of the dive */
+  tuckFrom: number
+  tuckTo: number
   /** the middle of the turn, when the bird faces the viewer */
   turnAt: number
   /** touchdown */
@@ -98,8 +101,27 @@ const BRAKING = [FLARE, FLARE, BRAKE, 1, 1, BRAKE]
 /** Seconds the whole turn takes, and the share of it spent head-on. */
 const TURN_TIME = 0.62
 const HEAD_ON = [0.34, 0.68]
-/** Path speed 1 is this many raven-widths a second. */
-const SPEED = 2.15
+/**
+ * How fast the raven flies at each point of its path, in raven-widths a second. Between two
+ * points the speed changes at a steady rate, the way gravity changes it: flapping in, it speeds
+ * up through the dive with its wings tucked, the climb bleeds that speed off into a near stall at
+ * the turn, and it brakes onto the perch.
+ */
+const SPEEDS = {
+  enter: 2.9,
+  dive: 3,
+  steep: 4.4,
+  floor: 5.7,
+  bottom: 5.4,
+  pull: 4.1,
+  climb: 2.5,
+  turn: 1.25,
+  top: 1,
+  approach: 0.7,
+  touch: 0.22,
+}
+/** The flight is kept between these lengths, seconds: [shortest, longest], wide layout then stacked. */
+const LENGTH = { wide: [2.3, 3.6], stacked: [1.4, 2.6] }
 
 /**
  * After touchdown, times from landing: the wings fold, then two hops, the
@@ -123,7 +145,7 @@ const mix = (a: number, b: number, k: number) => a + (b - a) * k
 /** 0 before `a`, 1 at `peak`, 0 again after `b`. */
 const bump = (v: number, a: number, peak: number, b: number) => smooth(a, peak, v) * (1 - smooth(peak, b, v))
 
-type Point = { x: number; y: number; speed: number; mark?: 'bottom' | 'turn' }
+type Point = { x: number; y: number; speed: number; mark?: 'dive' | 'bottom' | 'turn' }
 
 /** One span of a centripetal Catmull-Rom curve, which passes through its points without overshooting. */
 function span(p0: Point, p1: Point, p2: Point, p3: Point, u: number): { x: number; y: number } {
@@ -149,8 +171,7 @@ function span(p0: Point, p1: Point, p2: Point, p3: Point, u: number): { x: numbe
  * raven enters from the left edge, glides down across the lower half of the
  * copy and the card, pulls up past the card's right side, comes round at the
  * top of the climb and drops onto the card. Stacked, it only flies the last
- * part. The curve is drawn first and timed afterwards, so the speed along it
- * changes smoothly: quick through the dive, slowest as it comes round.
+ * part. The curve is drawn first and timed afterwards from SPEEDS.
  */
 export function planFlight(layout: FlightLayout): FlightPlan {
   const { home, panel, text, viewportWidth } = layout
@@ -167,29 +188,31 @@ export function planFlight(layout: FlightLayout): FlightPlan {
   const reach = right - lx
   const rise = low - top
 
+  const v = SPEEDS
   const points: Point[] = []
   if (text) {
     points.push(
-      { x: -w * 0.75, y: text.top + text.height * 0.08, speed: 1 },
-      { x: text.left + text.width * 0.34, y: text.top + text.height * 0.26, speed: 1.1 },
-      { x: text.left + text.width * 0.82, y: text.top + text.height * 0.5, speed: 1.25 },
+      { x: -w * 0.75, y: text.top + text.height * 0.08, speed: v.enter },
+      { x: text.left + text.width * 0.34, y: text.top + text.height * 0.26, speed: v.dive, mark: 'dive' },
+      { x: text.left + text.width * 0.82, y: text.top + text.height * 0.5, speed: v.steep },
     )
   } else {
-    points.push({ x: -w * 0.75, y: cy - w * 0.35, speed: 1.1 })
+    // stacked, it comes in already diving
+    points.push({ x: -w * 0.75, y: cy - w * 0.35, speed: v.dive, mark: 'dive' })
   }
   // the swoop under, the climb, the turn and the landing are the same in both layouts
   points.push(
-    { x: panel.left + panel.width * 0.4, y: low - w * 0.04, speed: 1.3 },
-    { x: Math.min(panel.left + panel.width * 0.64, right - reach * 0.6), y: low, speed: 1.15, mark: 'bottom' },
-    { x: right - reach * 0.25, y: low - rise * 0.2, speed: 1 },
-    { x: right, y: low - rise * 0.52, speed: 0.8 },
-    { x: right - reach * 0.1, y: low - rise * 0.82, speed: 0.58, mark: 'turn' },
-    { x: right - reach * 0.5, y: top, speed: 0.44 },
-    { x: lx + Math.min(w * 0.12, reach * 0.25), y: cy - w * 0.07, speed: 0.36 },
-    { x: lx, y: cy, speed: 0.16 },
+    { x: panel.left + panel.width * 0.4, y: low - w * 0.04, speed: v.floor },
+    { x: Math.min(panel.left + panel.width * 0.64, right - reach * 0.6), y: low, speed: v.bottom, mark: 'bottom' },
+    { x: right - reach * 0.25, y: low - rise * 0.2, speed: v.pull },
+    { x: right, y: low - rise * 0.52, speed: v.climb },
+    { x: right - reach * 0.1, y: low - rise * 0.82, speed: v.turn, mark: 'turn' },
+    { x: right - reach * 0.5, y: top, speed: v.top },
+    { x: lx + Math.min(w * 0.12, reach * 0.25), y: cy - w * 0.07, speed: v.approach },
+    { x: lx, y: cy, speed: v.touch },
   )
 
-  // draw the curve as a fine polyline, noting how fast the bird should be going at each point of it
+  // draw the curve as a fine polyline
   const PER_SPAN = 24
   const line: Array<{ x: number; y: number; speed: number }> = []
   const marks: Record<string, number> = {}
@@ -200,26 +223,31 @@ export function planFlight(layout: FlightLayout): FlightPlan {
     const p3 = i < n - 2 ? points[i + 2] : ghost(points[n - 1], points[n - 2])
     const mark = points[i].mark
     if (mark) marks[mark] = line.length
-    for (let k = 0; k < PER_SPAN; k++) {
-      const u = k / PER_SPAN
-      line.push({
-        ...span(p0, points[i], points[i + 1], p3, u),
-        speed: mix(points[i].speed, points[i + 1].speed, u * u * (3 - 2 * u)),
-      })
-    }
+    const first = line.length
+    for (let k = 0; k < PER_SPAN; k++) line.push({ ...span(p0, points[i], points[i + 1], p3, k / PER_SPAN), speed: 0 })
+    line.push({ x: points[i + 1].x, y: points[i + 1].y, speed: 0 })
+    // a steady change of speed along each span: the square of the speed goes linearly with distance
+    const along = [0]
+    for (let k = first + 1; k < line.length; k++)
+      along.push(along[along.length - 1] + Math.hypot(line[k].x - line[k - 1].x, line[k].y - line[k - 1].y))
+    const length = along[along.length - 1] || 1
+    const a = points[i].speed ** 2
+    const b = points[i + 1].speed ** 2
+    for (let k = first; k < line.length; k++) line[k].speed = Math.sqrt(mix(a, b, along[k - first] / length))
+    if (i < n - 2) line.pop() // the next span starts on this point
   }
-  line.push({ x: lx, y: cy, speed: points[n - 1].speed })
 
   // time each piece of the line from its length and speed
   const times = [0]
   for (let i = 1; i < line.length; i++) {
     const length = Math.hypot(line[i].x - line[i - 1].x, line[i].y - line[i - 1].y)
-    const speed = ((line[i].speed + line[i - 1].speed) / 2) * SPEED * w
+    const speed = ((line[i].speed + line[i - 1].speed) / 2) * w
     times.push(times[i - 1] + length / speed)
   }
   // keep the whole flight a comfortable length whatever the size of the page
   const total = times[times.length - 1]
-  const landAt = Math.max(text ? 2.8 : 2, Math.min(text ? 4.2 : 2.8, total))
+  const [shortest, longest] = text ? LENGTH.wide : LENGTH.stacked
+  const landAt = Math.max(shortest, Math.min(longest, total))
   const stretch = landAt / total
 
   // resample evenly in time
@@ -238,13 +266,21 @@ export function planFlight(layout: FlightLayout): FlightPlan {
   xs[steps] = hop
   ys[steps] = 0
 
+  // wings held from the top of the dive until just before the bottom, where it opens up and
+  // beats again to climb; tucked through the steep, fast middle of it
+  const glideFrom = times[marks.dive] * stretch
+  const glideTo = times[marks.bottom] * stretch - 0.08
+  const tuckFrom = mix(glideFrom, glideTo, 0.3)
+  const tuckTo = glideTo - 0.16
   return {
     xs,
     ys,
     dt,
     size: w,
-    glideFrom: text ? 0.72 * stretch : 0,
-    glideTo: times[marks.bottom] * stretch - 0.1,
+    glideFrom,
+    glideTo,
+    tuckFrom,
+    tuckTo: Math.max(tuckFrom, tuckTo),
     turnAt: times[marks.turn] * stretch,
     landAt,
     hop,
@@ -309,7 +345,7 @@ export function flightPose(plan: FlightPlan, t: number): FlightPose {
     wingFrame = BRAKING[k % BRAKING.length]
     farFrame = BRAKING[(k + BRAKING.length - 1) % BRAKING.length]
   } else if (gliding) {
-    wingFrame = farFrame = GLIDE
+    wingFrame = farFrame = time >= plan.tuckFrom && time < plan.tuckTo ? HALF : GLIDE
   }
   // the body rides the beat: lowest as the downstroke starts, highest as it ends
   const bob = gliding || braking ? 0 : Math.cos(Math.PI * 2 * ((t * WING_FPS) / BEAT - 1 / BEAT)) * size * 0.012
