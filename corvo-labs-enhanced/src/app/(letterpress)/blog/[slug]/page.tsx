@@ -125,9 +125,13 @@ export async function generateMetadata({ params }: PageProps) {
     return {
         title: `${fullTitle} | Corvo Labs Blog`,
         description: post.excerpt,
+        alternates: {
+            canonical: `/blog/${slug}`,
+        },
         openGraph: {
             title: fullTitle,
             description: post.excerpt,
+            url: `/blog/${slug}`,
             type: 'article',
             publishedTime: post.date,
             authors: [post.author],

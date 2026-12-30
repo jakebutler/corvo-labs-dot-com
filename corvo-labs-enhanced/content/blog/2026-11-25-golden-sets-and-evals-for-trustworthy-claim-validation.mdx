@@ -18,7 +18,7 @@ chapter: evals
 
 Most claim validation systems fail in the same boring way: they look great on the demo set, then quietly drift on the long tail. The fix isn't a better prompt. It's a golden set you trust, evals that pressure-test your policy assumptions, and review artifacts that trace every decision back to the specific claim it applies to.
 
-We've written about this from the inside recently — [a review audit that found every stored evidence link below its relevance bar](/blog/approved-didnt-mean-supported), [production samples that deflated some encouraging pilots](/blog/production-samples-changed-the-story), and [the 80 human labels behind our release boundary](/blog/the-80-labels-behind-our-release-boundary). This post is the framework underneath those stories.
+We've written about this from the inside recently — [a review audit that found every stored evidence link below its relevance bar](/blog/2026-10-07-approved-didnt-mean-supported), [production samples that deflated some encouraging pilots](/blog/2026-11-04-production-samples-changed-the-story), and [the 80 human labels behind our release boundary](/blog/2026-11-18-the-80-labels-behind-our-release-boundary). This post is the framework underneath those stories.
 
 ## The practical problem
 
@@ -66,9 +66,9 @@ When all four are persisted per claim, three useful things become possible. You 
 
 The loop we'd recommend building toward:
 
-1. **Sample from production**, stratified by slice and by model confidence. Don't just review what looks wrong — [our dark-launch runs](/blog/production-samples-changed-the-story) showed review queues that no constructed pilot predicted.
+1. **Sample from production**, stratified by slice and by model confidence. Don't just review what looks wrong — [our dark-launch runs](/blog/2026-11-04-production-samples-changed-the-story) showed review queues that no constructed pilot predicted.
 2. **Adjudicate at the claim level** with a short rationale and a reason code from a controlled vocabulary.
-3. **Promote disagreements** into the challenge set. Disagreements between reviewers are more informative than disagreements between model and reviewer — [the judge disagreements we logged became the tuning spec](/blog/approved-didnt-mean-supported).
+3. **Promote disagreements** into the challenge set. Disagreements between reviewers are more informative than disagreements between model and reviewer — [the judge disagreements we logged became the tuning spec](/blog/2026-10-07-approved-didnt-mean-supported).
 4. **Re-run the full eval** before any policy or model change ships. Diff the verdicts, not just the metrics.
 5. **Track drift** by re-scoring a fixed production sample weekly against the current system. Aggregate metrics hide drift; fixed samples expose it.
 
@@ -81,7 +81,7 @@ If you're building claim validation and want something concrete to take away:
 - Gate releases on slice-level regressions, not aggregate accuracy.
 - Treat the challenge set as a living document owned by whoever reviews production output.
 
-None of this is glamorous. It's the real design work that separates a claim validator you'd stake a decision on from one that just produces confident-sounding labels — [and the labels are where the release boundary comes from](/blog/the-80-labels-behind-our-release-boundary).
+None of this is glamorous. It's the real design work that separates a claim validator you'd stake a decision on from one that just produces confident-sounding labels — [and the labels are where the release boundary comes from](/blog/2026-11-18-the-80-labels-behind-our-release-boundary).
 
 ---
 

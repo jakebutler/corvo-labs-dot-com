@@ -3,58 +3,51 @@ import { getBlogPosts } from '@/lib/blog'
 
 const baseUrl = 'https://corvolabs.com'
 
+// No lastModified on static routes: a build timestamp would claim every page
+// changed on every deploy, and Google ignores lastmod it finds unreliable.
 const staticRoutes: MetadataRoute.Sitemap = [
   {
     url: baseUrl,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 1,
   },
   {
     url: `${baseUrl}/about`,
-    lastModified: new Date(),
     changeFrequency: 'yearly',
     priority: 0.8,
   },
   {
     url: `${baseUrl}/services`,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.9,
   },
   {
     url: `${baseUrl}/projects`,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.8,
   },
   {
     url: `${baseUrl}/projects/sample-enrollment-diagnostic`,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.6,
   },
   {
     url: `${baseUrl}/contact`,
-    lastModified: new Date(),
     changeFrequency: 'yearly',
     priority: 0.7,
   },
   {
     url: `${baseUrl}/privacy`,
-    lastModified: new Date(),
     changeFrequency: 'yearly',
     priority: 0.3,
   },
   {
     url: `${baseUrl}/blog`,
-    lastModified: new Date(),
     changeFrequency: 'weekly',
     priority: 0.6,
   },
   {
     url: `${baseUrl}/raven-lab`,
-    lastModified: new Date(),
     changeFrequency: 'yearly',
     priority: 0.4,
   },
@@ -67,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((post) => post.published)
     .map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.date ? new Date(post.date) : new Date(),
+      ...(post.date ? { lastModified: new Date(post.date) } : {}),
       changeFrequency: 'monthly' as const,
       priority: 0.5,
     }))
