@@ -1,0 +1,54 @@
+name: SEO indexing check
+
+# Checks every sitemap URL on the live site and, once GSC_SERVICE_ACCOUNT_JSON
+# is set, its status in Google's index. Keeps one issue open while something
+# needs fixing. Setup: corvo-labs-enhanced/scripts/gsc/README.md
+on:
+  schedule:
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: seo-indexing
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check indexing
+        id: check
+        working-directory: corvo-labs-enhanced
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+        run: |
+          node scripts/gsc/check.mjs "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NEEDS_ACTION: ${{ steps.check.outputs.needs_action }}
+        run: |
+          number=$(gh issue list --label seo-indexing --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ "$NEEDS_ACTION" = "true" ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$RUNNER_TEMP/report.md"
+            else
+              gh label create seo-indexing --description "Opened by the SEO indexing check" --force
+              gh issue create --title "Search indexing problems on corvolabs.com" --label seo-indexing --body-file "$RUNNER_TEMP/report.md"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "The latest check found nothing to fix."
+          fi
