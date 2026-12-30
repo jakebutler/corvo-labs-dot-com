@@ -63,7 +63,27 @@ describe('checkLiveSite', () => {
   })
 })
 
+it('follows redirects on internal links to check where they end', async () => {
+  const fakeFetch = async (url: string, { redirect }: { redirect: string }) => {
+    if (url === root) return new Response(`<link rel="canonical" href="${root}"><a href="/old">x</a>`)
+    return new Response('', { status: redirect === 'follow' ? 404 : 308 })
+  }
+  const problems = await checkLiveSite([root], fakeFetch as any)
+  expect(problems.map((p: any) => p.problem)).toEqual([`Links to ${root}/old, which returns HTTP 404`])
+})
+
 describe('Search Console', () => {
+  it.each(['{"inspectionResult":', '{}'])('rejects an unreadable or empty result: %s', async (body) => {
+    const fakeFetch = async () => new Response(body)
+    await expect(inspectUrl(root, { token: 't', property: 'p' }, fakeFetch as any)).rejects.toThrow()
+  })
+
+  it('keeps live problems and asks for action when the Google check fails', () => {
+    const report = renderReport({ liveProblems: [], statuses: null, googleFailed: true, total: 1 })
+    expect(report.needsAction).toBe(true)
+    expect(report.markdown).toContain('Google index check failed')
+  })
+
   it('signs a JWT Google can verify', () => {
     const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 })
     const pem = privateKey.export({ type: 'pkcs8', format: 'pem' })

@@ -65,12 +65,12 @@ export async function checkLiveSite(urls, fetchImpl = fetch) {
   const problems = []
   const linkedFrom = new Map()
   const okUrls = new Set()
-  const get = (url) => fetchImpl(url, { redirect: 'manual', signal: AbortSignal.timeout(20_000) })
+  const get = (url, redirect) => fetchImpl(url, { redirect, signal: AbortSignal.timeout(20_000) })
 
   await mapLimit(urls, 6, async (url) => {
     let res, html
     try {
-      res = await get(url)
+      res = await get(url, 'manual')
       html = await res.text()
     } catch (error) {
       problems.push({ url, problem: `Request failed: ${error.message}` })
@@ -100,7 +100,8 @@ export async function checkLiveSite(urls, fetchImpl = fetch) {
     // Sitemap URLs that failed are already reported above.
     if (urls.some((url) => sameUrl(url, link))) return
     try {
-      const res = await get(link)
+      // Links may redirect, as long as they end at a working page.
+      const res = await get(link, 'follow')
       await res.body?.cancel()
       if (res.status >= 400) {
         problems.push({ url: linkedFrom.get(link), problem: `Links to ${link}, which returns HTTP ${res.status}` })
@@ -125,12 +126,12 @@ export function signJwt({ client_email, private_key }, now = Math.floor(Date.now
 }
 
 async function readJson(res, what) {
-  const body = await res.json().catch(() => ({}))
   if (!res.ok) {
+    const body = await res.json().catch(() => ({}))
     const detail = body.error_description ?? body.error?.message ?? body.error ?? 'no detail'
     throw new Error(`${what} failed (HTTP ${res.status}): ${detail}`)
   }
-  return body
+  return res.json()
 }
 
 export async function getAccessToken(credentials, fetchImpl = fetch) {
@@ -152,8 +153,9 @@ export async function inspectUrl(url, { token, property }, fetchImpl = fetch) {
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
     body: JSON.stringify({ inspectionUrl: url, siteUrl: property }),
   })
-  const body = await readJson(res, `Inspecting ${url}`)
-  return { url, ...body.inspectionResult?.indexStatusResult }
+  const status = (await readJson(res, `Inspecting ${url}`)).inspectionResult?.indexStatusResult
+  if (!status) throw new Error(`Inspecting ${url} returned no index status`)
+  return { url, ...status }
 }
 
 /**
@@ -179,7 +181,7 @@ export function classify(result) {
   return { url, bucket: 'waiting', reason: coverageState }
 }
 
-export function renderReport({ liveProblems, statuses, total }) {
+export function renderReport({ liveProblems, statuses, googleFailed = false, total }) {
   const fixes = statuses?.filter((s) => s.bucket === 'fix') ?? []
   const waiting = statuses?.filter((s) => s.bucket === 'waiting') ?? []
   const lines = [`Checked ${total} sitemap URLs.`, '']
@@ -188,7 +190,9 @@ export function renderReport({ liveProblems, statuses, total }) {
   }
   section('Problems on the site', liveProblems.map((p) => `- ${p.url}: ${p.problem}`))
   section('Problems Google reports', fixes.map((s) => `- ${s.url}: ${s.reason}`))
-  if (!statuses) {
+  if (googleFailed) {
+    lines.push('**The Google index check failed**, so index status is unknown. The workflow log has the error.', '')
+  } else if (!statuses) {
     lines.push('Google index status was not checked: no Search Console credentials. See `scripts/gsc/README.md`.', '')
   } else {
     lines.push(`Google has indexed ${statuses.length - fixes.length - waiting.length} of ${statuses.length}.`, '')
@@ -200,5 +204,5 @@ export function renderReport({ liveProblems, statuses, total }) {
   if (fixes.length) {
     lines.push('Google reports its last crawl, so a problem fixed since then stays listed until it recrawls.', '')
   }
-  return { needsAction: liveProblems.length + fixes.length > 0, markdown: lines.join('\n') }
+  return { needsAction: googleFailed || liveProblems.length + fixes.length > 0, markdown: lines.join('\n') }
 }

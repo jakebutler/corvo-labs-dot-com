@@ -14,12 +14,28 @@ if (urls.length === 0) throw new Error('Sitemap has no URLs')
 
 async function googleStatuses() {
   if (!credentials) return null
-  const token = await getAccessToken(JSON.parse(credentials))
+  let key
+  try {
+    key = JSON.parse(credentials)
+  } catch {
+    // The parser's own message can quote the key, and these logs are public.
+    throw new Error('GSC_SERVICE_ACCOUNT_JSON is not valid JSON')
+  }
+  const token = await getAccessToken(key)
   return (await mapLimit(urls, 5, (url) => inspectUrl(url, { token, property }))).map(classify)
 }
 
-const [liveProblems, statuses] = await Promise.all([checkLiveSite(urls), googleStatuses()])
-const { needsAction, markdown } = renderReport({ liveProblems, statuses, total: urls.length })
+// A Google failure must not discard the live-site results.
+let googleFailed = false
+const [liveProblems, statuses] = await Promise.all([
+  checkLiveSite(urls),
+  googleStatuses().catch((error) => {
+    googleFailed = true
+    console.error(`Google index check failed: ${error.message}`)
+    return null
+  }),
+])
+const { needsAction, markdown } = renderReport({ liveProblems, statuses, googleFailed, total: urls.length })
 
 console.log(markdown)
 if (process.argv[2]) await writeFile(process.argv[2], markdown)
