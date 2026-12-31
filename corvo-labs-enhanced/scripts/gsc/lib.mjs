@@ -113,11 +113,11 @@ export async function checkLiveSite(urls, fetchImpl = fetch) {
   return problems
 }
 
-export function signJwt({ client_email, private_key }, now = Math.floor(Date.now() / 1000)) {
+export function signJwt({ client_email, private_key }, now = Math.floor(Date.now() / 1000), scope = SCOPE) {
   const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url')
   const body = `${encode({ alg: 'RS256', typ: 'JWT' })}.${encode({
     iss: client_email,
-    scope: SCOPE,
+    scope,
     aud: TOKEN_URL,
     iat: now,
     exp: now + 3600,
@@ -125,7 +125,7 @@ export function signJwt({ client_email, private_key }, now = Math.floor(Date.now
   return `${body}.${createSign('RSA-SHA256').update(body).sign(private_key, 'base64url')}`
 }
 
-async function readJson(res, what) {
+export async function readJson(res, what) {
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
     const detail = body.error_description ?? body.error?.message ?? body.error ?? 'no detail'
@@ -134,13 +134,13 @@ async function readJson(res, what) {
   return res.json()
 }
 
-export async function getAccessToken(credentials, fetchImpl = fetch) {
+export async function getAccessToken(credentials, fetchImpl = fetch, scope = SCOPE) {
   const res = await fetchImpl(TOKEN_URL, {
     method: 'POST',
     signal: AbortSignal.timeout(20_000),
     body: new URLSearchParams({
       grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-      assertion: signJwt(credentials),
+      assertion: signJwt(credentials, undefined, scope),
     }),
   })
   return (await readJson(res, 'Google sign-in')).access_token
