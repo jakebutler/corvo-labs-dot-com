@@ -25,11 +25,24 @@ cd "$(git rev-parse --show-toplevel)" || exit 0
 OUTPUT=$(mktemp)
 trap 'rm -f "$OUTPUT"' EXIT
 
+# Stock macOS has no timeout command. Runs a command in its own process group and
+# stops the whole group at the limit, since a leftover child would hold up the commit.
+run_limited() {
+    perl -e '
+        my $limit = shift;
+        my $pid = fork() // die "fork failed";
+        if (!$pid) { setpgrp; exec @ARGV or exit 127 }
+        $SIG{ALRM} = $SIG{INT} = $SIG{TERM} = sub { kill "TERM", -$pid; exit 124 };
+        alarm $limit;
+        waitpid $pid, 0;
+        exit($? & 127 ? 1 : $? >> 8);
+    ' "$@"
+}
+
 echo "Running CodeRabbit review (up to $((REVIEW_TIMEOUT / 60)) min)..."
-# The perl line caps the review time, because stock macOS has no timeout command.
 # Git sets GIT_* variables for hooks, which would misdirect the CLI's own git calls.
-env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX \
-    perl -e 'alarm shift; exec @ARGV or exit 127' "$REVIEW_TIMEOUT" coderabbit review --uncommitted \
+run_limited "$REVIEW_TIMEOUT" \
+    env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX coderabbit review --uncommitted \
     </dev/null 2>&1 | tee "$OUTPUT"
 STATUS=${PIPESTATUS[0]}
 
