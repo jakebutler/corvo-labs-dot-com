@@ -13,11 +13,15 @@ This repository is public, so the report has page URLs and index status only, ne
 
 ## Connect Search Console
 
-1. In Google Cloud, create a project and enable the **Google Search Console API**.
+Search Console's "Add user" screen rejects service accounts with "email not found", a bug Google acknowledged in
+2026. These steps verify the service account through DNS instead, which makes it an owner of the property.
+
+1. In Google Cloud, create a project and enable the **Google Search Console API** and **Site Verification API**.
 2. Create a service account with no project roles, then create a JSON key for it.
-3. In Search Console, open Settings > Users and permissions for corvolabs.com and add the service account's
-   email as a **Restricted** user. If the API then refuses access, change it to **Full**.
-4. Store the key without committing it: `gh secret set GSC_SERVICE_ACCOUNT_JSON < key.json`. Delete the file.
+3. Run `node scripts/gsc/grant-access.mjs token key.json` and add the value it prints as a TXT record on the root
+   of corvolabs.com. Add it beside any existing `google-site-verification` record, and keep it: access depends on it.
+4. Run `node scripts/gsc/grant-access.mjs verify key.json`. If the record is not found yet, wait and rerun.
+5. Store the key without committing it: `gh secret set GSC_SERVICE_ACCOUNT_JSON < key.json`. Delete the file.
 
 The script assumes a Domain property. For a URL-prefix property, set the repository variable
 `GSC_PROPERTY` to the exact prefix, such as `https://corvolabs.com/`.
