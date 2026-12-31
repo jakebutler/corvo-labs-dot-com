@@ -1,58 +1,57 @@
 #!/bin/bash
+# Reviews uncommitted changes with CodeRabbit before a commit, at most once an
+# hour. Advisory only: it never blocks the commit.
 
-# Define the file to store the last run timestamp
-TIMESTAMP_FILE=".coderabbit-last-run"
-MIN_INTERVAL=3600 # 1 hour in seconds
+MIN_INTERVAL=3600   # seconds between reviews
+REVIEW_TIMEOUT=300  # seconds before giving up on a review
 
-# Check if coderabbit is installed
-if ! command -v coderabbit &> /dev/null; then
-    echo "Warning: coderabbit CLI not found. Skipping review."
+if ! command -v coderabbit >/dev/null 2>&1; then
+    echo "CodeRabbit CLI not found. Skipping review."
     exit 0
 fi
 
-# Get current time
-CURRENT_TIME=$(date +%s)
-
-# Check if timestamp file exists
-if [ -f "$TIMESTAMP_FILE" ]; then
-    LAST_RUN=$(cat "$TIMESTAMP_FILE")
-    DIFF=$((CURRENT_TIME - LAST_RUN))
-
-    if [ $DIFF -lt $MIN_INTERVAL ]; then
-        echo "CodeRabbit review skipped (Wait $(( (MIN_INTERVAL - DIFF) / 60 )) minutes more)."
-        exit 0
-    fi
+# Kept in the shared git directory so it is never committed and the limit
+# covers every worktree.
+STAMP="$(cd "$(git rev-parse --git-common-dir)" && pwd)/coderabbit-last-run"
+NOW=$(date +%s)
+LAST=$(cat "$STAMP" 2>/dev/null)
+[[ "$LAST" =~ ^[0-9]+$ ]] || LAST=0
+if (( NOW - LAST < MIN_INTERVAL )); then
+    echo "CodeRabbit review skipped (next one in $(( (MIN_INTERVAL - NOW + LAST + 59) / 60 )) min)."
+    exit 0
 fi
 
-echo "Running CodeRabbit review..."
-# Run coderabbit review
-# We use --yes to automatically confirm if there are prompts, though usually review is non-interactive or we want it to be automated.
-# Adjust flags based on specific coderabbit CLI usage if needed.
-# Capture output to show to user if needed, or let it stream to stdout.
-coderabbit review
+cd "$(git rev-parse --show-toplevel)" || exit 0
+OUTPUT=$(mktemp)
+trap 'rm -f "$OUTPUT"' EXIT
 
-EXIT_CODE=$?
+# Stock macOS has no timeout command. Runs a command in its own process group and
+# stops the whole group at the limit, since a leftover child would hold up the commit.
+run_limited() {
+    perl -e '
+        my $limit = shift;
+        my $pid = fork() // die "fork failed";
+        if (!$pid) { setpgrp; exec @ARGV or exit 127 }
+        $SIG{ALRM} = $SIG{INT} = $SIG{TERM} = sub { kill "TERM", -$pid; exit 124 };
+        alarm $limit;
+        waitpid $pid, 0;
+        exit($? & 127 ? 1 : $? >> 8);
+    ' "$@"
+}
 
-if [ $EXIT_CODE -eq 0 ]; then
-    # Update timestamp on success
-    echo "$CURRENT_TIME" > "$TIMESTAMP_FILE"
-    echo "CodeRabbit review completed successfully."
+echo "Running CodeRabbit review (up to $((REVIEW_TIMEOUT / 60)) min)..."
+# Git sets GIT_* variables for hooks, which would misdirect the CLI's own git calls.
+run_limited "$REVIEW_TIMEOUT" \
+    env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX coderabbit review --uncommitted \
+    </dev/null 2>&1 | tee "$OUTPUT"
+STATUS=${PIPESTATUS[0]}
+
+# The CLI can exit 0 after failing, so require its completion message too.
+if [ "$STATUS" -eq 0 ] && grep -q "Review completed" "$OUTPUT"; then
+    echo "$NOW" > "$STAMP"
+    echo "CodeRabbit review finished."
 else
-    # If it failed, we decide whether to block the commit or not.
-    # The requirement was "logic if it fails because of rate limiting".
-    # Since we track our own rate limiting, a failure here might be the API rate limit or other error.
-    # We'll print a warning but usually we might NOT want to block commit if it's just a tool failure unless it's critical.
-    # However, if 'coderabbit review' returns non-zero, it usually means something went wrong with the execution, not necessarily 'findings'.
-    # If it fails due to API rate limit, we verify the output.
-    
-    echo "CodeRabbit review failed with exit code $EXIT_CODE."
-    echo "Allowing commit to proceed."
-    # We do NOT update the timestamp so it can try again next time? 
-    # Or should we update it to prevent retrying immediately if it's a persistent error?
-    # Let's NOT update timestamp so it retries on next commit.
+    echo "WARNING: CodeRabbit did not review this commit (exit code $STATUS). Committing anyway."
+    echo "If this keeps happening, try 'coderabbit update' and 'coderabbit auth login'."
 fi
-
-# Always exit 0 to strictly allow commit unless we want to enforce passing review.
-# User request: "run a CodeRabbit review before we commit... limit to one review per hour"
-# implied: don't fail the commit just because of rate limiting.
 exit 0
