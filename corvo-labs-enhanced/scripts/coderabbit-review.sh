@@ -21,7 +21,7 @@ if (( NOW - LAST < MIN_INTERVAL )); then
     exit 0
 fi
 
-ROOT=$(git rev-parse --show-toplevel)
+cd "$(git rev-parse --show-toplevel)" || exit 0
 OUTPUT=$(mktemp)
 trap 'rm -f "$OUTPUT"' EXIT
 
@@ -29,10 +29,9 @@ LIMIT=()
 command -v timeout >/dev/null 2>&1 && LIMIT=(timeout "$REVIEW_TIMEOUT")
 
 echo "Running CodeRabbit review (up to $((REVIEW_TIMEOUT / 60)) min)..."
-# --plain: the default interactive UI crashes without a terminal.
 # Git sets GIT_* variables for hooks, which would misdirect the CLI's own git calls.
 env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX \
-    ${LIMIT[@]+"${LIMIT[@]}"} coderabbit review --plain --no-color --type uncommitted --cwd "$ROOT" \
+    ${LIMIT[@]+"${LIMIT[@]}"} coderabbit review --uncommitted \
     </dev/null 2>&1 | tee "$OUTPUT"
 STATUS=${PIPESTATUS[0]}
 
@@ -42,5 +41,6 @@ if [ "$STATUS" -eq 0 ] && grep -q "Review completed" "$OUTPUT"; then
     echo "CodeRabbit review finished."
 else
     echo "WARNING: CodeRabbit did not review this commit (exit code $STATUS). Committing anyway."
+    echo "If this keeps happening, try 'coderabbit update' and 'coderabbit auth login'."
 fi
 exit 0
