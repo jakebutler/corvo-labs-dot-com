@@ -25,13 +25,11 @@ cd "$(git rev-parse --show-toplevel)" || exit 0
 OUTPUT=$(mktemp)
 trap 'rm -f "$OUTPUT"' EXIT
 
-LIMIT=()
-command -v timeout >/dev/null 2>&1 && LIMIT=(timeout "$REVIEW_TIMEOUT")
-
 echo "Running CodeRabbit review (up to $((REVIEW_TIMEOUT / 60)) min)..."
+# The perl line caps the review time, because stock macOS has no timeout command.
 # Git sets GIT_* variables for hooks, which would misdirect the CLI's own git calls.
 env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX \
-    ${LIMIT[@]+"${LIMIT[@]}"} coderabbit review --uncommitted \
+    perl -e 'alarm shift; exec @ARGV or exit 127' "$REVIEW_TIMEOUT" coderabbit review --uncommitted \
     </dev/null 2>&1 | tee "$OUTPUT"
 STATUS=${PIPESTATUS[0]}
 
